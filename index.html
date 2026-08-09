@@ -165,11 +165,11 @@ nav.scrolled{
   mask-image:radial-gradient(ellipse 80% 80% at 50% 30%, black 20%, transparent 100%);
 }
 .hero{
-  max-width:1360px;margin:0 auto;padding:152px 48px 88px;
-  display:grid;grid-template-columns:1.15fr .85fr;gap:56px;
-  align-items:center;position:relative;z-index:1;
+  max-width:1240px;margin:0 auto;padding:140px 48px 80px;
+  display:flex;align-items:center;justify-content:space-between;gap:48px;
+  position:relative;z-index:1;
 }
-.hero-left{position:relative}
+.hero-left{position:relative;max-width:600px;flex-shrink:0}
 .hero-pill{
   display:inline-flex;align-items:center;gap:8px;
   background:rgba(155,28,28,.08);border:1px solid rgba(155,28,28,.2);
@@ -213,7 +213,7 @@ nav.scrolled{
 
 /* RIGHT SIDE — contained video card, not a full-bleed panel */
 .hero-right{
-  position:relative;z-index:1;
+  position:relative;z-index:1;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;
 }
 .hero-gif-frame{
@@ -293,10 +293,6 @@ nav.scrolled{
 .about-gif-wrap img{
   width:100%;height:100%;object-fit:cover;position:absolute;inset:0;
 }
-.about-illus{width:100%;height:100%;position:absolute;inset:0}
-.ai-orbit{transform-origin:150px 160px;animation:aiSpin 14s linear infinite}
-@keyframes aiSpin{to{transform:translate(150px,160px) rotate(360deg)}}
-.ai-node,.ai-node2,.ai-node3{transform-origin:0 0}
 .about-gif-overlay{
   position:relative;z-index:1;padding:32px;width:100%;
   background:linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 100%);
@@ -362,10 +358,10 @@ nav.scrolled{
 .srv-card:hover{background:#fff;transform:translateY(-5px);box-shadow:0 20px 60px rgba(155,28,28,.09);border-color:transparent}
 .srv-card:hover::before{transform:scaleX(1)}
 .srv-num{
-  font-family:var(--font-d);font-size:2.6rem;font-weight:300;
-  color:rgba(155,28,28,.09);line-height:1;margin-bottom:14px;transition:color .3s;
+  font-family:var(--font-d);font-size:2.6rem;font-weight:600;
+  color:rgba(155,28,28,.38);line-height:1;margin-bottom:14px;transition:color .3s;
 }
-.srv-card:hover .srv-num{color:rgba(155,28,28,.16)}
+.srv-card:hover .srv-num{color:rgba(155,28,28,.6)}
 .srv-ico{
   width:48px;height:48px;background:var(--cream-dk);border-radius:10px;
   display:flex;align-items:center;justify-content:center;
@@ -379,19 +375,36 @@ nav.scrolled{
 
 /* Services grid 3-col */
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.family-card{min-height:250px;display:flex;flex-direction:column}
-.fam-link{margin-top:auto;padding-top:14px;font-size:.78rem;font-weight:600;color:var(--red);display:inline-block;transition:transform .25s}
+.family-card{
+  min-height:290px;display:block;position:relative;overflow:hidden;
+  border-radius:var(--r2);text-decoration:none;
+  background-size:cover;background-position:center;
+  box-shadow:0 4px 20px rgba(26,5,5,.08);transition:var(--t);
+}
+.family-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(26,5,5,.28)}
+.fam-card-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(26,5,5,.55) 0%,rgba(26,5,5,.78) 65%,rgba(26,5,5,.9) 100%);
+}
+.fam-card-content{position:relative;z-index:1;padding:28px;height:100%;display:flex;flex-direction:column;min-height:290px}
+.family-card .srv-num{color:rgba(255,255,255,.4)}
+.family-card:hover .srv-num{color:rgba(255,255,255,.6)}
+.family-card .srv-ico{background:rgba(255,255,255,.12)}
+.family-card .srv-ico svg{stroke:#fff}
+.family-card .srv-title{color:#fff}
+.family-card .srv-text{color:rgba(255,255,255,.75)}
+.fam-link{margin-top:auto;padding-top:14px;font-size:.78rem;font-weight:600;color:var(--gold);display:inline-block;transition:transform .25s}
 .family-card:hover .fam-link{transform:translateX(4px)}
 
 /* Blog cards */
 .blog-card{display:block;border-radius:var(--r2);overflow:hidden;background:var(--cream);border:1px solid var(--border);transition:var(--t)}
 .blog-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(155,28,28,.12);border-color:transparent}
 .blog-card-img{
-  aspect-ratio:16/10;background:linear-gradient(135deg,#7F1D1D,#3D0000);
+  aspect-ratio:16/10;background-size:cover;background-position:center;
   display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
 }
-.blog-card-img::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:14px 14px}
-.blog-card-img span{position:relative;z-index:1;color:rgba(255,255,255,.55);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:20px}
+.blog-card-img::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,5,5,.35) 0%,rgba(26,5,5,.65) 100%)}
+.blog-card-img span{position:relative;z-index:1;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.4);background:rgba(26,5,5,.3);padding:6px 14px;border-radius:20px}
 .blog-card-body{padding:22px}
 .blog-card-cat{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
 .blog-card-title{font-family:var(--font-d);font-size:1.12rem;font-weight:600;color:var(--red-deep);line-height:1.35;margin-bottom:10px}
@@ -705,20 +718,6 @@ footer{
       <div class="hero-gif-wrap">
         <video src="video/data-flow.mp4" poster="images/data-flow-poster.jpg" autoplay muted loop playsinline aria-label="Abstract data visualisation"></video>
       </div>
-      <!-- Floating badges -->
-      <div class="gif-badge">
-        <div class="gif-badge-ico">
-          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div class="gif-badge-text">
-          <div class="val">99.9%</div>
-          <div class="lbl">Uptime SLA</div>
-        </div>
-      </div>
-      <div class="gif-badge2">
-        <div class="val">500+</div>
-        <div class="lbl">Clients Served</div>
-      </div>
     </div>
   </div>
   </div>
@@ -760,23 +759,9 @@ footer{
   <div class="section">
     <div class="about-wrap">
 
-      <!-- Visual: custom illustration -->
-      <!-- PEXELS SWAP: search "consultants meeting office india" on pexels.com and replace
-           the <svg class="about-illus"> below with <img src="your-photo.jpg" alt="..."/> -->
       <div class="about-visual">
         <div class="about-gif-wrap rv-l">
-          <svg class="about-illus" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" aria-label="Illustration of a technology team collaborating">
-            <rect width="300" height="400" fill="rgba(255,255,255,.02)"/>
-            <g stroke="rgba(255,255,255,.06)"><line x1="0" y1="100" x2="300" y2="100"/><line x1="0" y1="200" x2="300" y2="200"/><line x1="0" y1="300" x2="300" y2="300"/></g>
-            <g class="ai-orbit" transform="translate(150,160)">
-              <circle r="70" fill="none" stroke="rgba(255,255,255,.15)" stroke-dasharray="4 6"/>
-              <circle r="42" fill="rgba(201,146,42,.14)" stroke="#C9922A" stroke-width="1.5"/>
-              <g class="ai-node" transform="rotate(0)"><circle cx="70" cy="0" r="7" fill="#C9922A"/></g>
-              <g class="ai-node2" transform="rotate(140)"><circle cx="70" cy="0" r="5" fill="#fff" fill-opacity=".7"/></g>
-              <g class="ai-node3" transform="rotate(250)"><circle cx="70" cy="0" r="5" fill="#fff" fill-opacity=".5"/></g>
-              <path d="M-14 -6 L0 10 L20 -16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            </g>
-          </svg>
+          <img src="images/server-room.jpg" alt="Server infrastructure" loading="lazy"/>
           <div class="about-gif-overlay">
             <div class="title">One Team, Every Layer</div>
             <div class="sub">Strategy → Build → Secure → Enable</div>
@@ -841,34 +826,46 @@ footer{
       <a href="services.html" class="btn btn-outline btn-arr rv">View All 13 Services</a>
     </div>
     <div class="g3 family-grid">
-      <div class="srv-card family-card rv d1">
-        <div class="srv-num">01</div>
-        <div class="srv-ico"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <div class="srv-title">Advise</div>
-        <div class="srv-text">IT strategy &amp; consulting, digital transformation roadmaps — for when the decision needs to be made before the build starts.</div>
-        <a href="services.html#advise" class="fam-link">IT Strategy · Digital Transformation →</a>
-      </div>
-      <div class="srv-card family-card rv d2">
-        <div class="srv-num">02</div>
-        <div class="srv-ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div>
-        <div class="srv-title">Build</div>
-        <div class="srv-text">Custom software, cloud, data &amp; AI, ERP/CRM and DevOps — the engineering core of everything we deliver.</div>
-        <a href="services.html#build" class="fam-link">Software · Cloud · Data &amp; AI · ERP/CRM · DevOps →</a>
-      </div>
-      <div class="srv-card family-card rv d3">
-        <div class="srv-num">03</div>
-        <div class="srv-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <div class="srv-title">Secure &amp; Run</div>
-        <div class="srv-text">Cybersecurity, compliance and managed IT — keeping what's built running, hardened and audited around the clock.</div>
-        <a href="services.html#secure-run" class="fam-link">Cybersecurity · Managed IT →</a>
-      </div>
-      <div class="srv-card family-card rv d1">
-        <div class="srv-num">04</div>
-        <div class="srv-ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <div class="srv-title">Enable</div>
-        <div class="srv-text">Staffing, training and automation — the people and process layer that makes every other family stick.</div>
-        <a href="services.html#enable" class="fam-link">Staffing · Training · Automation →</a>
-      </div>
+      <a href="services.html#advise" class="family-card rv d1" style="background-image:url('images/office-meeting.jpg')">
+        <div class="fam-card-overlay"></div>
+        <div class="fam-card-content">
+          <div class="srv-num">01</div>
+          <div class="srv-ico"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div class="srv-title">Advise</div>
+          <div class="srv-text">IT strategy &amp; consulting, digital transformation roadmaps — for when the decision needs to be made before the build starts.</div>
+          <span class="fam-link">IT Strategy · Digital Transformation →</span>
+        </div>
+      </a>
+      <a href="services.html#build" class="family-card rv d2" style="background-image:url('images/ai-network-hand.jpg')">
+        <div class="fam-card-overlay"></div>
+        <div class="fam-card-content">
+          <div class="srv-num">02</div>
+          <div class="srv-ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div>
+          <div class="srv-title">Build</div>
+          <div class="srv-text">Custom software, cloud, data &amp; AI, ERP/CRM and DevOps — the engineering core of everything we deliver.</div>
+          <span class="fam-link">Software · Cloud · Data &amp; AI · ERP/CRM · DevOps →</span>
+        </div>
+      </a>
+      <a href="services.html#secure-run" class="family-card rv d3" style="background-image:url('images/server-room.jpg')">
+        <div class="fam-card-overlay"></div>
+        <div class="fam-card-content">
+          <div class="srv-num">03</div>
+          <div class="srv-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="srv-title">Secure &amp; Run</div>
+          <div class="srv-text">Cybersecurity, compliance and managed IT — keeping what's built running, hardened and audited around the clock.</div>
+          <span class="fam-link">Cybersecurity · Managed IT →</span>
+        </div>
+      </a>
+      <a href="services.html#enable" class="family-card rv d1" style="background-image:url('images/desk-culture.jpg')">
+        <div class="fam-card-overlay"></div>
+        <div class="fam-card-content">
+          <div class="srv-num">04</div>
+          <div class="srv-ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="srv-title">Enable</div>
+          <div class="srv-text">Staffing, training and automation — the people and process layer that makes every other family stick.</div>
+          <span class="fam-link">Staffing · Training · Automation →</span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -1108,7 +1105,7 @@ footer{
     </div>
     <div class="g3">
       <a href="blog-post.html?slug=generative-ai-enterprise-roi" class="blog-card rv d1">
-        <div class="blog-card-img"><!-- PEXELS: "artificial intelligence office team meeting screen" --><span>AI-First Solutions</span></div>
+        <div class="blog-card-img" style="background-image:url('images/ai-network-hand.jpg')"><span>AI-First Solutions</span></div>
         <div class="blog-card-body">
           <div class="blog-card-cat">AI-First Solutions</div>
           <div class="blog-card-title">Generative AI in the Enterprise: Where the ROI Actually Shows Up</div>
@@ -1116,7 +1113,7 @@ footer{
         </div>
       </a>
       <a href="blog-post.html?slug=cloud-migration-without-chaos" class="blog-card rv d2">
-        <div class="blog-card-img"><!-- PEXELS: "cloud computing servers data center blue light" --><span>Cloud Services</span></div>
+        <div class="blog-card-img" style="background-image:url('images/office-meeting.jpg')"><span>Cloud Services</span></div>
         <div class="blog-card-body">
           <div class="blog-card-cat">Cloud Services</div>
           <div class="blog-card-title">Cloud Migration Without the Chaos: A 6-Step Framework</div>
@@ -1124,7 +1121,7 @@ footer{
         </div>
       </a>
       <a href="blog-post.html?slug=soc2-compliance-saas-guide" class="blog-card rv d3">
-        <div class="blog-card-img"><!-- PEXELS: "cybersecurity compliance office laptop lock" --><span>Cybersecurity</span></div>
+        <div class="blog-card-img" style="background-image:url('images/server-room.jpg')"><span>Cybersecurity</span></div>
         <div class="blog-card-body">
           <div class="blog-card-cat">Cybersecurity &amp; Compliance</div>
           <div class="blog-card-title">A Practical Guide to SOC 2 Compliance for Growing SaaS Companies</div>
@@ -1312,7 +1309,6 @@ function goTo(n) {
 }
 if (slides.length) {
   goTo(0);
-  setInterval(() => goTo(cur + 1), 5000);
   dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
 }
 </script>

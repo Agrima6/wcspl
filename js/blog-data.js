@@ -6,6 +6,7 @@
 window.WCSPL_BLOG = [
   {
     slug: 'business-outgrown-it-support',
+    image: 'images/office-meeting.jpg',
     title: '5 Signs Your Business Has Outgrown Its Current IT Support',
     category: 'Managed IT',
     date: '2026-07-14',
@@ -27,6 +28,7 @@ window.WCSPL_BLOG = [
   },
   {
     slug: 'power-bi-vs-tableau-2026',
+    image: 'images/desk-culture.jpg',
     title: 'Power BI vs Tableau: What Indian SMEs Should Actually Choose in 2026',
     category: 'Data & Analytics',
     date: '2026-06-22',
@@ -47,6 +49,7 @@ window.WCSPL_BLOG = [
   },
   {
     slug: 'soc2-compliance-saas-guide',
+    image: 'images/server-room.jpg',
     title: 'A Practical Guide to SOC 2 Compliance for Growing SaaS Companies',
     category: 'Cybersecurity & Compliance',
     date: '2026-05-30',
@@ -67,6 +70,7 @@ window.WCSPL_BLOG = [
   },
   {
     slug: 'generative-ai-enterprise-roi',
+    image: 'images/ai-network-hand.jpg',
     title: 'Generative AI in the Enterprise: Where the ROI Actually Shows Up',
     category: 'AI-First Solutions',
     date: '2026-04-18',
@@ -87,6 +91,7 @@ window.WCSPL_BLOG = [
   },
   {
     slug: 'sql-server-health-check-guide',
+    image: 'images/server-room.jpg',
     title: 'SQL Server Health Checks: The 10-Minute Audit That Saves You Downtime',
     category: 'Data Platform',
     date: '2026-03-25',
@@ -108,6 +113,7 @@ window.WCSPL_BLOG = [
   },
   {
     slug: 'cloud-migration-without-chaos',
+    image: 'images/office-meeting.jpg',
     title: 'Cloud Migration Without the Chaos: A 6-Step Framework',
     category: 'Cloud Services',
     date: '2026-02-11',

@@ -65,9 +65,7 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 .am-name{font-weight:700;color:var(--red-deep)}
 .am-sub{color:var(--light-mid)}
 
-.article-cover{aspect-ratio:21/9;max-width:960px;margin:0 auto;border-radius:var(--r2);background:linear-gradient(135deg,#7F1D1D,#3D0000);position:relative;overflow:hidden;box-shadow:0 30px 70px rgba(155,28,28,.15)}
-.article-cover::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:16px 16px}
-.article-cover span{position:absolute;bottom:20px;left:20px;color:rgba(255,255,255,.5);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:20px}
+.article-cover{aspect-ratio:21/9;max-width:960px;margin:0 auto;border-radius:var(--r2);background-color:#7F1D1D;background-size:cover;background-position:center;position:relative;overflow:hidden;box-shadow:0 30px 70px rgba(155,28,28,.15)}
 
 .article-body{max-width:720px;margin:0 auto;padding:56px 24px 40px}
 .article-body p{font-size:1.05rem;line-height:1.9;color:var(--ink);margin-bottom:24px}
@@ -154,7 +152,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
         <div class="am-sub" id="art-sub"></div>
       </div>
     </div>
-    <div class="article-cover rv"><span id="art-pexels-hint"></span></div>
+    <div class="article-cover rv" id="art-cover"></div>
   </section>
 
   <div class="article-body rv" id="art-body"></div>
@@ -265,7 +263,8 @@ if (!post) {
   document.getElementById('art-avatar').textContent = post.authorInitials || initials(post.author);
   document.getElementById('art-author').textContent = post.author + ', ' + post.authorCompany;
   document.getElementById('art-sub').textContent = formatDate(post.date) + ' · ' + post.readTime;
-  document.getElementById('art-pexels-hint').textContent = '';
+  const cover = document.getElementById('art-cover');
+  if (post.image) cover.style.backgroundImage = `url('${post.image}')`;
 
   const body = document.getElementById('art-body');
   body.innerHTML = post.content.map(p => `<p>${p}</p>`).join('');

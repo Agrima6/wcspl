@@ -88,9 +88,9 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .blog-card{display:block;border-radius:var(--r2);overflow:hidden;background:#fff;border:1px solid var(--border);transition:var(--t)}
 .blog-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(155,28,28,.12);border-color:transparent}
-.blog-card-img{aspect-ratio:16/10;background:linear-gradient(135deg,#7F1D1D,#3D0000);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.blog-card-img::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:14px 14px}
-.blog-card-img span{position:relative;z-index:1;color:rgba(255,255,255,.55);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:20px}
+.blog-card-img{aspect-ratio:16/10;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.blog-card-img::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,5,5,.35) 0%,rgba(26,5,5,.65) 100%)}
+.blog-card-img span{position:relative;z-index:1;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.4);background:rgba(26,5,5,.3);padding:6px 14px;border-radius:20px}
 .blog-card-body{padding:24px}
 .blog-card-cat{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
 .blog-card-title{font-family:var(--font-d);font-size:1.22rem;font-weight:600;color:var(--red-deep);line-height:1.35;margin-bottom:12px}
@@ -167,7 +167,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
 
     <!-- PEXELS: "business team office server room india" -->
     <a href="blog-post.html?slug=business-outgrown-it-support" class="blog-card rv d1">
-      <div class="blog-card-img"><span>Managed IT</span></div>
+      <div class="blog-card-img" style="background-image:url('images/office-meeting.jpg')"><span>Managed IT</span></div>
       <div class="blog-card-body">
         <div class="blog-card-cat">Managed IT</div>
         <div class="blog-card-title">5 Signs Your Business Has Outgrown Its Current IT Support</div>
@@ -178,7 +178,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
 
     <!-- PEXELS: "dashboard analytics laptop office india" -->
     <a href="blog-post.html?slug=power-bi-vs-tableau-2026" class="blog-card rv d2">
-      <div class="blog-card-img"><span>Data &amp; Analytics</span></div>
+      <div class="blog-card-img" style="background-image:url('images/desk-culture.jpg')"><span>Data &amp; Analytics</span></div>
       <div class="blog-card-body">
         <div class="blog-card-cat">Data &amp; Analytics</div>
         <div class="blog-card-title">Power BI vs Tableau: What Indian SMEs Should Actually Choose in 2026</div>
@@ -189,7 +189,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
 
     <!-- PEXELS: "cybersecurity compliance office laptop lock" -->
     <a href="blog-post.html?slug=soc2-compliance-saas-guide" class="blog-card rv d3">
-      <div class="blog-card-img"><span>Cybersecurity</span></div>
+      <div class="blog-card-img" style="background-image:url('images/server-room.jpg')"><span>Cybersecurity</span></div>
       <div class="blog-card-body">
         <div class="blog-card-cat">Cybersecurity &amp; Compliance</div>
         <div class="blog-card-title">A Practical Guide to SOC 2 Compliance for Growing SaaS Companies</div>
@@ -200,7 +200,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
 
     <!-- PEXELS: "artificial intelligence office team meeting screen" -->
     <a href="blog-post.html?slug=generative-ai-enterprise-roi" class="blog-card rv d4">
-      <div class="blog-card-img"><span>AI-First Solutions</span></div>
+      <div class="blog-card-img" style="background-image:url('images/ai-network-hand.jpg')"><span>AI-First Solutions</span></div>
       <div class="blog-card-body">
         <div class="blog-card-cat">AI-First Solutions</div>
         <div class="blog-card-title">Generative AI in the Enterprise: Where the ROI Actually Shows Up</div>
@@ -211,7 +211,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
 
     <!-- PEXELS: "database server room technician monitor" -->
     <a href="blog-post.html?slug=sql-server-health-check-guide" class="blog-card rv d5">
-      <div class="blog-card-img"><span>Data Platform</span></div>
+      <div class="blog-card-img" style="background-image:url('images/server-room.jpg')"><span>Data Platform</span></div>
       <div class="blog-card-body">
         <div class="blog-card-cat">Data Platform</div>
         <div class="blog-card-title">SQL Server Health Checks: The 10-Minute Audit That Saves You Downtime</div>
@@ -222,7 +222,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
 
     <!-- PEXELS: "cloud computing servers data center blue light" -->
     <a href="blog-post.html?slug=cloud-migration-without-chaos" class="blog-card rv d6">
-      <div class="blog-card-img"><span>Cloud Services</span></div>
+      <div class="blog-card-img" style="background-image:url('images/office-meeting.jpg')"><span>Cloud Services</span></div>
       <div class="blog-card-body">
         <div class="blog-card-cat">Cloud Services</div>
         <div class="blog-card-title">Cloud Migration Without the Chaos: A 6-Step Framework</div>
