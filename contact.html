@@ -4,10 +4,12 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Contact Us | Workmate Consultancy Services</title>
-  <meta name="description" content="Get in touch with WCS for SQL DBA, Power BI, IT Training, Managed IT, Staff Augmentation or Emergency DBA Support."/>
+  <meta name="description" content="Talk to WCSPL about IT strategy, custom software, cloud, data & AI, cybersecurity, managed IT, staffing or training. WhatsApp, email or the form below."/>
+  <link rel="icon" href="logo-v.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/chatbot.css"/>
 
   <style>
 /* ============================================================
@@ -48,22 +50,6 @@ a{text-decoration:none;color:inherit}
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-track{background:var(--cream-dk)}
 ::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
-
-/* ——— LOADER ——— */
-#loader{
-  position:fixed;inset:0;z-index:9999;
-  background:#1A0505;
-  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:28px;
-  transition:opacity .8s var(--ease),visibility .8s;
-}
-#loader.out{opacity:0;visibility:hidden;pointer-events:none}
-.ld-logo-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;animation:ldFadeUp .6s var(--ease) both}
-@keyframes ldFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.ld-logo-img{height:80px;width:auto;max-width:280px;object-fit:contain}
-.ld-tagline{font-family:var(--font-d);font-size:1.1rem;font-weight:300;color:rgba(255,255,255,0.5);letter-spacing:.14em;font-style:italic}
-.ld-bar{width:220px;height:1.5px;background:rgba(255,255,255,.08);position:relative;overflow:hidden;border-radius:2px}
-.ld-bar::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--red-mid),var(--gold));transform:scaleX(0);transform-origin:left;animation:ldFill 1.6s var(--ease) .3s forwards}
-@keyframes ldFill{to{transform:scaleX(1)}}
 
 /* ——— NAV ——— */
 nav{
@@ -401,15 +387,6 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
 </head>
 <body>
 
-<!-- LOADER -->
-<div id="loader">
-  <div class="ld-logo-wrap">
-    <img class="ld-logo-img" src="logo-v.png" alt="Workmate Consultancy Services"/>
-    <div class="ld-tagline">Proficiency first, innovation follows</div>
-  </div>
-  <div class="ld-bar"></div>
-</div>
-
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
@@ -420,6 +397,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="services.html">Services</a></li>
+      <li><a href="blog.html">Blog</a></li>
       <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
     </ul>
     <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -429,6 +407,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
   <a href="index.html">Home</a>
   <a href="about.html">About</a>
   <a href="services.html">Services</a>
+  <a href="blog.html">Blog</a>
   <a href="contact.html" class="mob-cta active">Contact Us</a>
 </nav>
 
@@ -480,12 +459,21 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
         </div>
       </a>
 
-      <a href="https://wa.me/918130176700" target="_blank" class="ch-info-card">
+      <a href="https://wa.me/918527381783" target="_blank" class="ch-info-card">
         <div class="ch-info-icon">💬</div>
         <div>
           <div class="ch-info-label">WhatsApp</div>
-          <div class="ch-info-value">Quick business-hour replies</div>
+          <div class="ch-info-value">+91 85273 81783</div>
           <div class="ch-info-sub">Mon–Sat, 9am–6pm IST</div>
+        </div>
+      </a>
+
+      <a href="mailto:support@wcspl.net" class="ch-info-card">
+        <div class="ch-info-icon">🛠️</div>
+        <div>
+          <div class="ch-info-label">Support</div>
+          <div class="ch-info-value">support@wcspl.net</div>
+          <div class="ch-info-sub">For existing clients &amp; managed accounts</div>
         </div>
       </a>
 
@@ -500,7 +488,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
 
       <div class="ch-emergency">
         <div class="ch-emg-dot"></div>
-        <div class="ch-emg-text"><strong>24/7 Emergency DBA Support</strong><br/>Database down? We respond fast — email us with URGENT in the subject.</div>
+        <div class="ch-emg-text"><strong>24/7 Emergency IT Support</strong><br/>Systems down? We respond fast — WhatsApp us or email with URGENT in the subject.</div>
       </div>
 
     </div>
@@ -531,19 +519,28 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
             </div>
           </a>
 
-          <a href="https://wa.me/918130176700" target="_blank" class="info-card rv d2">
+          <a href="https://wa.me/918527381783" target="_blank" class="info-card rv d2">
             <div class="info-card-icon">💬</div>
             <div>
               <div class="info-card-label">WhatsApp</div>
-              <div class="info-card-value">Quick replies during business hours</div>
+              <div class="info-card-value">+91 85273 81783</div>
               <div class="info-card-sub">Mon–Sat, 9am–6pm IST</div>
+            </div>
+          </a>
+
+          <a href="mailto:support@wcspl.net" class="info-card rv d3">
+            <div class="info-card-icon">🛠️</div>
+            <div>
+              <div class="info-card-label">Support</div>
+              <div class="info-card-value">support@wcspl.net</div>
+              <div class="info-card-sub">Existing clients &amp; managed accounts</div>
             </div>
           </a>
         </div>
 
         <div class="emergency-box rv d3">
-          <h4>🚨 Need Emergency DBA Support?</h4>
-          <p>Database down? Server unresponsive? Email us with URGENT in the subject and our SQL experts will prioritise your case immediately.</p>
+          <h4>🚨 Need Emergency IT Support?</h4>
+          <p>System down? Database unresponsive? WhatsApp or email us with URGENT in the subject and our team will prioritise your case immediately.</p>
           <span class="emg-badge">24/7 Emergency Coverage</span>
         </div>
 
@@ -556,7 +553,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
           <div class="quick-fact">
             <div class="quick-fact-icon">🤝</div>
             <div class="quick-fact-title">Partnership Enquiries</div>
-            <div class="quick-fact-text">Looking to partner with WCS? Mention your requirement in the message.</div>
+            <div class="quick-fact-text">Looking to partner with WCSPL? Mention your requirement in the message.</div>
           </div>
         </div>
       </div>
@@ -571,28 +568,24 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
           <div>
             <div class="selector-label">What can we help you with?</div>
             <div class="service-selector">
-              <button type="button" class="service-chip" data-value="Remote SQL DBA">Remote SQL DBA</button>
-              <button type="button" class="service-chip" data-value="Performance Tuning">Performance Tuning</button>
+              <button type="button" class="service-chip" data-value="Advise — IT Strategy / Digital Transformation">Advise</button>
+              <button type="button" class="service-chip" data-value="Build — Custom Software">Custom Software</button>
+              <button type="button" class="service-chip" data-value="Build — Cloud">Cloud</button>
+              <button type="button" class="service-chip" data-value="Build — Data, Analytics & SQL Server">Data &amp; SQL Server</button>
+              <button type="button" class="service-chip" data-value="Build — AI-First Solutions">AI-First Solutions</button>
+              <button type="button" class="service-chip" data-value="Build — ERP/CRM">ERP/CRM</button>
+              <button type="button" class="service-chip" data-value="Secure & Run — Cybersecurity">Cybersecurity</button>
+              <button type="button" class="service-chip" data-value="Secure & Run — Managed IT">Managed IT</button>
+              <button type="button" class="service-chip" data-value="Enable — Staffing">Staffing</button>
+              <button type="button" class="service-chip" data-value="Enable — IT Training">IT Training</button>
               <button type="button" class="service-chip" data-value="Emergency Support">Emergency Support</button>
-              <button type="button" class="service-chip" data-value="Power BI">Power BI</button>
-              <button type="button" class="service-chip" data-value="Web & App Dev">Web & App Dev</button>
-              <button type="button" class="service-chip" data-value="IT Training">IT Training</button>
-              <button type="button" class="service-chip" data-value="Managed IT">Managed IT</button>
-              <button type="button" class="service-chip" data-value="Staff Augmentation">Staff Augmentation</button>
               <button type="button" class="service-chip" data-value="Other">Other</button>
             </div>
           </div>
 
-          <!--
-            FORMSPREE SETUP:
-            1. Go to https://formspree.io → sign up free
-            2. Create a new form → copy your endpoint URL
-            3. Replace "https://formspree.io/f/YOUR_FORM_ID" below with your URL
-          -->
           <form
             id="wcs-form"
-            action="https://formspree.io/f/xqewnvgj"
-            
+            action="https://formspree.io/f/xrpzpgvj"
             method="POST"
             novalidate
           >
@@ -616,10 +609,16 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
               <input type="text" class="form-control" id="company" name="company" placeholder="TechNova India Pvt. Ltd."/>
             </div>
 
-            <div class="form-group">
-              <label for="email">Email Address <span class="req">*</span></label>
-              <input type="email" class="form-control" id="email" name="email" placeholder="rahul@company.com"/>
-              <div class="field-error" id="email-error">Please enter a valid email address.</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" class="form-control" id="email" name="email" placeholder="rahul@company.com"/>
+                <div class="field-error" id="email-error">Please enter a valid email address.</div>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" class="form-control" id="phone" name="phone" placeholder="+91 98765 43210"/>
+              </div>
             </div>
 
             <div class="form-group">
@@ -679,12 +678,12 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
     </div>
     <div class="faq-grid">
       <div class="faq-item rv d1">
-        <button class="faq-question" type="button">How quickly can WCS respond to a database emergency?<span class="faq-arrow">▼</span></button>
-        <div class="faq-answer"><div class="faq-answer-inner">Our emergency DBA team is available for urgent SQL Server issues — outages, unresponsive databases, recovery issues and production troubleshooting. Email us with URGENT in the subject for fastest response.</div></div>
+        <button class="faq-question" type="button">How quickly can WCSPL respond to an IT emergency?<span class="faq-arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Our on-call team is available for urgent issues — outages, unresponsive databases, security incidents and production troubleshooting. WhatsApp us or email with URGENT in the subject for the fastest response.</div></div>
       </div>
       <div class="faq-item rv d2">
         <button class="faq-question" type="button">Do I need a managed contract for emergency support?<span class="faq-arrow">▼</span></button>
-        <div class="faq-answer"><div class="faq-answer-inner">No. Emergency DBA support can be discussed as a standalone requirement. Managed clients also receive structured ongoing coverage with priority access.</div></div>
+        <div class="faq-answer"><div class="faq-answer-inner">No. Emergency support can be discussed as a standalone requirement. Managed clients also receive structured ongoing coverage with priority access.</div></div>
       </div>
       <div class="faq-item rv d3">
         <button class="faq-question" type="button">What SQL Server work does WCS support?<span class="faq-arrow">▼</span></button>
@@ -728,7 +727,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
     <div class="ft-grid">
       <div>
         <img class="ft-logo" src="logo-v.png" alt="Workmate Consultancy Services"/>
-        <p class="ft-desc">We like to say we're SQL Server experts, but our true expertise lies in making your databases work better for your business — and your people learn better for their future.</p>
+        <p class="ft-desc">Thirteen specialisms, four families, one accountable partner — strategy, software, cloud, data &amp; AI, cybersecurity, staffing and training. Proficiency first, AI-powered by default.</p>
       </div>
       <div>
         <div class="ft-head">Navigation</div>
@@ -736,26 +735,33 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="services.html">Services</a></li>
+          <li><a href="blog.html">Blog</a></li>
           <li><a href="contact.html">Contact Us</a></li>
-          <li><a href="#">Privacy Policy</a></li>
         </ul>
       </div>
       <div>
         <div class="ft-head">Services</div>
         <ul class="ft-links">
-          <li><a href="services.html#dba">Remote SQL DBA</a></li>
-          <li><a href="services.html#tuning">Performance Tuning</a></li>
-          <li><a href="services.html#bi">Power BI</a></li>
-          <li><a href="services.html#managed">Managed IT</a></li>
-          <li><a href="services.html#training">IT Training</a></li>
+          <li><a href="services.html#advise">Advise</a></li>
+          <li><a href="services.html#build">Build</a></li>
+          <li><a href="services.html#secure-run">Secure &amp; Run</a></li>
+          <li><a href="services.html#enable">Enable</a></li>
         </ul>
       </div>
       <div>
         <div class="ft-head">Get in Touch</div>
-        <div class="ft-contact-row">
+        <a class="ft-contact-row" href="https://wa.me/918527381783" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-11.8 7.8L3 21l1.7-6.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          <div>WhatsApp — +91 85273 81783</div>
+        </a>
+        <a class="ft-contact-row" href="mailto:info@wcspl.net">
           <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           <div>info@wcspl.net</div>
-        </div>
+        </a>
+        <a class="ft-contact-row" href="mailto:support@wcspl.net">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <div>support@wcspl.net</div>
+        </a>
         <div class="ft-contact-row">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <div>24/7 Emergency Support Available</div>
@@ -774,13 +780,6 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
 </footer>
 
 <script>
-/* ——— LOADER ——— */
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    document.getElementById('loader')?.classList.add('out');
-  }, 1900);
-});
-
 /* ——— NAV SCROLL ——— */
 const nav = document.querySelector('nav');
 window.addEventListener('scroll', () => {
@@ -919,6 +918,7 @@ document.querySelectorAll('.faq-question').forEach(btn => {
   });
 });
 </script>
+<script src="js/chatbot.js"></script>
 
 </body>
 </html>

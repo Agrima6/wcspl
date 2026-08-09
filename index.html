@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Workmate Consultancy Services | Complete IT Solutions</title>
-  <meta name="description" content="WCS delivers complete IT solutions — SQL DBA, Power BI analytics, web & app development, managed IT & IT training. Since 2016. 99.9% uptime SLA."/>
+  <title>Workmate Consultancy Services | AI-Powered IT Solutions</title>
+  <meta name="description" content="WCSPL delivers end-to-end technology services — strategy, custom software, cloud, data & AI, cybersecurity, managed IT, staffing and training. AI-powered by default, since 2016."/>
+  <link rel="icon" href="logo-v.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/chatbot.css"/>
   <style>
 /* ============================================================
    WCSPL — Crimson & Cream Design System (Rebuilt)
@@ -48,45 +50,6 @@ a{text-decoration:none;color:inherit}
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-track{background:var(--cream-dk)}
 ::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
-
-/* ——— LOADER ——— */
-#loader{
-  position:fixed;inset:0;z-index:9999;
-  background:#1A0505;
-  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:28px;
-  transition:opacity .8s var(--ease),visibility .8s;
-}
-#loader.out{opacity:0;visibility:hidden;pointer-events:none}
-.ld-logo-wrap{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:12px; /* reduce spacing */
-}
-@keyframes ldFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-/* Loader uses same logo as nav — white-inverted */
-.ld-logo-img{
-  height:80px;        /* control size */
-  width:auto;
-  max-width:280px;   /* prevent it from stretching */
-  object-fit:contain;
-}
-.ld-tagline{
-  font-family:var(--font-d);font-size:1.1rem;font-weight:300;
-  color:rgba(255,255,255,0.5);letter-spacing:.14em;
-  font-style:italic;
-}
-.ld-bar{
-  width:220px;height:1.5px;background:rgba(255,255,255,.08);
-  position:relative;overflow:hidden;border-radius:2px;
-}
-.ld-bar::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(90deg, var(--red-mid), var(--gold));
-  transform:scaleX(0);transform-origin:left;
-  animation:ldFill 1.6s var(--ease) .3s forwards;
-}
-@keyframes ldFill{to{transform:scaleX(1)}}
 
 /* ——— NAV ——— */
 nav{
@@ -306,6 +269,25 @@ nav.scrolled{
 }
 .gif-placeholder svg{width:48px;height:48px;stroke:rgba(255,255,255,.3);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .gif-placeholder p{font-size:.8rem;line-height:1.6;color:rgba(255,255,255,.35)}
+
+/* Hero custom illustration animation */
+.hero-illus{width:100%;height:100%}
+.hi-ring{animation:hiSpin 8s linear infinite;transform-origin:90px 90px}
+@keyframes hiSpin{to{stroke-dashoffset:-160}}
+.hi-bars rect{transform-box:fill-box;transform-origin:bottom;animation:hiGrow 2.6s var(--ease) infinite alternate}
+.hi-bars rect:nth-child(1){animation-delay:0s}
+.hi-bars rect:nth-child(2){animation-delay:.2s}
+.hi-bars rect:nth-child(3){animation-delay:.4s}
+.hi-bars rect:nth-child(4){animation-delay:.6s}
+@keyframes hiGrow{from{transform:scaleY(.75)}to{transform:scaleY(1)}}
+.hi-line{stroke-dasharray:280;stroke-dashoffset:280;animation:hiDraw 3s var(--ease) infinite}
+@keyframes hiDraw{0%{stroke-dashoffset:280}50%{stroke-dashoffset:0}100%{stroke-dashoffset:-280}}
+.hi-dots circle{animation:hiFloat 3s ease-in-out infinite}
+.hi-dots circle:nth-child(2){animation-delay:.4s}
+.hi-dots circle:nth-child(3){animation-delay:.8s}
+@keyframes hiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hi-shield{animation:hiPulse 2.4s ease-in-out infinite}
+@keyframes hiPulse{0%,100%{opacity:.85}50%{opacity:1}}
 /* Floating badge on gif */
 .gif-badge{
   position:absolute;bottom:-18px;left:-20px;
@@ -362,6 +344,10 @@ nav.scrolled{
 .about-gif-wrap img{
   width:100%;height:100%;object-fit:cover;position:absolute;inset:0;
 }
+.about-illus{width:100%;height:100%;position:absolute;inset:0}
+.ai-orbit{transform-origin:150px 160px;animation:aiSpin 14s linear infinite}
+@keyframes aiSpin{to{transform:translate(150px,160px) rotate(360deg)}}
+.ai-node,.ai-node2,.ai-node3{transform-origin:0 0}
 .about-gif-overlay{
   position:relative;z-index:1;padding:32px;width:100%;
   background:linear-gradient(to top, rgba(0,0,0,.7) 0%, transparent 100%);
@@ -444,6 +430,44 @@ nav.scrolled{
 
 /* Services grid 3-col */
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.family-card{min-height:250px;display:flex;flex-direction:column}
+.fam-link{margin-top:auto;padding-top:14px;font-size:.78rem;font-weight:600;color:var(--red);display:inline-block;transition:transform .25s}
+.family-card:hover .fam-link{transform:translateX(4px)}
+
+/* Blog cards */
+.blog-card{display:block;border-radius:var(--r2);overflow:hidden;background:var(--cream);border:1px solid var(--border);transition:var(--t)}
+.blog-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(155,28,28,.12);border-color:transparent}
+.blog-card-img{
+  aspect-ratio:16/10;background:linear-gradient(135deg,#7F1D1D,#3D0000);
+  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+}
+.blog-card-img::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:14px 14px}
+.blog-card-img span{position:relative;z-index:1;color:rgba(255,255,255,.55);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:20px}
+.blog-card-body{padding:22px}
+.blog-card-cat{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.blog-card-title{font-family:var(--font-d);font-size:1.12rem;font-weight:600;color:var(--red-deep);line-height:1.35;margin-bottom:10px}
+.blog-card-meta{font-size:.78rem;color:var(--light-mid)}
+
+/* ═══════════════════════════
+   AI BAND
+═══════════════════════════ */
+.ai-band{
+  background:linear-gradient(155deg,#1A0505 0%,#3D0000 55%,#1A0505 100%);
+  padding:88px 48px;position:relative;overflow:hidden;
+}
+.ai-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 20%,rgba(201,146,42,.14),transparent 55%),radial-gradient(ellipse at 85% 80%,rgba(155,28,28,.25),transparent 55%)}
+.ai-band-inner{max-width:1360px;margin:0 auto;position:relative;z-index:1}
+.ai-band-head{text-align:center;max-width:700px;margin:0 auto 56px}
+.ai-band-head .sec-body{margin:16px auto 0}
+.ai-band-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.ai-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r2);padding:26px;transition:var(--t)}
+.ai-item:hover{background:rgba(255,255,255,.07);transform:translateY(-4px);border-color:rgba(201,146,42,.3)}
+.ai-ico{width:42px;height:42px;background:rgba(201,146,42,.14);border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.ai-ico svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ai-item-title{font-weight:600;color:#fff;font-size:.92rem;margin-bottom:6px}
+.ai-item-text{font-size:.8rem;line-height:1.65;color:rgba(255,255,255,.5)}
+@media(max-width:1100px){.ai-band-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){.ai-band{padding:60px 24px}.ai-band-grid{grid-template-columns:1fr}}
 
 /* ═══════════════════════════
    STATS BAND
@@ -654,18 +678,6 @@ footer{
 <body>
 
 <!-- ════════════════════════════════
-     LOADER
-════════════════════════════════ -->
-<div id="loader">
-  <div class="ld-logo-wrap">
-    <!-- Same logo as navbar, white-inverted -->
-    <img class="ld-logo-img" src="logo-v.png" alt="Workmate Consultancy Services"/>
-    <div class="ld-tagline">Proficiency first, innovation follows</div>
-  </div>
-  <div class="ld-bar"></div>
-</div>
-
-<!-- ════════════════════════════════
      NAV
 ════════════════════════════════ -->
 <nav>
@@ -677,6 +689,7 @@ footer{
       <li><a href="index.html" class="active">Home</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="services.html">Services</a></li>
+      <li><a href="blog.html">Blog</a></li>
       <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
     </ul>
     <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -686,6 +699,7 @@ footer{
   <a href="index.html" class="active">Home</a>
   <a href="about.html">About</a>
   <a href="services.html">Services</a>
+  <a href="blog.html">Blog</a>
   <a href="contact.html" class="mob-cta">Contact Us</a>
 </nav>
 
@@ -703,7 +717,7 @@ footer{
   <div class="hero-left">
     <div class="hero-pill rv">
       <span class="dot"></span>
-      Complete IT Solutions Since 2016
+      Proficiency First · AI-Powered by Default
     </div>
     <h1 class="hero-h1 rv d1">
       Your Technology,<br/>
@@ -711,7 +725,7 @@ footer{
       <span class="line-normal" style="font-size:clamp(1.8rem,3vw,2.8rem);color:var(--mid);font-weight:400;margin-top:8px;display:block;">Your Business, Ahead.</span>
     </h1>
     <p class="hero-sub rv d2">
-      Workmate Consultancy Services is your end-to-end technology partner — from cloud infrastructure and cybersecurity to custom software, managed IT and workforce training. One team. Everything IT.
+      WCSPL is your end-to-end technology partner — strategy, custom software, cloud, data &amp; AI, cybersecurity, managed IT and workforce training, delivered by one team instead of six vendors. No coverage gaps. No juggling. Just results.
     </p>
     <div class="hero-btns rv d3">
       <a href="contact.html" class="btn btn-primary btn-arr">Get in Touch</a>
@@ -740,22 +754,40 @@ footer{
     </div>
   </div>
 
-  <!-- RIGHT — GIF Frame -->
+  <!-- RIGHT — Custom animated illustration -->
+  <!-- PEXELS SWAP: to use a real photo instead, search "IT team office India" on pexels.com,
+       replace the <svg class="hero-illus">...</svg> block with <img src="your-photo.jpg" alt="..."/> -->
   <div class="hero-right rv-r">
     <div class="hero-gif-frame">
-      <!-- Replace src with your animated GIF URL -->
       <div class="hero-gif-wrap">
-        <img src="https://assets-v2.lottiefiles.com/a/97fc9faa-117f-11ee-a3b3-5fb6ab9865dc/vR6mwrGRsr.gif" alt="IT Solutions in Action"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
-        <div class="gif-placeholder" style="display:none">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-
-
-        </div>
-        <div class="gif-placeholder" id="gif-ph-default">
-          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/><polyline points="7 8 12 13 17 8"/></svg>
-          <p style="font-size:.82rem;">Paste your animated GIF URL<br/>into the img src above</p>
-        </div>
+        <svg class="hero-illus" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated illustration of a technology dashboard">
+          <defs>
+            <linearGradient id="hiGrad1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C9922A"/><stop offset="100%" stop-color="#E8B85A"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="400" height="300" fill="rgba(255,255,255,.04)"/>
+          <g stroke="rgba(255,255,255,.08)" stroke-width="1">
+            <line x1="0" y1="60" x2="400" y2="60"/><line x1="0" y1="120" x2="400" y2="120"/>
+            <line x1="0" y1="180" x2="400" y2="180"/><line x1="0" y1="240" x2="400" y2="240"/>
+          </g>
+          <circle cx="90" cy="90" r="46" fill="none" stroke="url(#hiGrad1)" stroke-width="3" stroke-dasharray="220" stroke-dashoffset="60" stroke-linecap="round" class="hi-ring"/>
+          <text x="90" y="97" text-anchor="middle" fill="#fff" font-size="20" font-weight="600" font-family="Outfit,sans-serif">92%</text>
+          <g class="hi-bars">
+            <rect x="180" y="180" width="20" height="60" rx="3" fill="rgba(255,255,255,.28)"/>
+            <rect x="212" y="150" width="20" height="90" rx="3" fill="rgba(255,255,255,.45)"/>
+            <rect x="244" y="120" width="20" height="120" rx="3" fill="url(#hiGrad1)"/>
+            <rect x="276" y="160" width="20" height="80" rx="3" fill="rgba(255,255,255,.45)"/>
+          </g>
+          <polyline points="30,210 70,190 110,225 150,175 190,205" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" class="hi-line"/>
+          <g class="hi-dots" fill="#C9922A">
+            <circle cx="330" cy="70" r="4"/><circle cx="350" cy="95" r="3"/><circle cx="320" cy="110" r="3"/>
+          </g>
+          <g class="hi-shield" transform="translate(300,180)">
+            <path d="M20 0 L38 8 V22 C38 34 30 42 20 46 C10 42 2 34 2 22 V8 Z" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-opacity=".4"/>
+            <path d="M12 22 L18 28 L29 15" fill="none" stroke="#C9922A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
       </div>
       <!-- Floating badges -->
       <div class="gif-badge">
@@ -811,20 +843,28 @@ footer{
   <div class="section">
     <div class="about-wrap">
 
-      <!-- Visual with GIF -->
+      <!-- Visual: custom illustration -->
+      <!-- PEXELS SWAP: search "consultants meeting office india" on pexels.com and replace
+           the <svg class="about-illus"> below with <img src="your-photo.jpg" alt="..."/> -->
       <div class="about-visual">
         <div class="about-gif-wrap rv-l">
-          <!-- Replace src with your GIF URL for about section -->
-          <img src="https://i.pinimg.com/originals/50/99/18/509918b2b60b25cd2d683f9963f0f59a.gif" alt="WCS Team at Work"
-            onerror="this.style.display='none'"/>
-          <div class="about-gif-ph">
-            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <p style="font-size:.75rem;text-align:center;">Your About section GIF<br/>goes here</p>
+          <svg class="about-illus" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" aria-label="Illustration of a technology team collaborating">
+            <rect width="300" height="400" fill="rgba(255,255,255,.02)"/>
+            <g stroke="rgba(255,255,255,.06)"><line x1="0" y1="100" x2="300" y2="100"/><line x1="0" y1="200" x2="300" y2="200"/><line x1="0" y1="300" x2="300" y2="300"/></g>
+            <g class="ai-orbit" transform="translate(150,160)">
+              <circle r="70" fill="none" stroke="rgba(255,255,255,.15)" stroke-dasharray="4 6"/>
+              <circle r="42" fill="rgba(201,146,42,.14)" stroke="#C9922A" stroke-width="1.5"/>
+              <g class="ai-node" transform="rotate(0)"><circle cx="70" cy="0" r="7" fill="#C9922A"/></g>
+              <g class="ai-node2" transform="rotate(140)"><circle cx="70" cy="0" r="5" fill="#fff" fill-opacity=".7"/></g>
+              <g class="ai-node3" transform="rotate(250)"><circle cx="70" cy="0" r="5" fill="#fff" fill-opacity=".5"/></g>
+              <path d="M-14 -6 L0 10 L20 -16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <div class="about-gif-overlay">
+            <div class="title">One Team, Every Layer</div>
+            <div class="sub">Strategy → Build → Secure → Enable</div>
           </div>
-         
         </div>
-       
-       
       </div>
 
       <!-- Text -->
@@ -879,94 +919,76 @@ footer{
     <div class="srv-header">
       <div>
         <div class="sec-label rv">What We Do</div>
-        <h2 class="sec-title rv d1" style="margin-bottom:0">Expert Services,<br/>Delivered with Precision</h2>
+        <h2 class="sec-title rv d1" style="margin-bottom:0">13 Specialisms.<br/>Four Ways to Engage.</h2>
       </div>
-      <a href="services.html" class="btn btn-outline btn-arr rv">View All Services</a>
+      <a href="services.html" class="btn btn-outline btn-arr rv">View All 13 Services</a>
     </div>
-    <div class="g3">
-         <div class="srv-card rv d1">
+    <div class="g3 family-grid">
+      <div class="srv-card family-card rv d1">
         <div class="srv-num">01</div>
-        <div class="srv-ico">
-          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
-        </div>
-        <div class="srv-title">Web & App Development</div>
-        <div class="srv-text">Custom websites, enterprise portals and mobile apps — built for speed, scalability and business impact.</div>
+        <div class="srv-ico"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="srv-title">Advise</div>
+        <div class="srv-text">IT strategy &amp; consulting, digital transformation roadmaps — for when the decision needs to be made before the build starts.</div>
+        <a href="services.html#advise" class="fam-link">IT Strategy · Digital Transformation →</a>
       </div>
-
-      <div class="srv-card rv d2">
+      <div class="srv-card family-card rv d2">
         <div class="srv-num">02</div>
-        <div class="srv-ico">
-          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-        </div>
-        <div class="srv-title">Remote SQL DBA</div>
-        <div class="srv-text">Full-time database expertise without the full-time cost. SQL Server specialists available 24/7 for every database need.</div>
+        <div class="srv-ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div>
+        <div class="srv-title">Build</div>
+        <div class="srv-text">Custom software, cloud, data &amp; AI, ERP/CRM and DevOps — the engineering core of everything we deliver.</div>
+        <a href="services.html#build" class="fam-link">Software · Cloud · Data &amp; AI · ERP/CRM · DevOps →</a>
       </div>
-
-      <div class="srv-card rv d3">
+      <div class="srv-card family-card rv d3">
         <div class="srv-num">03</div>
-        <div class="srv-ico">
-          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        </div>
-        <div class="srv-title">Power BI & Analytics</div>
-        <div class="srv-text">Transform raw data into actionable intelligence with custom dashboards, reports and robust data architecture.</div>
+        <div class="srv-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="srv-title">Secure &amp; Run</div>
+        <div class="srv-text">Cybersecurity, compliance and managed IT — keeping what's built running, hardened and audited around the clock.</div>
+        <a href="services.html#secure-run" class="fam-link">Cybersecurity · Managed IT →</a>
       </div>
-
-   
-
-      <div class="srv-card rv d1">
+      <div class="srv-card family-card rv d1">
         <div class="srv-num">04</div>
-        <div class="srv-ico">
-          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div class="srv-title">Cybersecurity</div>
-        <div class="srv-text">Proactive threat detection, vulnerability assessments, compliance audits and end-to-end security hardening.</div>
+        <div class="srv-ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="srv-title">Enable</div>
+        <div class="srv-text">Staffing, training and automation — the people and process layer that makes every other family stick.</div>
+        <a href="services.html#enable" class="fam-link">Staffing · Training · Automation →</a>
       </div>
+    </div>
+  </div>
+</section>
 
-      <div class="srv-card rv d2">
-        <div class="srv-num">05</div>
-        <div class="srv-ico">
-          <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
-        </div>
-        <div class="srv-title">Cloud Migration</div>
-        <div class="srv-text">Seamless migration to Azure, AWS or hybrid environments — planned meticulously for zero data loss.</div>
+<!-- ════════════════════════════════
+     AI IN EVERY ENGAGEMENT
+════════════════════════════════ -->
+<section class="ai-band">
+  <div class="section" style="padding-top:0;padding-bottom:0">
+    <div class="ai-band-inner">
+      <div class="ai-band-head rv">
+        <div class="sec-label" style="color:var(--gold)">AI, Applied — Not Advertised</div>
+        <h2 class="sec-title" style="color:#fff">AI Shows Up Inside<br/>Every Engagement</h2>
+        <p class="sec-body" style="color:rgba(255,255,255,.65);max-width:620px">Not a chatbot bolted on for the demo. AI is how our own delivery works — which is why it shows up in the outcomes, not just the pitch.</p>
       </div>
-
-      <div class="srv-card rv d3">
-        <div class="srv-num">06</div>
-        <div class="srv-ico">
-          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+      <div class="ai-band-grid">
+        <div class="ai-item rv d1">
+          <div class="ai-ico"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div class="ai-item-title">Faster Development</div>
+          <div class="ai-item-text">AI-accelerated code review and scaffolding shorten build cycles without cutting corners.</div>
         </div>
-        <div class="srv-title">Managed IT Services</div>
-        <div class="srv-text">End-to-end IT management: infrastructure, networking, cloud ops, monitoring and proactive 24/7 support.</div>
-      </div>
-
-      <div class="srv-card rv d1">
-        <div class="srv-num">07</div>
-        <div class="srv-ico">
-          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <div class="ai-item rv d2">
+          <div class="ai-ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <div class="ai-item-title">Smarter QA</div>
+          <div class="ai-item-text">AI-assisted test generation catches edge cases manual scripts routinely miss.</div>
         </div>
-        <div class="srv-title">Staff Augmentation</div>
-        <div class="srv-text">Access skilled IT talent with deep domain expertise for your critical, time-bound enterprise projects.</div>
-      </div>
-
-      <div class="srv-card rv d2">
-        <div class="srv-num">08</div>
-        <div class="srv-ico">
-          <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <div class="ai-item rv d3">
+          <div class="ai-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="ai-item-title">Sharper Monitoring</div>
+          <div class="ai-item-text">AI-driven anomaly detection and incident triage in our managed services flag problems earlier.</div>
         </div>
-        <div class="srv-title">IT Training</div>
-        <div class="srv-text">Hands-on instructor-led programmes in SQL Server, Power BI, Azure, cybersecurity and more — with real projects.</div>
-      </div>
-
-      <div class="srv-card rv d3">
-        <div class="srv-num">09</div>
-        <div class="srv-ico">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div class="ai-item rv d4">
+          <div class="ai-ico"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+          <div class="ai-item-title">Cleaner Migrations</div>
+          <div class="ai-item-text">AI-augmented data migration and documentation reduce the manual grunt work of moving systems.</div>
         </div>
-        <div class="srv-title">24/7 Emergency Support</div>
-        <div class="srv-text">On-call specialists responding within 20 minutes to any IT crisis — database, server, network or application.</div>
       </div>
-
     </div>
   </div>
 </section>
@@ -1156,6 +1178,47 @@ footer{
 </section>
 
 <!-- ════════════════════════════════
+     BLOG PREVIEW
+════════════════════════════════ -->
+<section class="srv-bg">
+  <div class="section">
+    <div class="srv-header">
+      <div>
+        <div class="sec-label rv">From the Blog</div>
+        <h2 class="sec-title rv d1" style="margin-bottom:0">Notes from the Field</h2>
+      </div>
+      <a href="blog.html" class="btn btn-outline btn-arr rv">View All Articles</a>
+    </div>
+    <div class="g3">
+      <a href="blog-post.html?slug=generative-ai-enterprise-roi" class="blog-card rv d1">
+        <div class="blog-card-img"><!-- PEXELS: "artificial intelligence office team meeting screen" --><span>AI-First Solutions</span></div>
+        <div class="blog-card-body">
+          <div class="blog-card-cat">AI-First Solutions</div>
+          <div class="blog-card-title">Generative AI in the Enterprise: Where the ROI Actually Shows Up</div>
+          <div class="blog-card-meta">Priya Nair · Northwind Retail Group</div>
+        </div>
+      </a>
+      <a href="blog-post.html?slug=cloud-migration-without-chaos" class="blog-card rv d2">
+        <div class="blog-card-img"><!-- PEXELS: "cloud computing servers data center blue light" --><span>Cloud Services</span></div>
+        <div class="blog-card-body">
+          <div class="blog-card-cat">Cloud Services</div>
+          <div class="blog-card-title">Cloud Migration Without the Chaos: A 6-Step Framework</div>
+          <div class="blog-card-meta">Neha Kapoor · Kapoor Textiles Ltd.</div>
+        </div>
+      </a>
+      <a href="blog-post.html?slug=soc2-compliance-saas-guide" class="blog-card rv d3">
+        <div class="blog-card-img"><!-- PEXELS: "cybersecurity compliance office laptop lock" --><span>Cybersecurity</span></div>
+        <div class="blog-card-body">
+          <div class="blog-card-cat">Cybersecurity &amp; Compliance</div>
+          <div class="blog-card-title">A Practical Guide to SOC 2 Compliance for Growing SaaS Companies</div>
+          <div class="blog-card-meta">Karan Mehta · Nimbus Cloud Works</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
      CTA BAND
 ════════════════════════════════ -->
 <div class="cta-band">
@@ -1194,8 +1257,8 @@ footer{
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="services.html">Services</a></li>
+          <li><a href="blog.html">Blog</a></li>
           <li><a href="contact.html">Contact Us</a></li>
-          <li><a href="#">Privacy Policy</a></li>
         </ul>
       </div>
 
@@ -1203,26 +1266,28 @@ footer{
       <div>
         <div class="ft-head">Services</div>
         <ul class="ft-links">
-          <li><a href="services.html#dba">Remote SQL DBA</a></li>
-          <li><a href="services.html#bi">Power BI & Analytics</a></li>
-          <li><a href="services.html#webdev">Web & App Dev</a></li>
-          <li><a href="services.html#cloud">Cloud Migration</a></li>
-          <li><a href="services.html#security">Cybersecurity</a></li>
-          <li><a href="services.html#training">IT Training</a></li>
+          <li><a href="services.html#advise">Advise</a></li>
+          <li><a href="services.html#build">Build</a></li>
+          <li><a href="services.html#secure-run">Secure &amp; Run</a></li>
+          <li><a href="services.html#enable">Enable</a></li>
         </ul>
       </div>
 
       <!-- Contact -->
       <div>
         <div class="ft-head">Get in Touch</div>
-        <div class="ft-contact-row">
-          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <div>+91 8527381783</div>
-        </div>
-        <div class="ft-contact-row">
+        <a class="ft-contact-row" href="https://wa.me/918527381783" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-11.8 7.8L3 21l1.7-6.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          <div>WhatsApp — +91 85273 81783</div>
+        </a>
+        <a class="ft-contact-row" href="mailto:info@wcspl.net">
           <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           <div>info@wcspl.net</div>
-        </div>
+        </a>
+        <a class="ft-contact-row" href="mailto:support@wcspl.net">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <div>support@wcspl.net</div>
+        </a>
         <div class="ft-contact-row">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <div>24/7 Emergency Support Available</div>
@@ -1242,23 +1307,6 @@ footer{
 </footer>
 
 <script>
-/* ——— LOADER ——— */
-window.addEventListener('load', () => {
-  // Hide the default gif placeholder since we handle via onerror
-  const ph = document.getElementById('gif-ph-default');
-  // Check if actual gif loaded — if img exists and loaded, hide placeholder
-  const heroImg = document.querySelector('.hero-gif-wrap img');
-  if (heroImg && heroImg.complete && heroImg.naturalWidth > 0) {
-    if (ph) ph.style.display = 'none';
-  } else if (ph) {
-    ph.style.display = 'flex';
-  }
-  setTimeout(() => {
-    const ld = document.getElementById('loader');
-    if (ld) ld.classList.add('out');
-  }, 1900);
-});
-
 /* ——— NAV SCROLL ——— */
 const nav = document.querySelector('nav');
 window.addEventListener('scroll', () => {
@@ -1351,5 +1399,6 @@ if (slides.length) {
   dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
 }
 </script>
+<script src="js/chatbot.js"></script>
 </body>
 </html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title id="page-title">Blog | Workmate Consultancy Services</title>
+  <meta name="description" id="page-desc" content="Notes from the field — WCSPL blog."/>
+  <link rel="icon" href="logo-v.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/chatbot.css"/>
+  <style>
+:root {
+  --ink:#1A0505;--red:#9B1C1C;--red-mid:#B91C1C;--red-deep:#7F1D1D;--red-light:#C53030;--red-pale:#FEF2F2;
+  --cream:#FBF8F5;--cream-dk:#F3EDE8;--white:#FFFFFF;--mid:#6B4848;--light-mid:#9B7777;
+  --border:rgba(155,28,28,0.12);--border-lt:rgba(155,28,28,0.06);--gold:#C9922A;
+  --font-d:'Cormorant Garamond', Georgia, serif;--font-b:'Outfit', sans-serif;
+  --nav-h:76px;--r:6px;--r2:14px;--ease:cubic-bezier(0.4,0,0.2,1);--t:all 0.3s var(--ease);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-b);background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+::selection{background:var(--red);color:#fff}
+
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:rgba(251,248,245,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border-lt);z-index:1000;display:flex;align-items:center;transition:var(--t)}
+nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,28,.07);border-color:var(--border)}
+.nav-inner{width:100%;max-width:1360px;margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo img{height:44px;width:auto;display:block}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-links a{font-size:.88rem;font-weight:500;color:var(--mid);padding:9px 18px;border-radius:var(--r);transition:var(--t);position:relative}
+.nav-links a:hover,.nav-links a.active{color:var(--red-deep)}
+.nav-cta{background:var(--red)!important;color:#fff!important;padding:10px 26px!important;border-radius:var(--r)!important;font-weight:600!important;letter-spacing:.02em}
+.nav-cta:hover{background:var(--red-mid)!important;transform:translateY(-1px)!important;box-shadow:0 8px 22px rgba(155,28,28,.3)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;border:none;background:none;cursor:pointer;padding:8px}
+.hamburger span{display:block;width:24px;height:1.5px;background:var(--ink);transition:var(--t)}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.nav-mob{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:#fff;border-bottom:1px solid var(--border);z-index:999;padding:20px 28px 28px;flex-direction:column;gap:2px;box-shadow:0 20px 60px rgba(0,0,0,.08)}
+.nav-mob.open{display:flex}
+.nav-mob a{font-size:1.05rem;font-weight:500;color:var(--ink);padding:12px 16px;border-radius:var(--r)}
+.nav-mob a:hover{background:var(--cream-dk);color:var(--red)}
+.nav-mob .mob-cta{margin-top:10px;background:var(--red);color:#fff!important;text-align:center;font-weight:600}
+.page-wrap{padding-top:var(--nav-h)}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-b);font-size:.88rem;font-weight:600;padding:14px 28px;border-radius:var(--r);border:none;cursor:pointer;transition:var(--t)}
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:hover{background:var(--red-mid);transform:translateY(-2px);box-shadow:0 10px 28px rgba(155,28,28,.3)}
+.btn-outline{background:transparent;color:var(--red-deep);border:1.5px solid var(--red)}
+.btn-outline:hover{background:var(--red);color:#fff}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ARTICLE */
+.article-hero{background:linear-gradient(150deg,var(--cream) 45%,var(--cream-dk) 100%);padding:140px 24px 0;text-align:center}
+.breadcrumb{font-size:.8rem;color:var(--light-mid);margin-bottom:20px}
+.breadcrumb a{color:var(--red)}
+.article-cat{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);background:rgba(155,28,28,.08);padding:6px 16px;border-radius:20px;margin-bottom:20px}
+.article-title{font-family:var(--font-d);font-size:clamp(2rem,4.4vw,3.4rem);font-weight:600;line-height:1.14;color:var(--ink);max-width:820px;margin:0 auto 26px}
+.article-meta{display:flex;align-items:center;justify-content:center;gap:12px;padding-bottom:44px}
+.am-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--red-deep),var(--red-light));color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:600}
+.am-text{text-align:left;font-size:.85rem}
+.am-name{font-weight:700;color:var(--red-deep)}
+.am-sub{color:var(--light-mid)}
+
+.article-cover{aspect-ratio:21/9;max-width:960px;margin:0 auto;border-radius:var(--r2);background:linear-gradient(135deg,#7F1D1D,#3D0000);position:relative;overflow:hidden;box-shadow:0 30px 70px rgba(155,28,28,.15)}
+.article-cover::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:16px 16px}
+.article-cover span{position:absolute;bottom:20px;left:20px;color:rgba(255,255,255,.5);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:20px}
+
+.article-body{max-width:720px;margin:0 auto;padding:56px 24px 40px}
+.article-body p{font-size:1.05rem;line-height:1.9;color:var(--ink);margin-bottom:24px}
+.article-body strong{color:var(--red-deep)}
+
+.article-share{max-width:720px;margin:0 auto;padding:0 24px 56px;display:flex;align-items:center;gap:12px;border-top:1px solid var(--border);padding-top:28px}
+.share-label{font-size:.78rem;font-weight:700;color:var(--mid);margin-right:4px}
+.share-btn{width:38px;height:38px;border-radius:50%;background:var(--cream-dk);display:flex;align-items:center;justify-content:center;transition:var(--t)}
+.share-btn:hover{background:var(--red);color:#fff;transform:translateY(-2px)}
+.share-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.related{background:#fff;border-top:1px solid var(--border)}
+.related-inner{max-width:1100px;margin:0 auto;padding:64px 24px}
+.related h3{font-family:var(--font-d);font-size:1.8rem;color:var(--red-deep);margin-bottom:28px;text-align:center}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rel-card{display:block;background:var(--cream);border:1px solid var(--border);border-radius:var(--r2);padding:20px;transition:var(--t)}
+.rel-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(155,28,28,.1)}
+.rel-cat{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.rel-title{font-family:var(--font-d);font-size:1.02rem;font-weight:600;color:var(--red-deep);line-height:1.35}
+
+.article-cta{background:linear-gradient(135deg,#6B0000 0%,var(--red) 55%,#7F1D1D 100%);padding:72px 24px;text-align:center}
+.article-cta h3{font-family:var(--font-d);font-size:clamp(1.8rem,3.6vw,2.6rem);color:#fff;margin-bottom:14px}
+.article-cta p{color:rgba(255,255,255,.78);margin-bottom:28px}
+
+@media(max-width:768px){
+  :root{--nav-h:70px}
+  .article-hero{padding:100px 20px 0}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .related-grid{grid-template-columns:1fr}
+}
+
+footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
+.ft-inner{max-width:1360px;margin:0 auto}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:52px;margin-bottom:52px;align-items:start}
+.ft-logo{height:44px;width:auto;margin-bottom:18px;display:block}
+.ft-desc{font-size:.87rem;line-height:1.8;color:rgba(255,255,255,.5);max-width:290px}
+.ft-head{font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:20px}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.ft-links a{font-size:.88rem;color:rgba(255,255,255,.6);transition:color .2s}
+.ft-links a:hover{color:var(--red-light)}
+.ft-contact-row{display:flex;align-items:flex-start;gap:12px;font-size:.86rem;color:rgba(255,255,255,.6);margin-bottom:14px}
+.ft-contact-row svg{width:17px;height:17px;stroke:rgba(255,255,255,.4);fill:none;stroke-width:1.8;flex-shrink:0;margin-top:2px}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;align-items:center;justify-content:space-between;font-size:.76rem;color:rgba(255,255,255,.32)}
+.ft-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border:1px solid rgba(255,255,255,.1);border-radius:20px;font-size:.68rem;color:rgba(255,255,255,.4)}
+@media(max-width:1100px){.ft-grid{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:768px){.ft-grid{grid-template-columns:1fr;gap:28px}.ft-bottom{flex-direction:column;gap:10px;text-align:center}footer{padding:52px 24px 28px}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="logo-v.png" alt="Workmate Consultancy Services"/></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="blog.html" class="active">Blog</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="nav-mob">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="blog.html" class="active">Blog</a>
+  <a href="contact.html" class="mob-cta">Contact Us</a>
+</nav>
+
+<div class="page-wrap">
+
+<article id="article-root">
+  <section class="article-hero">
+    <div class="breadcrumb rv"><a href="blog.html">Blog</a> / <span id="bc-title"></span></div>
+    <div class="article-cat rv" id="art-cat"></div>
+    <h1 class="article-title rv" id="art-title"></h1>
+    <div class="article-meta rv">
+      <div class="am-avatar" id="art-avatar"></div>
+      <div class="am-text">
+        <div class="am-name" id="art-author"></div>
+        <div class="am-sub" id="art-sub"></div>
+      </div>
+    </div>
+    <div class="article-cover rv"><span id="art-pexels-hint"></span></div>
+  </section>
+
+  <div class="article-body rv" id="art-body"></div>
+
+  <div class="article-share">
+    <span class="share-label">Share:</span>
+    <a class="share-btn" id="share-wa" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-11.8 7.8L3 21l1.7-6.2A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
+    <a class="share-btn" id="share-mail" aria-label="Share by email"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></a>
+    <a class="share-btn" id="share-copy" href="#" aria-label="Copy link"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></a>
+  </div>
+</article>
+
+<section class="related">
+  <div class="related-inner">
+    <h3>More From the Blog</h3>
+    <div class="related-grid" id="related-grid"></div>
+  </div>
+</section>
+
+<section class="article-cta">
+  <h3>Have a Similar Challenge?</h3>
+  <p>Talk to our team — free consultation, no commitment.</p>
+  <a href="contact.html" class="btn" style="background:#fff;color:var(--red)">Get in Touch</a>
+</section>
+
+</div><!-- /page-wrap -->
+
+<footer>
+  <div class="ft-inner">
+    <div class="ft-grid">
+      <div>
+        <img class="ft-logo" src="logo-v.png" alt="Workmate Consultancy Services"/>
+        <p class="ft-desc">Thirteen specialisms, four families, one accountable partner. Proficiency first, AI-powered by default.</p>
+      </div>
+      <div>
+        <div class="ft-head">Navigation</div>
+        <ul class="ft-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-head">Services</div>
+        <ul class="ft-links">
+          <li><a href="services.html#advise">Advise</a></li>
+          <li><a href="services.html#build">Build</a></li>
+          <li><a href="services.html#secure-run">Secure &amp; Run</a></li>
+          <li><a href="services.html#enable">Enable</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-head">Get in Touch</div>
+        <a class="ft-contact-row" href="https://wa.me/918527381783" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-11.8 7.8L3 21l1.7-6.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          <div>WhatsApp — +91 85273 81783</div>
+        </a>
+        <a class="ft-contact-row" href="mailto:info@wcspl.net">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <div>info@wcspl.net</div>
+        </a>
+        <a class="ft-contact-row" href="mailto:support@wcspl.net">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <div>support@wcspl.net</div>
+        </a>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 Workmate Consultancy Services Pvt. Ltd. All rights reserved. Est. 2016.</span>
+      <span class="ft-badge">🇮🇳 Made in India</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/blog-data.js"></script>
+<script>
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => { nav && nav.classList.toggle('scrolled', window.scrollY > 30); }, { passive: true });
+const hbg = document.querySelector('.hamburger');
+const mob = document.querySelector('.nav-mob');
+hbg?.addEventListener('click', () => { hbg.classList.toggle('open'); mob?.classList.toggle('open'); });
+document.querySelectorAll('.nav-mob a').forEach(a => {
+  a.addEventListener('click', () => { hbg?.classList.remove('open'); mob?.classList.remove('open'); });
+});
+
+function initials(name){ return name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(); }
+function formatDate(iso){
+  const d = new Date(iso + 'T00:00:00');
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+const params = new URLSearchParams(window.location.search);
+const slug = params.get('slug');
+const posts = window.WCSPL_BLOG || [];
+const post = posts.find(p => p.slug === slug);
+const root = document.getElementById('article-root');
+
+if (!post) {
+  root.innerHTML = '<section class="article-hero" style="padding-bottom:80px"><h1 class="article-title">Article not found</h1><p style="color:var(--mid);margin:16px 0 28px">This post may have been moved or renamed.</p><a href="blog.html" class="btn btn-primary">Back to Blog</a></section>';
+} else {
+  document.getElementById('page-title').textContent = post.title + ' | WCSPL Blog';
+  document.getElementById('page-desc').setAttribute('content', post.excerpt);
+  document.getElementById('bc-title').textContent = post.title;
+  document.getElementById('art-cat').textContent = post.category;
+  document.getElementById('art-title').textContent = post.title;
+  document.getElementById('art-avatar').textContent = post.authorInitials || initials(post.author);
+  document.getElementById('art-author').textContent = post.author + ', ' + post.authorCompany;
+  document.getElementById('art-sub').textContent = formatDate(post.date) + ' · ' + post.readTime;
+  document.getElementById('art-pexels-hint').textContent = '';
+
+  const body = document.getElementById('art-body');
+  body.innerHTML = post.content.map(p => `<p>${p}</p>`).join('');
+
+  const pageUrl = window.location.href;
+  document.getElementById('share-wa').href = 'https://wa.me/?text=' + encodeURIComponent(post.title + ' — ' + pageUrl);
+  document.getElementById('share-mail').href = 'mailto:?subject=' + encodeURIComponent(post.title) + '&body=' + encodeURIComponent(pageUrl);
+  document.getElementById('share-copy').addEventListener('click', (e) => {
+    e.preventDefault();
+    navigator.clipboard.writeText(pageUrl);
+    e.target.closest('.share-btn').innerHTML = '✓';
+  });
+
+  const related = posts.filter(p => p.slug !== post.slug).sort(() => 0.5 - Math.random()).slice(0, 3);
+  document.getElementById('related-grid').innerHTML = related.map(p => `
+    <a class="rel-card" href="blog-post.html?slug=${p.slug}">
+      <div class="rel-cat">${p.category}</div>
+      <div class="rel-title">${p.title}</div>
+    </a>
+  `).join('');
+}
+
+document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+</script>
+<script src="js/chatbot.js"></script>
+</body>
+</html>

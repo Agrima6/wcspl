@@ -4,11 +4,13 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>About | Workmate Consultancy Services</title>
-  <meta name="description" content="Learn about Workmate Consultancy Services — a complete IT solutions company offering managed IT, cloud, cybersecurity, web & app development, SQL DBA, Power BI, staff augmentation and IT training."/>
+  <meta name="description" content="WCSPL is an AI-powered, full-spectrum technology partner — IT strategy, custom software, cloud, data & AI, cybersecurity, managed IT, staffing and training. Since 2016."/>
+  <link rel="icon" href="logo-v.png"/>
 
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/chatbot.css"/>
 
   <style>
 :root {
@@ -46,42 +48,6 @@ a{text-decoration:none;color:inherit}
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-track{background:var(--cream-dk)}
 ::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
-
-/* LOADER */
-#loader{
-  position:fixed;inset:0;z-index:9999;
-  background:#1A0505;
-  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;
-  transition:opacity .8s var(--ease),visibility .8s;
-}
-#loader.out{opacity:0;visibility:hidden;pointer-events:none}
-.ld-logo-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;animation:ldFadeUp .6s var(--ease) forwards;opacity:0}
-@keyframes ldFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.ld-logo-img{
-  height:70px;
-  max-width:260px;
-  width:auto;
-  object-fit:contain;
-  background:#fff;
-  padding:8px 14px;
-  border-radius:8px;
-}
-.ld-tagline{
-  font-family:var(--font-d);
-  font-size:1.05rem;
-  font-weight:300;
-  color:rgba(255,255,255,0.55);
-  letter-spacing:.14em;
-  font-style:italic;
-}
-.ld-bar{width:220px;height:1.5px;background:rgba(255,255,255,.08);position:relative;overflow:hidden;border-radius:2px}
-.ld-bar::after{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(90deg,var(--red-mid),var(--gold));
-  transform:scaleX(0);transform-origin:left;
-  animation:ldFill 1.6s var(--ease) .3s forwards;
-}
-@keyframes ldFill{to{transform:scaleX(1)}}
 
 /* NAV */
 nav{
@@ -245,11 +211,15 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
   background:rgba(255,255,255,.06);
 }
 .about-gif-wrap img{width:100%;height:100%;object-fit:cover}
-.about-gif-ph{
-  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
-  flex-direction:column;gap:12px;color:rgba(255,255,255,.52);padding:28px;text-align:center;
-}
-.about-gif-ph svg{width:50px;height:50px;stroke:rgba(255,255,255,.35);fill:none;stroke-width:1.5}
+.about-hero-illus{width:100%;height:100%}
+.ah-line{stroke-dasharray:520;stroke-dashoffset:520;animation:ahDraw 2.2s var(--ease) .3s forwards}
+@keyframes ahDraw{to{stroke-dashoffset:0}}
+.ah-dots circle{opacity:0;transform-box:fill-box;transform-origin:center;animation:ahPop .4s var(--ease) forwards}
+.ah-dots circle:nth-child(1){animation-delay:.3s}.ah-dots circle:nth-child(2){animation-delay:.6s}
+.ah-dots circle:nth-child(3){animation-delay:.9s}.ah-dots circle:nth-child(4){animation-delay:1.2s}
+.ah-dots circle:nth-child(5){animation-delay:1.5s}.ah-dots circle:nth-child(6){animation-delay:1.8s}
+@keyframes ahPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.ah-flag{transform-origin:360px 30px;opacity:0;animation:ahPop .5s var(--ease) 2s forwards}
 .gif-badge{
   position:absolute;bottom:-18px;left:-20px;background:#fff;border-radius:12px;padding:14px 20px;
   box-shadow:0 12px 40px rgba(0,0,0,.2);display:flex;align-items:center;gap:12px;
@@ -470,14 +440,6 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
 
 <body>
 
-<div id="loader">
-  <div class="ld-logo-wrap">
-    <img class="ld-logo-img" src="./logo-v.png" alt="Workmate Consultancy Services"/>
-    <div class="ld-tagline">Proficiency first, innovation follows</div>
-  </div>
-  <div class="ld-bar"></div>
-</div>
-
 <nav>
   <div class="nav-inner">
     <a href="index.html" class="nav-logo">
@@ -488,6 +450,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html" class="active">About</a></li>
       <li><a href="services.html">Services</a></li>
+      <li><a href="blog.html">Blog</a></li>
       <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
     </ul>
 
@@ -499,6 +462,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
   <a href="index.html">Home</a>
   <a href="about.html" class="active">About</a>
   <a href="services.html">Services</a>
+  <a href="blog.html">Blog</a>
   <a href="contact.html" class="mob-cta">Contact Us</a>
 </nav>
 
@@ -539,15 +503,23 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
     </div>
   </div>
 
+  <!-- PEXELS SWAP: search "consultants team meeting office india" on pexels.com and
+       replace the <svg class="about-hero-illus"> below with <img src="your-photo.jpg" alt="..."/> -->
   <div class="about-right rv-r">
     <div class="about-gif-frame">
       <div class="about-gif-wrap">
-        <img id="aboutHeroGif" src="" alt="Workmate IT Solutions"
-          onerror="this.style.display='none';document.getElementById('aboutGifPlaceholder').style.display='flex'"/>
-        <div class="about-gif-ph" id="aboutGifPlaceholder">
-          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/><path d="M7 8h10M7 12h6"/></svg>
-          <p>Paste your GIF URL at the top of the script below</p>
-        </div>
+        <svg class="about-hero-illus" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-label="Illustration representing WCSPL's growth journey">
+          <rect width="400" height="300" fill="rgba(255,255,255,.03)"/>
+          <polyline points="20,240 90,190 150,215 220,120 290,150 380,60" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" class="ah-line"/>
+          <g fill="#C9922A" class="ah-dots">
+            <circle cx="20" cy="240" r="5"/><circle cx="90" cy="190" r="5"/><circle cx="150" cy="215" r="5"/>
+            <circle cx="220" cy="120" r="5"/><circle cx="290" cy="150" r="5"/><circle cx="380" cy="60" r="6"/>
+          </g>
+          <g class="ah-flag" transform="translate(360,30)">
+            <path d="M0 0 L0 40" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+            <path d="M0 2 L26 10 L0 18 Z" fill="#C9922A"/>
+          </g>
+        </svg>
       </div>
 
       <div class="gif-badge">
@@ -861,33 +833,35 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="services.html">Services</a></li>
+          <li><a href="blog.html">Blog</a></li>
           <li><a href="contact.html">Contact Us</a></li>
-          <li><a href="#">Privacy Policy</a></li>
         </ul>
       </div>
 
       <div>
         <div class="ft-head">Services</div>
         <ul class="ft-links">
-          <li><a href="services.html#dba">Remote SQL DBA</a></li>
-          <li><a href="services.html#bi">Power BI & Analytics</a></li>
-          <li><a href="services.html#webdev">Web & App Dev</a></li>
-          <li><a href="services.html#cloud">Cloud Migration</a></li>
-          <li><a href="services.html#security">Cybersecurity</a></li>
-          <li><a href="services.html#training">IT Training</a></li>
+          <li><a href="services.html#advise">Advise</a></li>
+          <li><a href="services.html#build">Build</a></li>
+          <li><a href="services.html#secure-run">Secure &amp; Run</a></li>
+          <li><a href="services.html#enable">Enable</a></li>
         </ul>
       </div>
 
       <div>
         <div class="ft-head">Get in Touch</div>
-        <div class="ft-contact-row">
-          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <div>+91 8527381783</div>
-        </div>
-        <div class="ft-contact-row">
+        <a class="ft-contact-row" href="https://wa.me/918527381783" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-11.8 7.8L3 21l1.7-6.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          <div>WhatsApp — +91 85273 81783</div>
+        </a>
+        <a class="ft-contact-row" href="mailto:info@wcspl.net">
           <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           <div>info@wcspl.net</div>
-        </div>
+        </a>
+        <a class="ft-contact-row" href="mailto:support@wcspl.net">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <div>support@wcspl.net</div>
+        </a>
         <div class="ft-contact-row">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <div>24/7 Emergency Support Available</div>
@@ -907,29 +881,6 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
 </footer>
 
 <script>
-/* PUT YOUR ABOUT HERO GIF URL HERE */
-const ABOUT_HERO_GIF_URL = "https://i.pinimg.com/originals/50/78/a0/5078a05eb1b6847d93383eaa4c0ed500.gif";
-
-/* LOADER */
-window.addEventListener('load', () => {
-  const gif = document.getElementById('aboutHeroGif');
-  const ph = document.getElementById('aboutGifPlaceholder');
-
-  if (ABOUT_HERO_GIF_URL && ABOUT_HERO_GIF_URL !== "PASTE_YOUR_GIF_URL_HERE") {
-    gif.src = ABOUT_HERO_GIF_URL;
-    gif.style.display = 'block';
-    ph.style.display = 'none';
-  } else {
-    gif.style.display = 'none';
-    ph.style.display = 'flex';
-  }
-
-  setTimeout(() => {
-    const ld = document.getElementById('loader');
-    if (ld) ld.classList.add('out');
-  }, 1900);
-});
-
 /* NAV SCROLL */
 const nav = document.querySelector('nav');
 window.addEventListener('scroll', () => {
@@ -982,6 +933,7 @@ const cntObs = new IntersectionObserver(entries => {
 }, { threshold: 0.5 });
 document.querySelectorAll('.count').forEach(el => cntObs.observe(el));
 </script>
+<script src="js/chatbot.js"></script>
 
 </body>
 </html>
