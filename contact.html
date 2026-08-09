@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us | Workmate Consultancy Services</title>
+  <meta name="description" content="Get in touch with WCS for SQL DBA, Power BI, IT Training, Managed IT, Staff Augmentation or Emergency DBA Support."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+/* ============================================================
+   WCSPL — Crimson & Cream (Contact Page)
+============================================================ */
+:root {
+  --ink:        #1A0505;
+  --red:        #9B1C1C;
+  --red-mid:    #B91C1C;
+  --red-deep:   #7F1D1D;
+  --red-light:  #C53030;
+  --red-pale:   #FEF2F2;
+  --cream:      #FBF8F5;
+  --cream-dk:   #F3EDE8;
+  --white:      #FFFFFF;
+  --mid:        #6B4848;
+  --light-mid:  #9B7777;
+  --border:     rgba(155,28,28,0.12);
+  --border-lt:  rgba(155,28,28,0.06);
+  --gold:       #C9922A;
+
+  --font-d: 'Cormorant Garamond', Georgia, serif;
+  --font-b: 'Outfit', sans-serif;
+
+  --nav-h: 76px;
+  --r:  6px;
+  --r2: 14px;
+  --ease: cubic-bezier(0.4,0,0.2,1);
+  --t:  all 0.3s var(--ease);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-b);background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+::selection{background:var(--red);color:#fff}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--cream-dk)}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
+
+/* ——— LOADER ——— */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:#1A0505;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:28px;
+  transition:opacity .8s var(--ease),visibility .8s;
+}
+#loader.out{opacity:0;visibility:hidden;pointer-events:none}
+.ld-logo-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;animation:ldFadeUp .6s var(--ease) both}
+@keyframes ldFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ld-logo-img{height:80px;width:auto;max-width:280px;object-fit:contain}
+.ld-tagline{font-family:var(--font-d);font-size:1.1rem;font-weight:300;color:rgba(255,255,255,0.5);letter-spacing:.14em;font-style:italic}
+.ld-bar{width:220px;height:1.5px;background:rgba(255,255,255,.08);position:relative;overflow:hidden;border-radius:2px}
+.ld-bar::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--red-mid),var(--gold));transform:scaleX(0);transform-origin:left;animation:ldFill 1.6s var(--ease) .3s forwards}
+@keyframes ldFill{to{transform:scaleX(1)}}
+
+/* ——— NAV ——— */
+nav{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);
+  background:rgba(251,248,245,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border-lt);z-index:1000;display:flex;align-items:center;transition:var(--t);
+}
+nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,28,.07);border-color:var(--border)}
+.nav-inner{width:100%;max-width:1360px;margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo img{height:44px;width:auto;display:block}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-links a{font-size:.88rem;font-weight:500;color:var(--mid);padding:9px 18px;border-radius:var(--r);transition:var(--t);position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:5px;left:18px;right:18px;height:1.5px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav-links a:hover,.nav-links a.active{color:var(--red-deep)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-cta{background:var(--red)!important;color:#fff!important;padding:10px 26px!important;border-radius:var(--r)!important;font-weight:600!important;letter-spacing:.02em;transition:background .3s,transform .3s,box-shadow .3s!important}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--red-mid)!important;transform:translateY(-1px)!important;box-shadow:0 8px 22px rgba(155,28,28,.3)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;border:none;background:none;cursor:pointer;padding:8px}
+.hamburger span{display:block;width:24px;height:1.5px;background:var(--ink);transition:var(--t)}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.nav-mob{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:#fff;border-bottom:1px solid var(--border);z-index:999;padding:20px 28px 28px;flex-direction:column;gap:2px;box-shadow:0 20px 60px rgba(0,0,0,.08)}
+.nav-mob.open{display:flex}
+.nav-mob a{font-size:1.05rem;font-weight:500;color:var(--ink);padding:12px 16px;border-radius:var(--r);transition:background .2s}
+.nav-mob a:hover{background:var(--cream-dk);color:var(--red)}
+.nav-mob a.active{color:var(--red);font-weight:600}
+.nav-mob .mob-cta{margin-top:10px;background:var(--red);color:#fff!important;text-align:center;font-weight:600}
+
+.page-wrap{padding-top:var(--nav-h)}
+
+/* ——— SECTION ——— */
+.section{padding:96px 48px;max-width:1360px;margin:0 auto}
+.sec-label{font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:14px;display:inline-flex;align-items:center;gap:10px}
+.sec-label::before{content:'';width:28px;height:1px;background:var(--red);display:block}
+.sec-title{font-family:var(--font-d);font-size:clamp(2.2rem,4vw,3.4rem);font-weight:600;line-height:1.1;color:var(--red-deep);margin-bottom:20px}
+.sec-body{font-size:1rem;line-height:1.85;color:var(--mid);max-width:560px}
+
+/* ——— BUTTONS ——— */
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-b);font-size:.88rem;font-weight:600;padding:14px 28px;border-radius:var(--r);border:none;cursor:pointer;transition:var(--t);letter-spacing:.02em}
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:hover{background:var(--red-mid);transform:translateY(-2px);box-shadow:0 10px 28px rgba(155,28,28,.3)}
+.btn-outline{background:transparent;color:var(--red-deep);border:1.5px solid var(--red)}
+.btn-outline:hover{background:var(--red);color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.btn-arr::after{content:'→';transition:transform .25s}
+.btn-arr:hover::after{transform:translateX(5px)}
+
+/* ——— REVEAL ——— */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-28px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.rv-l.in{opacity:1;transform:none}
+.rv-r{opacity:0;transform:translateX(28px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.rv-r.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ══════════════════════════════════
+   CONTACT HERO — split like services
+══════════════════════════════════ */
+.contact-hero{
+  min-height:72vh;display:grid;grid-template-columns:1fr 1fr;
+  align-items:stretch;position:relative;overflow:hidden;
+}
+
+/* Left cream side */
+.ch-left{
+  position:relative;z-index:1;
+  padding:120px 56px 80px 80px;
+  display:flex;flex-direction:column;justify-content:center;
+  background:var(--cream);
+}
+.ch-left::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(to right,rgba(155,28,28,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(155,28,28,.04) 1px,transparent 1px);
+  background-size:68px 68px;
+  mask-image:radial-gradient(ellipse 80% 80% at 30% 50%,black 20%,transparent 100%);
+  pointer-events:none;
+}
+
+/* Right dark red panel */
+.ch-right{
+  background:linear-gradient(145deg,#7F1D1D 0%,#9B1C1C 45%,#5C0A0A 100%);
+  position:relative;display:flex;align-items:center;justify-content:center;
+  padding:80px 56px;
+  clip-path:polygon(6% 0,100% 0,100% 100%,0 100%);
+}
+.ch-right::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(201,146,42,.1) 0%,transparent 55%);pointer-events:none}
+.ch-right::after{content:'';position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.03) 1px,transparent 1px);background-size:52px 52px;pointer-events:none}
+
+.breadcrumb{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;color:var(--light-mid);margin-bottom:24px}
+.breadcrumb a{color:var(--mid);transition:color .2s}
+.breadcrumb a:hover{color:var(--red)}
+
+.ch-kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(155,28,28,.08);border:1px solid rgba(155,28,28,.2);border-radius:30px;padding:6px 16px;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:28px}
+.ch-kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.6)}}
+
+.ch-h1{font-family:var(--font-d);font-size:clamp(2.8rem,4.8vw,4.4rem);font-weight:600;line-height:1.05;color:var(--ink);margin-bottom:22px}
+.ch-h1 em{font-style:italic;color:var(--red-deep)}
+.ch-sub{font-size:1rem;line-height:1.85;color:var(--mid);max-width:460px;margin-bottom:36px}
+.ch-actions{display:flex;gap:14px;flex-wrap:wrap}
+
+/* Contact info cards on dark side */
+.ch-info-stack{
+  display:flex;flex-direction:column;gap:14px;
+  width:100%;max-width:420px;position:relative;z-index:1;
+}
+
+.ch-info-card{
+  display:flex;align-items:flex-start;gap:16px;
+  padding:22px;
+  border-radius:16px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.1);
+  color:#fff;
+  transition:var(--t);
+  text-decoration:none;
+}
+.ch-info-card:hover{background:rgba(255,255,255,.13);border-color:rgba(201,146,42,.3);transform:translateX(4px)}
+
+.ch-info-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:1.3rem;
+}
+.ch-info-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.45);margin-bottom:3px}
+.ch-info-value{font-weight:700;color:#fff;font-size:.98rem}
+.ch-info-sub{color:rgba(255,255,255,.5);font-size:.76rem;margin-top:2px}
+
+/* Emergency badge */
+.ch-emergency{
+  margin-top:4px;
+  background:rgba(201,146,42,.12);
+  border:1px solid rgba(201,146,42,.25);
+  border-radius:12px;
+  padding:16px 20px;
+  display:flex;align-items:center;gap:12px;
+}
+.ch-emg-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:blink 1.4s infinite}
+.ch-emg-text{font-size:.8rem;color:rgba(255,255,255,.7);line-height:1.55}
+.ch-emg-text strong{color:rgba(255,255,255,.9)}
+
+/* ══════════════════════════════════
+   CONTACT LAYOUT — info + form
+══════════════════════════════════ */
+.contact-section{background:var(--cream-dk)}
+.contact-layout{
+  display:grid;grid-template-columns:.85fr 1.15fr;
+  gap:72px;align-items:start;
+}
+
+/* Left info column */
+.info-cards{display:grid;gap:14px;margin-top:36px}
+.info-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r2);
+  padding:22px;display:flex;gap:16px;align-items:flex-start;
+  transition:var(--t);color:inherit;text-decoration:none;
+}
+.info-card:hover{transform:translateX(4px);border-color:transparent;box-shadow:0 16px 48px rgba(155,28,28,.08)}
+.info-card-icon{width:48px;height:48px;border-radius:12px;background:var(--red-pale);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0;transition:background .3s}
+.info-card:hover .info-card-icon{background:var(--red)}
+.info-card-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--light-mid);margin-bottom:3px}
+.info-card-value{font-size:.98rem;font-weight:700;color:var(--red-deep);margin-bottom:2px}
+.info-card-sub{font-size:.78rem;color:var(--mid);line-height:1.5}
+
+.emergency-box{
+  margin-top:20px;
+  background:linear-gradient(145deg,#7F1D1D,#5C0A0A);
+  border-radius:var(--r2);padding:28px;position:relative;overflow:hidden;
+}
+.emergency-box::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 30%,rgba(201,146,42,.15) 0%,transparent 36%)}
+.emergency-box>*{position:relative;z-index:1}
+.emergency-box h4{font-family:var(--font-d);font-size:1.4rem;font-weight:600;color:#fff;margin-bottom:8px;line-height:1.2}
+.emergency-box p{color:rgba(255,255,255,.65);font-size:.86rem;line-height:1.72;margin-bottom:16px}
+.emg-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;padding:7px 15px;font-size:.76rem;color:rgba(255,255,255,.8);font-weight:600;
+}
+.emg-badge::before{content:'';width:7px;height:7px;background:var(--gold);border-radius:50%;animation:blink 1.4s infinite}
+
+/* Quick facts */
+.quick-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.quick-fact{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:20px}
+.quick-fact-icon{font-size:1.6rem;margin-bottom:8px}
+.quick-fact-title{font-size:.84rem;font-weight:700;color:var(--red-deep);margin-bottom:4px}
+.quick-fact-text{color:var(--mid);font-size:.76rem;line-height:1.55}
+
+/* ══════════════════════════════════
+   FORM PANEL
+══════════════════════════════════ */
+.form-panel{
+  background:#fff;border:1px solid var(--border);border-radius:24px;
+  padding:48px;position:sticky;top:calc(var(--nav-h) + 24px);
+  box-shadow:0 24px 80px rgba(155,28,28,.07);
+}
+.form-title{font-family:var(--font-d);font-size:2rem;font-weight:600;line-height:1.1;color:var(--red-deep);margin-bottom:6px}
+.form-sub{color:var(--mid);font-size:.88rem;margin-bottom:28px;line-height:1.7}
+
+/* Service chips */
+.selector-label{display:block;font-size:.78rem;font-weight:700;color:var(--ink);margin-bottom:10px;letter-spacing:.02em}
+.service-selector{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.service-chip{
+  padding:7px 14px;border:1.5px solid var(--border);
+  border-radius:999px;font-family:var(--font-b);font-size:.76rem;font-weight:600;
+  color:var(--mid);background:transparent;cursor:pointer;transition:var(--t);
+}
+.service-chip:hover{border-color:var(--red);color:var(--red)}
+.service-chip.selected{background:var(--red);color:#fff;border-color:var(--red)}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:.78rem;font-weight:700;color:var(--ink);margin-bottom:7px;letter-spacing:.02em}
+.req{color:var(--red)}
+
+.form-control{
+  width:100%;padding:12px 16px;
+  border:1.5px solid var(--border);border-radius:var(--r);
+  font-family:var(--font-b);font-size:.9rem;color:var(--ink);
+  background:var(--cream);transition:border-color .2s,box-shadow .2s,background .2s;outline:none;
+}
+.form-control:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(155,28,28,.08);background:#fff}
+.form-control.error{border-color:var(--red-mid)}
+.form-control::placeholder{color:rgba(107,72,72,.4)}
+textarea.form-control{resize:vertical;min-height:120px}
+select.form-control{
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239B7777' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;cursor:pointer;
+}
+.char-count{font-size:.7rem;color:var(--light-mid);text-align:right;margin-top:4px}
+.field-error{display:none;font-size:.72rem;color:var(--red-mid);margin-top:4px}
+.field-error.show{display:block}
+
+.btn-submit{
+  width:100%;background:var(--red);color:#fff;border:none;
+  padding:15px 28px;border-radius:var(--r);font-family:var(--font-b);
+  font-size:.92rem;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:var(--t);
+}
+.btn-submit:hover{background:var(--red-mid);transform:translateY(-2px);box-shadow:0 10px 28px rgba(155,28,28,.24)}
+.btn-submit.loading{pointer-events:none;opacity:.72}
+
+.form-privacy{display:flex;align-items:flex-start;gap:8px;margin-top:12px;color:var(--light-mid);font-size:.72rem;line-height:1.55}
+.form-privacy svg{flex-shrink:0;margin-top:2px;stroke:var(--light-mid)}
+
+/* Success state */
+.form-success{display:none;text-align:center;padding:44px 12px}
+.form-success.show{display:block}
+.form-content.hide{display:none}
+.success-icon{width:76px;height:76px;border-radius:50%;background:var(--red-pale);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 22px}
+.success-title{font-family:var(--font-d);color:var(--red-deep);font-size:1.8rem;font-weight:600;margin-bottom:10px}
+.success-sub{color:var(--mid);line-height:1.7;font-size:.9rem}
+
+/* ══════════════════════════════════
+   FAQ
+══════════════════════════════════ */
+.faq-section{background:var(--cream)}
+.faq-head{text-align:center;margin-bottom:48px}
+.faq-head .sec-label{justify-content:center}
+.faq-head .sec-title{margin:0 auto}
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.faq-item{background:#fff;border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:var(--t)}
+.faq-item:hover{box-shadow:0 14px 42px rgba(155,28,28,.06)}
+.faq-question{width:100%;text-align:left;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:var(--font-b);font-size:.9rem;font-weight:700;color:var(--red-deep);background:none;border:none;cursor:pointer}
+.faq-arrow{width:26px;height:26px;border-radius:50%;background:var(--red-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.7rem;transition:var(--t);color:var(--red)}
+.faq-item.open .faq-arrow{transform:rotate(180deg);background:var(--red);color:#fff}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .38s ease}
+.faq-item.open .faq-answer{max-height:220px}
+.faq-answer-inner{padding:0 22px 20px;color:var(--mid);line-height:1.72;font-size:.86rem}
+
+/* ══════════════════════════════════
+   LOCATION
+══════════════════════════════════ */
+.map-section{background:var(--cream-dk)}
+.map-placeholder{
+  border-radius:20px;overflow:hidden;border:1px solid var(--border);
+  min-height:300px;background:linear-gradient(145deg,#7F1D1D,#5C0A0A);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  gap:12px;color:#fff;position:relative;text-align:center;padding:40px 24px;
+}
+.map-placeholder::before{content:'';position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.04) 1px,transparent 1px);background-size:42px 42px}
+.map-placeholder>*{position:relative;z-index:1}
+.map-pin{font-size:3rem}
+.map-text{font-family:var(--font-d);font-size:1.5rem;font-weight:600}
+.map-sub{color:rgba(255,255,255,.6);font-size:.84rem}
+.map-btn{margin-top:8px;background:var(--gold);color:#fff;padding:10px 20px;border-radius:var(--r);font-size:.82rem;font-weight:700;transition:var(--t);display:inline-block}
+.map-btn:hover{background:#b07d1f;transform:translateY(-2px)}
+
+/* ══════════════════════════════════
+   FOOTER
+══════════════════════════════════ */
+footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
+.ft-inner{max-width:1360px;margin:0 auto}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:52px;margin-bottom:52px;align-items:start}
+.ft-logo{height:44px;width:auto;margin-bottom:18px;display:block}
+.ft-desc{font-size:.87rem;line-height:1.8;color:rgba(255,255,255,.5);max-width:290px}
+.ft-head{font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:20px}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.ft-links a{font-size:.88rem;color:rgba(255,255,255,.6);transition:color .2s}
+.ft-links a:hover{color:var(--red-light)}
+.ft-contact-row{display:flex;align-items:flex-start;gap:12px;font-size:.86rem;color:rgba(255,255,255,.6);margin-bottom:14px}
+.ft-contact-row svg{width:17px;height:17px;stroke:rgba(255,255,255,.4);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;margin-top:2px}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;align-items:center;justify-content:space-between;font-size:.76rem;color:rgba(255,255,255,.32)}
+.ft-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border:1px solid rgba(255,255,255,.1);border-radius:20px;font-size:.68rem;color:rgba(255,255,255,.4)}
+
+/* ——— RESPONSIVE ——— */
+@media(max-width:1100px){
+  .contact-hero{grid-template-columns:1fr;min-height:auto}
+  .ch-right{clip-path:none;padding:60px 40px}
+  .ch-left{padding:80px 40px 50px}
+  .contact-layout{grid-template-columns:1fr}
+  .form-panel{position:static}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media(max-width:768px){
+  :root{--nav-h:70px}
+  .section{padding:60px 24px}
+  .ch-left{padding:64px 24px 40px}
+  .ch-right{padding:40px 24px 60px}
+  .form-panel{padding:32px 20px;border-radius:16px}
+  .form-row,.faq-grid,.quick-facts{grid-template-columns:1fr}
+  .map-section,.faq-section{padding:0}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .ft-grid{grid-template-columns:1fr;gap:28px}
+  .ft-bottom{flex-direction:column;gap:10px;text-align:center}
+  footer{padding:52px 24px 28px}
+}
+  </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-logo-wrap">
+    <img class="ld-logo-img" src="logo-v.png" alt="Workmate Consultancy Services"/>
+    <div class="ld-tagline">Proficiency first, innovation follows</div>
+  </div>
+  <div class="ld-bar"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="logo-v.png" alt="Workmate Consultancy Services"/>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="nav-mob">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="contact.html" class="mob-cta active">Contact Us</a>
+</nav>
+
+<div class="page-wrap">
+
+<!-- ════════════════════════════
+     HERO
+════════════════════════════ -->
+<section class="contact-hero">
+
+  <!-- Left: text -->
+  <div class="ch-left">
+    <div class="breadcrumb rv">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span style="color:var(--red)">Contact</span>
+    </div>
+
+    <div class="ch-kicker rv d1">
+      <span class="dot"></span>
+      Talk to Our Experts
+    </div>
+
+    <h1 class="ch-h1 rv d2">
+      Let's Start a<br/>
+      <em>Conversation.</em>
+    </h1>
+
+    <p class="ch-sub rv d3">
+      Tell us what you need. Our team will get back to you within one business day. For urgent database issues, reach out via WhatsApp or email directly.
+    </p>
+
+    <div class="ch-actions rv d4">
+      <a href="#contact-form" class="btn btn-primary btn-arr">Send a Message</a>
+      <a href="mailto:info@wcspl.net" class="btn btn-outline">✉️ Email Us</a>
+    </div>
+  </div>
+
+  <!-- Right: contact cards -->
+  <div class="ch-right">
+    <div class="ch-info-stack rv-r">
+
+      <a href="mailto:info@wcspl.net" class="ch-info-card">
+        <div class="ch-info-icon">✉️</div>
+        <div>
+          <div class="ch-info-label">Email</div>
+          <div class="ch-info-value">info@wcspl.net</div>
+          <div class="ch-info-sub">Response within one business day</div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/918130176700" target="_blank" class="ch-info-card">
+        <div class="ch-info-icon">💬</div>
+        <div>
+          <div class="ch-info-label">WhatsApp</div>
+          <div class="ch-info-value">Quick business-hour replies</div>
+          <div class="ch-info-sub">Mon–Sat, 9am–6pm IST</div>
+        </div>
+      </a>
+
+      <div class="ch-info-card" style="cursor:default;">
+        <div class="ch-info-icon">📍</div>
+        <div>
+          <div class="ch-info-label">Location</div>
+          <div class="ch-info-value">Gurgaon, Haryana, India</div>
+          <div class="ch-info-sub">Remote services delivered globally</div>
+        </div>
+      </div>
+
+      <div class="ch-emergency">
+        <div class="ch-emg-dot"></div>
+        <div class="ch-emg-text"><strong>24/7 Emergency DBA Support</strong><br/>Database down? We respond fast — email us with URGENT in the subject.</div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════
+     CONTACT LAYOUT
+════════════════════════════ -->
+<section class="contact-section" id="contact-form">
+  <div class="section">
+    <div class="contact-layout">
+
+      <!-- LEFT INFO -->
+      <div>
+        <div class="sec-label rv">Reach Us</div>
+        <h2 class="sec-title rv d1">We're Here<br/>Whenever You Need Us</h2>
+        <p class="sec-body rv d2">Whether you have a quick question or need enterprise database support — we'd love to hear from you.</p>
+
+        <div class="info-cards">
+          <a href="mailto:info@wcspl.net" class="info-card rv d1">
+            <div class="info-card-icon">✉️</div>
+            <div>
+              <div class="info-card-label">Email Us</div>
+              <div class="info-card-value">info@wcspl.net</div>
+              <div class="info-card-sub">We respond within one business day</div>
+            </div>
+          </a>
+
+          <a href="https://wa.me/918130176700" target="_blank" class="info-card rv d2">
+            <div class="info-card-icon">💬</div>
+            <div>
+              <div class="info-card-label">WhatsApp</div>
+              <div class="info-card-value">Quick replies during business hours</div>
+              <div class="info-card-sub">Mon–Sat, 9am–6pm IST</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="emergency-box rv d3">
+          <h4>🚨 Need Emergency DBA Support?</h4>
+          <p>Database down? Server unresponsive? Email us with URGENT in the subject and our SQL experts will prioritise your case immediately.</p>
+          <span class="emg-badge">24/7 Emergency Coverage</span>
+        </div>
+
+        <div class="quick-facts rv d4">
+          <div class="quick-fact">
+            <div class="quick-fact-icon">🎓</div>
+            <div class="quick-fact-title">IT Training Enquiries</div>
+            <div class="quick-fact-text">Select "IT Training" in the form and we'll share batch details and schedules.</div>
+          </div>
+          <div class="quick-fact">
+            <div class="quick-fact-icon">🤝</div>
+            <div class="quick-fact-title">Partnership Enquiries</div>
+            <div class="quick-fact-text">Looking to partner with WCS? Mention your requirement in the message.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT FORM — Formspree -->
+      <div class="form-panel rv-r">
+        <div class="form-content" id="form-content">
+          <div class="form-title">Send Us a Message</div>
+          <div class="form-sub">Fill out the form and our team will be in touch promptly.</div>
+
+          <!-- Service chips (visual only — value copied to hidden input) -->
+          <div>
+            <div class="selector-label">What can we help you with?</div>
+            <div class="service-selector">
+              <button type="button" class="service-chip" data-value="Remote SQL DBA">Remote SQL DBA</button>
+              <button type="button" class="service-chip" data-value="Performance Tuning">Performance Tuning</button>
+              <button type="button" class="service-chip" data-value="Emergency Support">Emergency Support</button>
+              <button type="button" class="service-chip" data-value="Power BI">Power BI</button>
+              <button type="button" class="service-chip" data-value="Web & App Dev">Web & App Dev</button>
+              <button type="button" class="service-chip" data-value="IT Training">IT Training</button>
+              <button type="button" class="service-chip" data-value="Managed IT">Managed IT</button>
+              <button type="button" class="service-chip" data-value="Staff Augmentation">Staff Augmentation</button>
+              <button type="button" class="service-chip" data-value="Other">Other</button>
+            </div>
+          </div>
+
+          <!--
+            FORMSPREE SETUP:
+            1. Go to https://formspree.io → sign up free
+            2. Create a new form → copy your endpoint URL
+            3. Replace "https://formspree.io/f/YOUR_FORM_ID" below with your URL
+          -->
+          <form
+            id="wcs-form"
+            action="https://formspree.io/f/xqewnvgj"
+            
+            method="POST"
+            novalidate
+          >
+            <!-- Hidden: selected service chip value -->
+            <input type="hidden" id="selected-service" name="service_interest"/>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name <span class="req">*</span></label>
+                <input type="text" class="form-control" id="fname" name="first_name" placeholder="Rahul"/>
+                <div class="field-error" id="fname-error">Please enter your first name.</div>
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" class="form-control" id="lname" name="last_name" placeholder="Sharma"/>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="company">Company Name</label>
+              <input type="text" class="form-control" id="company" name="company" placeholder="TechNova India Pvt. Ltd."/>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address <span class="req">*</span></label>
+              <input type="email" class="form-control" id="email" name="email" placeholder="rahul@company.com"/>
+              <div class="field-error" id="email-error">Please enter a valid email address.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="source">How did you hear about us?</label>
+              <select class="form-control" id="source" name="source">
+                <option value="">Select an option</option>
+                <option>Google Search</option>
+                <option>LinkedIn</option>
+                <option>Referral from a colleague</option>
+                <option>Social Media</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Your Message <span class="req">*</span></label>
+              <textarea class="form-control" id="message" name="message" placeholder="Tell us about your project or challenge — the more detail, the better we can help…" maxlength="500"></textarea>
+              <div class="char-count"><span id="char-used">0</span>/500</div>
+              <div class="field-error" id="message-error">Please write a brief message.</div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submit-btn">
+              <span id="btn-text">Send Message</span>
+              <span id="btn-icon">→</span>
+            </button>
+
+            <div class="form-privacy">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              We respect your privacy and will never share your information with third parties.
+            </div>
+          </form>
+        </div>
+
+        <div class="form-success" id="form-success">
+          <div class="success-icon">✅</div>
+          <div class="success-title">Message Sent!</div>
+          <div class="success-sub">
+            Thank you for reaching out. Our team will be in touch within one business day.<br/><br/>
+            For urgent support, email <strong>info@wcspl.net</strong> with URGENT in the subject.
+          </div>
+          <button onclick="resetForm()" class="btn btn-outline" style="margin-top:24px">Send Another Message</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     FAQ
+════════════════════════════ -->
+<section class="faq-section">
+  <div class="section">
+    <div class="faq-head">
+      <div class="sec-label rv">Common Questions</div>
+      <h2 class="sec-title rv d1">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item rv d1">
+        <button class="faq-question" type="button">How quickly can WCS respond to a database emergency?<span class="faq-arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Our emergency DBA team is available for urgent SQL Server issues — outages, unresponsive databases, recovery issues and production troubleshooting. Email us with URGENT in the subject for fastest response.</div></div>
+      </div>
+      <div class="faq-item rv d2">
+        <button class="faq-question" type="button">Do I need a managed contract for emergency support?<span class="faq-arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">No. Emergency DBA support can be discussed as a standalone requirement. Managed clients also receive structured ongoing coverage with priority access.</div></div>
+      </div>
+      <div class="faq-item rv d3">
+        <button class="faq-question" type="button">What SQL Server work does WCS support?<span class="faq-arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">SQL DBA operations, performance tuning, migration planning, monitoring, high availability, disaster recovery and full BI integrations including Power BI and the SQL Server BI stack.</div></div>
+      </div>
+      <div class="faq-item rv d4">
+        <button class="faq-question" type="button">How are IT training sessions structured?<span class="faq-arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Focused and interactive small-batch sessions (max 5 students), with instructor-led and self-paced options. All content is based on real production scenarios — no textbook filler.</div></div>
+      </div>
+      <div class="faq-item rv d1">
+        <button class="faq-question" type="button">Can WCS help with SQL Server migrations?<span class="faq-arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes. WCS can plan and execute SQL Server migrations, upgrades and continuity strategies while minimising business disruption throughout the process.</div></div>
+      </div>
+      <div class="faq-item rv d2">
+        <button class="faq-question" type="button">How does staff augmentation work with WCS?<span class="faq-arrow">▼</span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">We understand your project requirement, identify matching technical talent from our vetted pool and support flexible short-term or long-term engagement models with fast onboarding.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     LOCATION
+════════════════════════════ -->
+<section class="map-section">
+  <div class="section">
+    <div class="map-placeholder rv">
+      <div class="map-pin">📍</div>
+      <div class="map-text">Workmate Consultancy Services</div>
+      <div class="map-sub">Gurgaon, Haryana, India · Remote Services Delivered Globally</div>
+      <a href="https://maps.google.com/?q=Manesar+Haryana+India" target="_blank" class="map-btn">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+</div><!-- /page-wrap -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-inner">
+    <div class="ft-grid">
+      <div>
+        <img class="ft-logo" src="logo-v.png" alt="Workmate Consultancy Services"/>
+        <p class="ft-desc">We like to say we're SQL Server experts, but our true expertise lies in making your databases work better for your business — and your people learn better for their future.</p>
+      </div>
+      <div>
+        <div class="ft-head">Navigation</div>
+        <ul class="ft-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-head">Services</div>
+        <ul class="ft-links">
+          <li><a href="services.html#dba">Remote SQL DBA</a></li>
+          <li><a href="services.html#tuning">Performance Tuning</a></li>
+          <li><a href="services.html#bi">Power BI</a></li>
+          <li><a href="services.html#managed">Managed IT</a></li>
+          <li><a href="services.html#training">IT Training</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-head">Get in Touch</div>
+        <div class="ft-contact-row">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <div>info@wcspl.net</div>
+        </div>
+        <div class="ft-contact-row">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div>24/7 Emergency Support Available</div>
+        </div>
+        <div class="ft-contact-row">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>Gurgaon, Haryana, India</div>
+        </div>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2025 Workmate Consultancy Services Pvt. Ltd. All rights reserved.</span>
+      <span class="ft-badge">🇮🇳 Made in India</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ——— LOADER ——— */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader')?.classList.add('out');
+  }, 1900);
+});
+
+/* ——— NAV SCROLL ——— */
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav?.classList.toggle('scrolled', window.scrollY > 30);
+}, { passive: true });
+
+/* ——— HAMBURGER ——— */
+const hbg = document.querySelector('.hamburger');
+const mob = document.querySelector('.nav-mob');
+hbg?.addEventListener('click', () => {
+  hbg.classList.toggle('open');
+  mob?.classList.toggle('open');
+});
+document.querySelectorAll('.nav-mob a').forEach(a => {
+  a.addEventListener('click', () => {
+    hbg?.classList.remove('open');
+    mob?.classList.remove('open');
+  });
+});
+
+/* ——— REVEAL ——— */
+const rvEls = document.querySelectorAll('.rv,.rv-l,.rv-r');
+const rvObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+rvEls.forEach(el => rvObs.observe(el));
+
+/* ——— SERVICE CHIPS ——— */
+const selectedServiceInput = document.getElementById('selected-service');
+document.querySelectorAll('.service-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.service-chip').forEach(c => c.classList.remove('selected'));
+    chip.classList.add('selected');
+    if (selectedServiceInput) selectedServiceInput.value = chip.dataset.value;
+  });
+});
+
+/* ——— CHAR COUNT ——— */
+const msgEl = document.getElementById('message');
+const charUsed = document.getElementById('char-used');
+msgEl?.addEventListener('input', () => {
+  if (charUsed) charUsed.textContent = msgEl.value.length;
+});
+
+/* ——— FORM — client-side validation then submit to Formspree ——— */
+const form = document.getElementById('wcs-form');
+if (form) {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const fname   = document.getElementById('fname');
+    const email   = document.getElementById('email');
+    const message = document.getElementById('message');
+
+    // Clear previous errors
+    ['fname','email','message'].forEach(id => {
+      document.getElementById(id)?.classList.remove('error');
+      document.getElementById(id + '-error')?.classList.remove('show');
+    });
+
+    let valid = true;
+
+    if (!fname.value.trim()) {
+      fname.classList.add('error');
+      document.getElementById('fname-error').classList.add('show');
+      valid = false;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email.value.trim() || !emailRegex.test(email.value)) {
+      email.classList.add('error');
+      document.getElementById('email-error').classList.add('show');
+      valid = false;
+    }
+
+    if (!message.value.trim()) {
+      message.classList.add('error');
+      document.getElementById('message-error').classList.add('show');
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    // Loading state
+    const btn = document.getElementById('submit-btn');
+    const btnText = document.getElementById('btn-text');
+    const btnIcon = document.getElementById('btn-icon');
+    btn.classList.add('loading');
+    btnText.textContent = 'Sending…';
+    btnIcon.textContent = '⏳';
+
+    try {
+      const data = new FormData(form);
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        document.getElementById('form-content').classList.add('hide');
+        document.getElementById('form-success').classList.add('show');
+      } else {
+        btnText.textContent = 'Error — try again';
+        btnIcon.textContent = '✕';
+        btn.classList.remove('loading');
+      }
+    } catch {
+      btnText.textContent = 'Error — try again';
+      btnIcon.textContent = '✕';
+      btn.classList.remove('loading');
+    }
+  });
+}
+
+function resetForm() {
+  document.getElementById('form-content').classList.remove('hide');
+  document.getElementById('form-success').classList.remove('show');
+  document.getElementById('wcs-form').reset();
+  if (charUsed) charUsed.textContent = '0';
+  if (selectedServiceInput) selectedServiceInput.value = '';
+  document.querySelectorAll('.service-chip').forEach(c => c.classList.remove('selected'));
+  const btn = document.getElementById('submit-btn');
+  document.getElementById('btn-text').textContent = 'Send Message';
+  document.getElementById('btn-icon').textContent = '→';
+  btn.classList.remove('loading');
+}
+
+/* ——— FAQ ——— */
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
+
+</body>
+</html>

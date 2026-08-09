@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services | Workmate Consultancy Services</title>
+  <meta name="description" content="Explore WCS services — SQL DBA, performance tuning, emergency DBA support, Power BI consulting, managed IT, staff augmentation, IT training and business continuity."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+/* ============================================================
+   WCSPL — Crimson & Cream Design System (Services Page)
+   Matches home page exactly
+============================================================ */
+:root {
+  --ink:        #1A0505;
+  --red:        #9B1C1C;
+  --red-mid:    #B91C1C;
+  --red-deep:   #7F1D1D;
+  --red-light:  #C53030;
+  --red-pale:   #FEF2F2;
+  --red-glow:   rgba(155,28,28,0.15);
+  --cream:      #FBF8F5;
+  --cream-dk:   #F3EDE8;
+  --white:      #FFFFFF;
+  --mid:        #6B4848;
+  --light-mid:  #9B7777;
+  --border:     rgba(155,28,28,0.12);
+  --border-lt:  rgba(155,28,28,0.06);
+  --gold:       #C9922A;
+  --saffron:    #C9922A;
+  --saffron-lt: #e8b86d;
+
+  --font-d: 'Cormorant Garamond', Georgia, serif;
+  --font-b: 'Outfit', sans-serif;
+
+  --nav-h: 76px;
+  --r:  6px;
+  --r2: 14px;
+  --ease: cubic-bezier(0.4,0,0.2,1);
+  --t:  all 0.3s var(--ease);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-b);background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+::selection{background:var(--red);color:#fff}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--cream-dk)}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
+
+/* ——— LOADER (matches home) ——— */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:#1A0505;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:28px;
+  transition:opacity .8s var(--ease),visibility .8s;
+}
+#loader.out{opacity:0;visibility:hidden;pointer-events:none}
+.ld-logo-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  animation:ldFadeUp .6s var(--ease) both;
+}
+@keyframes ldFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ld-logo-img{
+  height:80px;width:auto;max-width:280px;object-fit:contain;
+}
+.ld-tagline{
+  font-family:var(--font-d);font-size:1.1rem;font-weight:300;
+  color:rgba(255,255,255,0.5);letter-spacing:.14em;font-style:italic;
+}
+.ld-bar{
+  width:220px;height:1.5px;background:rgba(255,255,255,.08);
+  position:relative;overflow:hidden;border-radius:2px;
+}
+.ld-bar::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg, var(--red-mid), var(--gold));
+  transform:scaleX(0);transform-origin:left;
+  animation:ldFill 1.6s var(--ease) .3s forwards;
+}
+@keyframes ldFill{to{transform:scaleX(1)}}
+
+/* ——— NAV ——— */
+nav{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);
+  background:rgba(251,248,245,.95);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border-lt);
+  z-index:1000;display:flex;align-items:center;transition:var(--t);
+}
+nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,28,.07);border-color:var(--border)}
+.nav-inner{width:100%;max-width:1360px;margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo img{height:44px;width:auto;display:block}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-links a{
+  font-size:.88rem;font-weight:500;color:var(--mid);
+  padding:9px 18px;border-radius:var(--r);transition:var(--t);position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:5px;left:18px;right:18px;
+  height:1.5px;background:var(--red);
+  transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease);
+}
+.nav-links a:hover,.nav-links a.active{color:var(--red-deep)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-cta{
+  background:var(--red)!important;color:#fff!important;
+  padding:10px 26px!important;border-radius:var(--r)!important;
+  font-weight:600!important;letter-spacing:.02em;
+  transition:background .3s,transform .3s,box-shadow .3s!important;
+}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--red-mid)!important;transform:translateY(-1px)!important;box-shadow:0 8px 22px rgba(155,28,28,.3)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;border:none;background:none;cursor:pointer;padding:8px}
+.hamburger span{display:block;width:24px;height:1.5px;background:var(--ink);transition:var(--t)}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.nav-mob{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;
+  background:#fff;border-bottom:1px solid var(--border);z-index:999;
+  padding:20px 28px 28px;flex-direction:column;gap:2px;
+  box-shadow:0 20px 60px rgba(0,0,0,.08);
+}
+.nav-mob.open{display:flex}
+.nav-mob a{font-size:1.05rem;font-weight:500;color:var(--ink);padding:12px 16px;border-radius:var(--r);transition:background .2s}
+.nav-mob a:hover{background:var(--cream-dk);color:var(--red)}
+.nav-mob a.active{color:var(--red);font-weight:600}
+.nav-mob .mob-cta{margin-top:10px;background:var(--red);color:#fff!important;text-align:center;font-weight:600}
+
+.page-wrap{padding-top:var(--nav-h)}
+
+/* ——— BUTTONS ——— */
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--font-b);font-size:.88rem;font-weight:600;
+  padding:14px 28px;border-radius:var(--r);border:none;
+  cursor:pointer;transition:var(--t);letter-spacing:.02em;
+}
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:hover{background:var(--red-mid);transform:translateY(-2px);box-shadow:0 10px 28px rgba(155,28,28,.3)}
+.btn-outline{background:transparent;color:var(--red-deep);border:1.5px solid var(--red)}
+.btn-outline:hover{background:var(--red);color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.btn-white{background:#fff;color:var(--red)}
+.btn-white:hover{background:var(--cream);transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.btn-arr::after{content:'→';transition:transform .25s}
+.btn-arr:hover::after{transform:translateX(5px)}
+
+/* ——— SECTION ——— */
+.section{padding:96px 48px;max-width:1360px;margin:0 auto}
+.sec-label{
+  font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--red);margin-bottom:14px;display:inline-flex;align-items:center;gap:10px;
+}
+.sec-label::before{content:'';width:28px;height:1px;background:var(--red);display:block}
+.sec-title{font-family:var(--font-d);font-size:clamp(2.2rem,4vw,3.4rem);font-weight:600;line-height:1.1;color:var(--red-deep);margin-bottom:20px}
+.sec-body{font-size:1rem;line-height:1.85;color:var(--mid);max-width:560px}
+
+/* ——— REVEAL ——— */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-28px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.rv-l.in{opacity:1;transform:none}
+.rv-r{opacity:0;transform:translateX(28px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.rv-r.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* ══════════════════════════════════════
+   SERVICES HERO — distinct from home
+   Left: text + breadcrumb + stat strip
+   Right: grid of 4 service cards each with GIF box
+══════════════════════════════════════ */
+.services-hero{
+  position:relative;overflow:hidden;
+  background:var(--cream);
+  padding:0;
+  min-height:92vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:stretch;
+}
+
+/* Left cream side */
+.sh-left{
+  position:relative;z-index:1;
+  padding:120px 56px 80px 80px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.sh-left::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(to right, rgba(155,28,28,.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(155,28,28,.04) 1px, transparent 1px);
+  background-size:68px 68px;
+  mask-image:radial-gradient(ellipse 80% 80% at 30% 50%, black 20%, transparent 100%);
+  pointer-events:none;
+}
+
+/* Right dark red panel */
+.sh-right{
+  background:linear-gradient(145deg, #7F1D1D 0%, #9B1C1C 45%, #5C0A0A 100%);
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  padding:80px 48px;
+  clip-path:polygon(6% 0, 100% 0, 100% 100%, 0 100%);
+}
+.sh-right::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 70% 40%, rgba(201,146,42,.1) 0%, transparent 55%);
+  pointer-events:none;
+}
+.sh-right::after{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size:52px 52px;
+  pointer-events:none;
+}
+
+/* Breadcrumb */
+.breadcrumb{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.78rem;color:var(--light-mid);margin-bottom:24px;
+}
+.breadcrumb a{color:var(--mid);transition:color .2s}
+.breadcrumb a:hover{color:var(--red)}
+.breadcrumb span{color:var(--light-mid)}
+
+/* Kicker pill */
+.sh-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(155,28,28,.08);border:1px solid rgba(155,28,28,.2);
+  border-radius:30px;padding:6px 16px;
+  font-size:.72rem;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--red);margin-bottom:28px;
+}
+.sh-kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.6)}}
+
+.sh-h1{
+  font-family:var(--font-d);
+  font-size:clamp(2.8rem,4.8vw,4.6rem);
+  font-weight:600;line-height:1.05;
+  color:var(--ink);margin-bottom:22px;
+}
+.sh-h1 em{font-style:italic;color:var(--red-deep)}
+
+.sh-sub{font-size:1rem;line-height:1.85;color:var(--mid);max-width:480px;margin-bottom:38px}
+
+.sh-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px}
+
+/* Stat strip */
+.sh-stats{
+  display:flex;align-items:center;gap:24px;
+  padding-top:32px;border-top:1px solid var(--border);
+}
+.sh-stat .num{font-family:var(--font-d);font-size:1.6rem;font-weight:600;color:var(--red-deep);line-height:1}
+.sh-stat .lbl{font-size:.63rem;color:var(--mid);letter-spacing:.06em;margin-top:3px;text-transform:uppercase}
+.sh-div{width:1px;height:32px;background:var(--border)}
+
+/* Right: 2×2 service gif cards */
+.sh-gif-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  width:100%;max-width:480px;
+  position:relative;z-index:1;
+}
+
+.sh-gif-card{
+  border-radius:16px;overflow:hidden;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.1);
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+  cursor:default;
+}
+.sh-gif-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+  border-color:rgba(201,146,42,.35);
+}
+
+/* GIF area inside each card */
+.sh-gif-area{
+  width:100%;aspect-ratio:4/3;
+  position:relative;overflow:hidden;
+  background:rgba(0,0,0,.2);
+  display:flex;align-items:center;justify-content:center;
+}
+.sh-gif-area img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;
+}
+/* Placeholder shown when no gif */
+.sh-gif-ph{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  color:rgba(255,255,255,.3);
+  font-size:.68rem;text-align:center;padding:12px;
+  line-height:1.4;
+}
+.sh-gif-ph svg{width:28px;height:28px;stroke:rgba(255,255,255,.2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+.sh-gif-label{
+  padding:14px 16px;
+  display:flex;align-items:center;gap:10px;
+}
+.sh-gif-icon{font-size:1.25rem}
+.sh-gif-title{font-weight:600;font-size:.84rem;color:#fff;line-height:1.2}
+.sh-gif-sub{font-size:.7rem;color:rgba(255,255,255,.5);margin-top:2px}
+
+/* ══════════════════════════════════════
+   STICKY TABS
+══════════════════════════════════════ */
+.tabs-wrap{
+  position:sticky;top:var(--nav-h);
+  background:rgba(251,248,245,.96);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  z-index:100;overflow-x:auto;scrollbar-width:none;
+}
+.tabs-wrap::-webkit-scrollbar{display:none}
+.tabs-inner{max-width:1360px;margin:0 auto;display:flex;padding:0 48px}
+.tab-btn{
+  flex-shrink:0;display:flex;align-items:center;gap:7px;
+  padding:16px 20px;
+  font-family:var(--font-b);font-size:.84rem;font-weight:500;
+  color:var(--mid);background:none;border:none;
+  border-bottom:2px solid transparent;
+  cursor:pointer;transition:var(--t);white-space:nowrap;
+}
+.tab-btn:hover,.tab-btn.active{color:var(--red-deep)}
+.tab-btn.active{font-weight:700;border-bottom-color:var(--red)}
+
+/* ══════════════════════════════════════
+   SERVICE SECTIONS
+══════════════════════════════════════ */
+.service-section{
+  scroll-margin-top:calc(var(--nav-h) + 56px);
+  background:var(--cream);
+}
+.service-section.alt-bg{background:var(--cream-dk)}
+
+.service-block{
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:72px;
+  align-items:start;
+}
+.service-block.reverse{
+  grid-template-columns:1.1fr .9fr;
+}
+.service-block.reverse .service-visual{order:2}
+.service-block.reverse .service-info{order:1}
+
+/* Sticky visual col */
+.service-visual{
+  position:sticky;
+  top:calc(var(--nav-h) + 90px);
+}
+
+/* The visual card with GIF */
+.svc-gif-wrap{
+  width:100%;aspect-ratio:3/2.4;
+  border-radius:20px;overflow:hidden;
+  position:relative;
+  box-shadow:0 28px 72px rgba(155,28,28,.2);
+  border:1px solid var(--border);
+  background:linear-gradient(145deg, #7F1D1D, #5C0A0A);
+}
+.svc-gif-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  display:block;
+}
+/* GIF placeholder */
+.svc-gif-ph{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;
+  color:rgba(255,255,255,.3);
+  background:inherit;
+  font-size:.8rem;text-align:center;padding:24px;line-height:1.6;
+}
+.svc-gif-ph svg{width:40px;height:40px;stroke:rgba(255,255,255,.2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+/* Overlay badge on gif */
+.svc-gif-badge{
+  position:absolute;bottom:16px;left:16px;right:16px;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;
+  padding:14px 18px;
+  display:flex;align-items:center;gap:14px;
+  z-index:1;
+}
+.svc-gif-badge-icon{
+  width:40px;height:40px;
+  border-radius:10px;
+  background:var(--red);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;flex-shrink:0;
+}
+.svc-gif-badge-title{font-weight:600;font-size:.9rem;color:#fff}
+.svc-gif-badge-sub{font-size:.72rem;color:rgba(255,255,255,.5);margin-top:2px}
+
+/* Quick stats below visual */
+.quick-stats{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;margin-top:14px;
+}
+.quick-stat{
+  background:#fff;border:1px solid var(--border);
+  border-radius:var(--r2);padding:18px;text-align:center;
+  transition:var(--t);
+}
+.quick-stat:hover{border-color:var(--red);transform:translateY(-2px)}
+.quick-stat strong{
+  display:block;font-family:var(--font-d);font-size:1.8rem;
+  color:var(--red-deep);line-height:1;
+}
+.quick-stat span{display:block;margin-top:5px;color:var(--mid);font-size:.75rem}
+
+/* Perf meter card */
+.perf-meter{
+  margin-top:14px;background:#fff;border:1px solid var(--border);
+  border-radius:var(--r2);padding:22px;
+}
+.meter-head{font-size:.8rem;color:var(--mid);font-weight:600;margin-bottom:14px}
+.meter-row{margin-top:12px}
+.meter-top{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:5px}
+.meter-top strong{color:var(--red-deep)}
+.meter-track{height:6px;background:var(--cream-dk);border-radius:20px;overflow:hidden}
+.meter-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg, var(--red-deep), var(--red-light))}
+
+/* Quote card */
+.svc-note-card{
+  margin-top:14px;background:#fff;border:1px solid var(--border);
+  border-left:3px solid var(--red);
+  border-radius:var(--r2);padding:22px;
+  font-size:.9rem;font-style:italic;color:var(--mid);line-height:1.75;
+}
+
+/* Service info column */
+.service-info-label{
+  font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--red);margin-bottom:14px;
+  display:inline-flex;align-items:center;gap:10px;
+}
+.service-info-label::before{content:'';width:28px;height:1px;background:var(--red)}
+
+.service-h2{
+  font-family:var(--font-d);
+  font-size:clamp(2rem,3.4vw,3rem);
+  font-weight:600;color:var(--red-deep);
+  margin-bottom:16px;line-height:1.08;
+}
+
+.service-desc{
+  font-size:1rem;line-height:1.85;color:var(--mid);
+  margin-bottom:28px;max-width:680px;
+}
+
+.service-list{
+  list-style:none;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:10px 16px;margin-bottom:32px;
+}
+.service-list li{
+  display:flex;align-items:flex-start;gap:10px;
+  color:var(--ink);font-size:.88rem;line-height:1.55;
+}
+.service-list li::before{
+  content:'✓';
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--red-pale);color:var(--red);
+  font-size:.68rem;font-weight:800;flex-shrink:0;margin-top:2px;
+}
+
+/* ══════════════════════════════════════
+   PORTFOLIO BAND
+══════════════════════════════════════ */
+.portfolio-band{
+  background:linear-gradient(135deg, #6B0000 0%, var(--red-deep) 40%, #7F1D1D 100%);
+  padding:100px 48px;position:relative;overflow:hidden;
+}
+.portfolio-band::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 15% 35%, rgba(201,146,42,.1) 0%, transparent 34%),
+             radial-gradient(circle at 90% 80%, rgba(255,255,255,.06) 0%, transparent 28%);
+}
+.portfolio-band::after{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:56px 56px;
+}
+.portfolio-inner{max-width:1360px;margin:0 auto;position:relative;z-index:1}
+.portfolio-head{text-align:center;margin-bottom:52px}
+.portfolio-head .sec-label{justify-content:center;color:rgba(201,146,42,.9)}
+.portfolio-head .sec-label::before{background:rgba(201,146,42,.9)}
+.portfolio-head .sec-title{color:#fff;margin:0 auto}
+
+.portfolio-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+}
+.mini-card{
+  border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.03);
+  border-radius:var(--r2);padding:24px;
+  transition:var(--t);cursor:default;
+}
+.mini-card:hover{
+  background:rgba(255,255,255,.07);
+  border-color:rgba(201,146,42,.3);
+  transform:translateY(-4px);
+}
+.mini-icon{font-size:1.8rem;display:block;margin-bottom:12px}
+.mini-title{color:#fff;font-weight:600;font-size:.9rem;margin-bottom:6px}
+.mini-desc{color:rgba(255,255,255,.5);font-size:.76rem;line-height:1.55}
+
+/* ══════════════════════════════════════
+   FINAL CTA
+══════════════════════════════════════ */
+.services-cta{
+  background:var(--cream-dk);border-top:1px solid var(--border);
+  text-align:center;padding:100px 48px;
+}
+.services-cta .sec-label{justify-content:center}
+.services-cta .sec-title{margin-left:auto;margin-right:auto}
+.services-cta .sec-body{margin:0 auto 36px;text-align:center}
+.cta-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+/* ══════════════════════════════════════
+   FOOTER (matches home)
+══════════════════════════════════════ */
+footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
+.ft-inner{max-width:1360px;margin:0 auto}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:52px;margin-bottom:52px;align-items:start}
+.ft-logo{height:44px;width:auto;margin-bottom:18px;display:block}
+.ft-desc{font-size:.87rem;line-height:1.8;color:rgba(255,255,255,.5);max-width:290px}
+.ft-head{font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:20px}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.ft-links a{font-size:.88rem;color:rgba(255,255,255,.6);transition:color .2s}
+.ft-links a:hover{color:var(--red-light)}
+.ft-contact-row{display:flex;align-items:flex-start;gap:12px;font-size:.86rem;color:rgba(255,255,255,.6);margin-bottom:14px}
+.ft-contact-row svg{width:17px;height:17px;stroke:rgba(255,255,255,.4);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;margin-top:2px}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;align-items:center;justify-content:space-between;font-size:.76rem;color:rgba(255,255,255,.32)}
+.ft-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border:1px solid rgba(255,255,255,.1);border-radius:20px;font-size:.68rem;color:rgba(255,255,255,.4)}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media(max-width:1100px){
+  .services-hero{grid-template-columns:1fr;min-height:auto}
+  .sh-right{clip-path:none;padding:60px 40px}
+  .sh-left{padding:80px 40px 50px}
+  .service-block,.service-block.reverse{grid-template-columns:1fr}
+  .service-visual{position:relative;top:auto}
+  .service-block.reverse .service-visual,.service-block.reverse .service-info{order:0}
+  .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media(max-width:768px){
+  :root{--nav-h:70px}
+  .section{padding:60px 24px}
+  .sh-left{padding:64px 24px 40px}
+  .sh-right{padding:40px 24px 60px}
+  .sh-h1{font-size:2.6rem}
+  .sh-gif-grid{grid-template-columns:1fr 1fr}
+  .sh-stats{flex-wrap:wrap;gap:16px}
+  .tabs-inner{padding:0 20px}
+  .tab-btn{padding:14px 14px;font-size:.8rem}
+  .service-list,.quick-stats,.portfolio-grid{grid-template-columns:1fr}
+  .portfolio-band,.services-cta{padding:72px 24px}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .ft-grid{grid-template-columns:1fr;gap:28px}
+  .ft-bottom{flex-direction:column;gap:10px;text-align:center}
+  footer{padding:52px 24px 28px}
+}
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════
+     LOADER — matches home page
+════════════════════════════ -->
+<div id="loader">
+  <div class="ld-logo-wrap">
+    <img class="ld-logo-img" src="logo-v.png" alt="Workmate Consultancy Services"/>
+    <div class="ld-tagline">Proficiency first, innovation follows</div>
+  </div>
+  <div class="ld-bar"></div>
+</div>
+
+<!-- ════════════════════════════
+     NAV
+════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="logo-v.png" alt="Workmate Consultancy Services"/>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="nav-mob">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html" class="active">Services</a>
+  <a href="contact.html" class="mob-cta">Contact Us</a>
+</nav>
+
+<div class="page-wrap">
+
+<!-- ════════════════════════════
+     HERO — split layout, distinct from home
+════════════════════════════ -->
+<section class="services-hero">
+
+  <!-- LEFT: Text -->
+  <div class="sh-left">
+    
+
+   
+    <h1 class="sh-h1 rv d2">
+      Enterprise IT,<br/>
+      <em>Without the Enterprise</em><br/>
+      Price Tag.
+    </h1>
+
+    <p class="sh-sub rv d3">
+      From SQL DBA support and performance tuning to Power BI analytics, managed IT, staff augmentation and training — WCS delivers expert solutions tailored to your business needs.
+    </p>
+
+    <div class="sh-actions rv d4">
+      <a href="contact.html" class="btn btn-primary btn-arr">Get Free Consultation</a>
+      <a href="#dba" class="btn btn-outline">Explore Services</a>
+    </div>
+
+    <div class="sh-stats rv d5">
+      <div class="sh-stat">
+        <div class="num">24/7</div>
+        <div class="lbl">Always On</div>
+      </div>
+      <div class="sh-div"></div>
+      <div class="sh-stat">
+        <div class="num">20 min</div>
+        <div class="lbl">Emergency Response</div>
+      </div>
+      <div class="sh-div"></div>
+      <div class="sh-stat">
+        <div class="num">100+</div>
+        <div class="lbl">Clients Served</div>
+      </div>
+      <div class="sh-div"></div>
+      <div class="sh-stat">
+        <div class="num">99.9%</div>
+        <div class="lbl">Uptime SLA</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: 2x2 GIF grid cards -->
+  <div class="sh-right">
+    <div class="sh-gif-grid rv-r">
+
+      <!-- Card 1: SQL DBA -->
+      <div class="sh-gif-card">
+        <div class="sh-gif-area">
+          <!-- REPLACE src with your GIF URL -->
+          <img src="https://www.ibm.com/content/adobe-cms/us/en/products/instana/supported-technologies/microsoft-sql-server-monitoring/jcr:content/root/table_of_contents/body/content_section_styled/content-section-body/complex_narrative/logoimage.coreimg.png/1776447228236/azure-sql-server-monitoring.png" alt="SQL DBA"
+            onerror="this.style.display='none'"/>
+         
+        </div>
+        <div class="sh-gif-label">
+          <span class="sh-gif-icon">🗄️</span>
+          <div>
+            <div class="sh-gif-title">SQL DBA</div>
+            <div class="sh-gif-sub">Remote & Managed</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Power BI -->
+      <div class="sh-gif-card">
+        <div class="sh-gif-area">
+          <!-- REPLACE src with your GIF URL -->
+          <img src="https://www.smartsheet.com/sites/default/files/2025-04/power-bi.png" alt="Power BI"
+            onerror="this.style.display='none'"/>
+      
+        </div>
+        <div class="sh-gif-label">
+          <span class="sh-gif-icon">📊</span>
+          <div>
+            <div class="sh-gif-title">Power BI</div>
+            <div class="sh-gif-sub">Dashboards & Analytics</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Web & App Dev -->
+      <div class="sh-gif-card">
+        <div class="sh-gif-area">
+          <!-- REPLACE src with your GIF URL -->
+          <img src="https://simpalm.com/wp-content/uploads/2020/05/mobile-app-developmen-simpalm.png" alt="Web Development"
+            onerror="this.style.display='none'"/>
+         
+        </div>
+        <div class="sh-gif-label">
+          <span class="sh-gif-icon">💻</span>
+          <div>
+            <div class="sh-gif-title">Web & App Dev</div>
+            <div class="sh-gif-sub">Custom Solutions</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Managed IT -->
+      <div class="sh-gif-card">
+        <div class="sh-gif-area">
+          <!-- REPLACE src with your GIF URL -->
+          <img src="https://www.business-management-akademie.de/files/media/bma/bilder/magazin/stakeholderanalyse.jpg" alt="Managed IT"
+            onerror="this.style.display='none'"/>
+        
+        </div>
+        <div class="sh-gif-label">
+          <span class="sh-gif-icon">🛡️</span>
+          <div>
+            <div class="sh-gif-title">Managed IT</div>
+            <div class="sh-gif-sub">24/7 Operations</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     STICKY TABS
+════════════════════════════ -->
+<div class="tabs-wrap">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-target="dba">🗄️ Remote DBA</button>
+    <button class="tab-btn" data-target="tuning">⚡ Performance</button>
+    <button class="tab-btn" data-target="emergency">🚨 Emergency</button>
+    <button class="tab-btn" data-target="bi">📊 Power BI</button>
+    <button class="tab-btn" data-target="webdev">💻 Web & App</button>
+    <button class="tab-btn" data-target="managed">🛡️ Managed IT</button>
+    <button class="tab-btn" data-target="augmentation">👥 Staff Aug.</button>
+    <button class="tab-btn" data-target="training">🎓 Training</button>
+    <button class="tab-btn" data-target="continuity">🔄 Continuity</button>
+  </div>
+</div>
+
+<!-- ════════════════
+     SERVICE 1: Remote SQL DBA
+════════════════ -->
+<section id="dba" class="service-section">
+  <div class="section">
+    <div class="service-block">
+
+      <div class="service-visual rv-l">
+        <!-- GIF visual card -->
+        <div class="svc-gif-wrap">
+          <!-- REPLACE src with your SQL DBA GIF -->
+          <img src="https://assets-v2.lottiefiles.com/a/b2e71c48-1173-11ee-af24-e38df89b1a8a/esieSHm0ao.gif" alt="Remote SQL DBA"
+            onerror="this.style.display='none'"/>
+         
+       
+        </div>
+        <div class="quick-stats">
+          <div class="quick-stat"><strong>24/7</strong><span>Always Available</span></div>
+          <div class="quick-stat"><strong>20 min</strong><span>Emergency Response</span></div>
+        </div>
+      </div>
+
+      <div class="service-info rv-r">
+        <div class="service-info-label">Remote DBA Services</div>
+        <h2 class="service-h2">Full Database Support Without Hiring a Full-Time DBA</h2>
+        <p class="service-desc">You do not need a full-time DBA to get full-time database support. WCS gives you SQL Server expertise, monitoring, optimisation and emergency help through a flexible engagement model.</p>
+        <ul class="service-list">
+          <li>On-call emergency DBA support 24x7x365</li>
+          <li>Optimal performance tuning and monitoring</li>
+          <li>Business intelligence integration support</li>
+          <li>Business continuity and recovery planning</li>
+          <li>Proactive health checks and maintenance</li>
+          <li>Fixed-fee contracts with clear scope</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary btn-arr">Request a Free Health Check</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE 2: Performance Tuning -->
+<section id="tuning" class="service-section alt-bg">
+  <div class="section">
+    <div class="service-block reverse">
+      <div class="service-visual rv-r">
+        <div class="svc-gif-wrap">
+          <!-- REPLACE src with your Performance Tuning GIF -->
+          <img src="https://www.researchluxembourg.org/wp-content/uploads/2022/09/AdobeStock_399568701-scaled.jpeg" alt="Performance Tuning"
+            onerror="this.style.display='none'"/>
+          
+          <div class="svc-gif-badge">
+            <div class="svc-gif-badge-icon">⚡</div>
+            <div>
+              <div class="svc-gif-badge-title">Performance Tuning</div>
+              <div class="svc-gif-badge-sub">From Slow to Smooth</div>
+            </div>
+          </div>
+        </div>
+        <div class="perf-meter">
+          <div class="meter-head">Typical improvement areas:</div>
+          <div class="meter-row">
+            <div class="meter-top"><span>Query Speed</span><strong>High Impact</strong></div>
+            <div class="meter-track"><div class="meter-fill" style="width:88%"></div></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-top"><span>CPU / IO Load</span><strong>Optimised</strong></div>
+            <div class="meter-track"><div class="meter-fill" style="width:72%"></div></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-top"><span>Index Health</span><strong>Improved</strong></div>
+            <div class="meter-track"><div class="meter-fill" style="width:80%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="service-info rv-l">
+        <div class="service-info-label">Performance Tuning</div>
+        <h2 class="service-h2">Make Your Databases Fast and Efficient Again</h2>
+        <p class="service-desc">As your business grows, databases can become complex and slow. WCS identifies bottlenecks, fixes inefficient queries and tunes your SQL environment for smoother performance.</p>
+        <ul class="service-list">
+          <li>Intelligent bottleneck identification</li>
+          <li>Index optimisation and query rewriting</li>
+          <li>Execution plan analysis and tuning</li>
+          <li>T-SQL stored procedure optimisation</li>
+          <li>Memory and IO performance improvements</li>
+          <li>Post-tuning benchmarking and reporting</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary btn-arr">Book a Performance Audit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE 3: Emergency DBA -->
+<section id="emergency" class="service-section">
+  <div class="section">
+    <div class="service-block">
+      <div class="service-visual rv-l">
+        <div class="svc-gif-wrap">
+          <!-- REPLACE src with your Emergency DBA GIF -->
+          <img src="https://www.medianama.com/wp-content/uploads/2024/04/High-Performance-Computing.jpg" alt="Emergency DBA"
+            onerror="this.style.display='none'"/>
+         
+          <div class="svc-gif-badge">
+            <div class="svc-gif-badge-icon">🚨</div>
+            <div>
+              <div class="svc-gif-badge-title">Emergency DBA</div>
+              <div class="svc-gif-badge-sub">24/7 · 365 · Rapid Response</div>
+            </div>
+          </div>
+        </div>
+        <div class="svc-note-card">
+          "When production stops, every minute matters. WCS is built for urgent SQL Server response — 20 minute SLA, around the clock."
+        </div>
+      </div>
+      <div class="service-info rv-r">
+        <div class="service-info-label">Emergency Support</div>
+        <h2 class="service-h2">There Is Never a Good Time for a Database Disaster</h2>
+        <p class="service-desc">Server outage, unresponsive database, service interruptions or recovery issues — our emergency DBA support helps you restore business-critical systems quickly and safely.</p>
+        <ul class="service-list">
+          <li>On-call support around the clock</li>
+          <li>Rapid outage identification and resolution</li>
+          <li>Data corruption and recovery support</li>
+          <li>Root cause analysis and prevention plan</li>
+          <li>Log shipping and replication failure support</li>
+          <li>Production stability recommendations</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary btn-arr">Get Emergency Coverage</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE 4: Power BI -->
+<section id="bi" class="service-section alt-bg">
+  <div class="section">
+    <div class="service-block reverse">
+      <div class="service-visual rv-r">
+        <div class="svc-gif-wrap">
+          <!-- REPLACE src with your Power BI GIF -->
+          <img src="https://cdn.dribbble.com/userupload/19599497/file/original-f7b3e9e0794f0b580a84f09407b2e3ec.gif" alt="Power BI Consulting"
+            onerror="this.style.display='none'"/>
+        
+          <div class="svc-gif-badge">
+            <div class="svc-gif-badge-icon">📊</div>
+            <div>
+              <div class="svc-gif-badge-title">Power BI Consulting</div>
+              <div class="svc-gif-badge-sub">Data → Decisions → Growth</div>
+            </div>
+          </div>
+        </div>
+        <div class="quick-stats">
+          <div class="quick-stat"><strong>SSIS</strong><span>ETL Pipelines</span></div>
+          <div class="quick-stat"><strong>SSRS</strong><span>Reports</span></div>
+        </div>
+      </div>
+      <div class="service-info rv-l">
+        <div class="service-info-label">Business Intelligence</div>
+        <h2 class="service-h2">Turn Your Data Into Your Competitive Advantage</h2>
+        <p class="service-desc">WCS helps you move from scattered reports to useful business intelligence. We design dashboards, reporting models and data pipelines that support better decisions.</p>
+        <ul class="service-list">
+          <li>Analytics strategy and roadmap</li>
+          <li>Data integration from multiple sources</li>
+          <li>ETL / ELT pipeline implementation</li>
+          <li>Data modelling and warehouse design</li>
+          <li>Interactive reports, dashboards and KPIs</li>
+          <li>SQL Server BI stack: SSIS, SSAS, SSRS</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary btn-arr">Start Your BI Journey</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE 5: Web & App Development -->
+<section id="webdev" class="service-section">
+  <div class="section">
+    <div class="service-block">
+      <div class="service-visual rv-l">
+        <div class="svc-gif-wrap">
+          <!-- REPLACE src with your Web Dev GIF -->
+          <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs/78a97163065537.5aa76fff8bb77.gif" alt="Web & App Development"
+            onerror="this.style.display='none'"/>
+       
+          <div class="svc-gif-badge">
+            <div class="svc-gif-badge-icon">💻</div>
+            <div>
+              <div class="svc-gif-badge-title">Web & App Development</div>
+              <div class="svc-gif-badge-sub">Built for Impact</div>
+            </div>
+          </div>
+        </div>
+        <div class="quick-stats">
+          <div class="quick-stat"><strong>Mobile</strong><span>Responsive First</span></div>
+          <div class="quick-stat"><strong>Fast</strong><span>Performance Focused</span></div>
+        </div>
+      </div>
+      <div class="service-info rv-r">
+        <div class="service-info-label">Web & App Development</div>
+        <h2 class="service-h2">Custom Digital Products Built for Business Impact</h2>
+        <p class="service-desc">From corporate websites and enterprise portals to custom web applications and mobile apps — WCS designs and builds digital products that perform, scale and deliver real value.</p>
+        <ul class="service-list">
+          <li>Custom website and portal development</li>
+          <li>Enterprise web application development</li>
+          <li>Mobile-first responsive design</li>
+          <li>CMS integration and e-commerce solutions</li>
+          <li>API integrations and backend systems</li>
+          <li>Ongoing maintenance and support</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary btn-arr">Discuss Your Project</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE 6: Managed IT -->
+<section id="managed" class="service-section alt-bg">
+  <div class="section">
+    <div class="service-block reverse">
+      <div class="service-visual rv-r">
+        <div class="svc-gif-wrap">
+          <!-- REPLACE src with your Managed IT GIF -->
+          <img src="https://yellowcherry.uk/wp-content/uploads/2022/05/website-design-animation-scene-2023-11-27-05-26-42-utc1.gif" alt="Managed IT Services"
+            onerror="this.style.display='none'"/>
+       
+          <div class="svc-gif-badge">
+            <div class="svc-gif-badge-icon">🛡️</div>
+            <div>
+              <div class="svc-gif-badge-title">Managed IT Services</div>
+              <div class="svc-gif-badge-sub">End-to-End IT Management</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="service-info rv-l">
+        <div class="service-info-label">Managed IT</div>
+        <h2 class="service-h2">Complete IT Management So You Can Focus on Business</h2>
+        <p class="service-desc">In a fast-moving digital environment, WCS helps you manage, monitor and improve IT operations through dependable support, development and infrastructure services.</p>
+        <ul class="service-list">
+          <li>Application design and development</li>
+          <li>Big data and analytics infrastructure</li>
+          <li>Proactive monitoring and fix-before-fail approach</li>
+          <li>Named support engineers for personal service</li>
+          <li>Security updates and patch management</li>
+          <li>Fixed-fee contracts with clear deliverables</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary btn-arr">Explore Managed IT</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE 7: Staff Augmentation -->
+<section id="augmentation" class="service-section">
+  <div class="section">
+    <div class="service-block">
+      <div class="service-visual rv-l">
+        <div class="svc-gif-wrap">
+          <!-- REPLACE src with your Staff Augmentation GIF -->
+          <img src="https://miro.medium.com/v2/resize:fit:1400/1*NVtHKj_psvX0lXcy4FVX7A.jpeg" alt="Staff Augmentation"
+            onerror="this.style.display='none'"/>
+       
+          <div class="svc-gif-badge">
+            <div class="svc-gif-badge-icon">👥</div>
+            <div>
+              <div class="svc-gif-badge-title">IT Staff Augmentation</div>
+              <div class="svc-gif-badge-sub">The Right Talent, Right Now</div>
+            </div>
+          </div>
+        </div>
+        <div class="quick-stats">
+          <div class="quick-stat"><strong>Fast</strong><span>Quick Onboarding</span></div>
+          <div class="quick-stat"><strong>Vetted</strong><span>Certified Experts</span></div>
+        </div>
+      </div>
+      <div class="service-info rv-r">
+        <div class="service-info-label">Staff Augmentation</div>
+        <h2 class="service-h2">Access the Best IT Talent for Critical Projects</h2>
+        <p class="service-desc">WCS helps you add skilled professionals to your team for critical, complex or time-bound projects — without long hiring cycles or onboarding delays.</p>
+        <ul class="service-list">
+          <li>Deep domain expertise across SQL, BI and cloud</li>
+          <li>Flexible team extensibility</li>
+          <li>Vetted pool of IT professionals</li>
+          <li>Fast onboarding for urgent projects</li>
+          <li>Short-term and long-term engagement models</li>
+          <li>Specialists aligned to project requirements</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary btn-arr">Find Your Expert</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE 8: IT Training -->
+<section id="training" class="service-section alt-bg">
+  <div class="section">
+    <div class="service-block reverse">
+      <div class="service-visual rv-r">
+        <div class="svc-gif-wrap">
+          <!-- REPLACE src with your IT Training GIF -->
+          <img src="https://www.slnsoftwares.com/images/gif/web_developing.gif" alt="IT Training"
+            onerror="this.style.display='none'"/>
+        
+     
+        </div>
+        <div class="quick-stats" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="quick-stat"><strong>💻</strong><span>Live Online</span></div>
+          <div class="quick-stat"><strong>🏫</strong><span>Classroom</span></div>
+          <div class="quick-stat"><strong>📱</strong><span>Self-Paced</span></div>
+        </div>
+      </div>
+      <div class="service-info rv-l">
+        <div class="service-info-label">IT Training</div>
+        <h2 class="service-h2">Learn from Experts Who Work on Real Systems</h2>
+        <p class="service-desc">WCS offers practical online and offline learning for professionals, students and corporate teams looking to improve technology skills — with real production scenarios, not textbook examples.</p>
+        <ul class="service-list">
+          <li>Maximum 5 students per session</li>
+          <li>Classroom, live online and self-paced formats</li>
+          <li>Courses based on real production scenarios</li>
+          <li>SQL Server, Power BI, Azure and cloud topics</li>
+          <li>Custom workforce development solutions</li>
+          <li>Corporate batch training available</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary btn-arr">Enrol Your Team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE 9: Business Continuity -->
+<section id="continuity" class="service-section">
+  <div class="section">
+    <div class="service-block">
+      <div class="service-visual rv-l">
+        <div class="svc-gif-wrap">
+          <!-- REPLACE src with your Business Continuity GIF -->
+          <img src="https://www.mediabirdagency.com/img/s-7.gif" alt="Business Continuity"
+            onerror="this.style.display='none'"/>
+       
+          <div class="svc-gif-badge">
+            <div class="svc-gif-badge-icon">🔄</div>
+            <div>
+              <div class="svc-gif-badge-title">Business Continuity</div>
+              <div class="svc-gif-badge-sub">Disaster Recovery · High Availability</div>
+            </div>
+          </div>
+        </div>
+        <div class="quick-stats">
+          <div class="quick-stat"><strong>HA</strong><span>Always On Groups</span></div>
+          <div class="quick-stat"><strong>DR</strong><span>Tested & Documented</span></div>
+        </div>
+      </div>
+      <div class="service-info rv-r">
+        <div class="service-info-label">Business Continuity</div>
+        <h2 class="service-h2">Downtime Should Never Enter the Equation</h2>
+        <p class="service-desc">Your business depends on databases. WCS helps you design, implement and test continuity plans that protect critical SQL Server environments from failure, disaster and unexpected downtime.</p>
+        <ul class="service-list">
+          <li>SQL Server Disaster Recovery planning</li>
+          <li>High Availability implementation</li>
+          <li>Always On Availability Groups setup</li>
+          <li>Log shipping and database mirroring</li>
+          <li>Failover clustering configuration</li>
+          <li>Regular DR testing and documentation</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary btn-arr">Build Your Safety Net</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     COMPLETE PORTFOLIO BAND
+════════════════════════════ -->
+<section class="portfolio-band">
+  <div class="portfolio-inner">
+    <div class="portfolio-head">
+      <div class="sec-label rv">Complete Portfolio</div>
+      <h2 class="sec-title rv d1">Everything We Offer</h2>
+    </div>
+    <div class="portfolio-grid">
+      <div class="mini-card rv d1"><span class="mini-icon">🗄️</span><div class="mini-title">Remote SQL DBA</div><div class="mini-desc">Full-service database management</div></div>
+      <div class="mini-card rv d2"><span class="mini-icon">⚡</span><div class="mini-title">Performance Tuning</div><div class="mini-desc">Make databases fast again</div></div>
+      <div class="mini-card rv d3"><span class="mini-icon">🛠️</span><div class="mini-title">Maintenance Plans</div><div class="mini-desc">Customised optimisation support</div></div>
+      <div class="mini-card rv d4"><span class="mini-icon">🏗️</span><div class="mini-title">Database Design</div><div class="mini-desc">Scalable SQL architecture</div></div>
+      <div class="mini-card rv d1"><span class="mini-icon">🔀</span><div class="mini-title">Upgrades & Migrations</div><div class="mini-desc">Smooth server moves</div></div>
+      <div class="mini-card rv d2"><span class="mini-icon">🩺</span><div class="mini-title">Health Checks</div><div class="mini-desc">Detailed actionable reports</div></div>
+      <div class="mini-card rv d3"><span class="mini-icon">🚨</span><div class="mini-title">Emergency Support</div><div class="mini-desc">Rapid response, any time</div></div>
+      <div class="mini-card rv d4"><span class="mini-icon">🔔</span><div class="mini-title">Monitoring & Alerting</div><div class="mini-desc">Catch issues before escalation</div></div>
+      <div class="mini-card rv d1"><span class="mini-icon">📊</span><div class="mini-title">Power BI Consulting</div><div class="mini-desc">Data into business insights</div></div>
+      <div class="mini-card rv d2"><span class="mini-icon">💻</span><div class="mini-title">Web & App Dev</div><div class="mini-desc">Custom digital products</div></div>
+      <div class="mini-card rv d3"><span class="mini-icon">🛡️</span><div class="mini-title">Managed IT Services</div><div class="mini-desc">End-to-end IT management</div></div>
+      <div class="mini-card rv d4"><span class="mini-icon">🎓</span><div class="mini-title">IT Training</div><div class="mini-desc">Online, offline and live learning</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     FINAL CTA
+════════════════════════════ -->
+<section class="services-cta">
+  <div class="sec-label rv">Ready to Start?</div>
+  <h2 class="sec-title rv d1">Which Service Does Your Business Need?</h2>
+  <p class="sec-body rv d2">Talk to our experts — free consultation, no commitment, no strings attached.</p>
+  <div class="cta-actions rv d3">
+    <a href="contact.html" class="btn btn-primary btn-arr">Get a Free Consultation</a>
+    <a href="tel:+918130176700" class="btn btn-outline">📞 +91 8527381783</a>
+  </div>
+</section>
+
+</div><!-- /page-wrap -->
+
+<!-- ════════════════════════════
+     FOOTER
+════════════════════════════ -->
+<footer>
+  <div class="ft-inner">
+    <div class="ft-grid">
+      <div>
+        <img class="ft-logo" src="logo-v.png" alt="Workmate Consultancy Services"/>
+        <p class="ft-desc">We like to say we're SQL Server experts, but our true expertise lies in making your databases work better for your business — and your people learn better for their future.</p>
+      </div>
+      <div>
+        <div class="ft-head">Navigation</div>
+        <ul class="ft-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-head">Services</div>
+        <ul class="ft-links">
+          <li><a href="#dba">Remote SQL DBA</a></li>
+          <li><a href="#tuning">Performance Tuning</a></li>
+          <li><a href="#bi">Power BI</a></li>
+          <li><a href="#webdev">Web & App Dev</a></li>
+          <li><a href="#managed">Managed IT</a></li>
+          <li><a href="#training">IT Training</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-head">Get in Touch</div>
+        <div class="ft-contact-row">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <div>+91 8527381783</div>
+        </div>
+        <div class="ft-contact-row">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <div>info@wcspl.net</div>
+        </div>
+        <div class="ft-contact-row">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div>24/7 Emergency Support Available</div>
+        </div>
+        <div class="ft-contact-row">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>Gurgaon, Haryana, India</div>
+        </div>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2025 Workmate Consultancy Services Pvt. Ltd. All rights reserved.</span>
+      <span class="ft-badge">🇮🇳 Made in India</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ——— LOADER ——— */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const ld = document.getElementById('loader');
+    if (ld) ld.classList.add('out');
+  }, 1900);
+});
+
+/* ——— NAV SCROLL ——— */
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav && nav.classList.toggle('scrolled', window.scrollY > 30);
+}, { passive: true });
+
+/* ——— HAMBURGER ——— */
+const hbg = document.querySelector('.hamburger');
+const mob = document.querySelector('.nav-mob');
+hbg?.addEventListener('click', () => {
+  hbg.classList.toggle('open');
+  mob?.classList.toggle('open');
+});
+document.querySelectorAll('.nav-mob a').forEach(a => {
+  a.addEventListener('click', () => {
+    hbg?.classList.remove('open');
+    mob?.classList.remove('open');
+  });
+});
+
+/* ——— REVEAL ON SCROLL ——— */
+const rvEls = document.querySelectorAll('.rv, .rv-l, .rv-r');
+const rvObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+rvEls.forEach(el => rvObs.observe(el));
+
+/* ——— SERVICE TABS ——— */
+const tabs = document.querySelectorAll('.tab-btn');
+const sections = document.querySelectorAll('.service-section');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = document.getElementById(tab.dataset.target);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+const tabObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      tabs.forEach(t => t.classList.remove('active'));
+      const activeTab = document.querySelector(`.tab-btn[data-target="${entry.target.id}"]`);
+      if (activeTab) activeTab.classList.add('active');
+    }
+  });
+}, { threshold: 0.3, rootMargin: '-120px 0px -55% 0px' });
+
+sections.forEach(section => tabObserver.observe(section));
+</script>
+
+</body>
+</html>

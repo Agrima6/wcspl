@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About | Workmate Consultancy Services</title>
+  <meta name="description" content="Learn about Workmate Consultancy Services — a complete IT solutions company offering managed IT, cloud, cybersecurity, web & app development, SQL DBA, Power BI, staff augmentation and IT training."/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+:root {
+  --ink:#1A0505;
+  --red:#9B1C1C;
+  --red-mid:#B91C1C;
+  --red-deep:#7F1D1D;
+  --red-light:#C53030;
+  --red-pale:#FEF2F2;
+  --cream:#FBF8F5;
+  --cream-dk:#F3EDE8;
+  --white:#FFFFFF;
+  --mid:#6B4848;
+  --light-mid:#9B7777;
+  --border:rgba(155,28,28,0.12);
+  --border-lt:rgba(155,28,28,0.06);
+  --gold:#C9922A;
+
+  --font-d:'Cormorant Garamond', Georgia, serif;
+  --font-b:'Outfit', sans-serif;
+
+  --nav-h:76px;
+  --r:6px;
+  --r2:14px;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+  --t:all 0.3s var(--ease);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-b);background:var(--cream);color:var(--ink);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+::selection{background:var(--red);color:#fff}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--cream-dk)}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
+
+/* LOADER */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:#1A0505;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;
+  transition:opacity .8s var(--ease),visibility .8s;
+}
+#loader.out{opacity:0;visibility:hidden;pointer-events:none}
+.ld-logo-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;animation:ldFadeUp .6s var(--ease) forwards;opacity:0}
+@keyframes ldFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ld-logo-img{
+  height:70px;
+  max-width:260px;
+  width:auto;
+  object-fit:contain;
+  background:#fff;
+  padding:8px 14px;
+  border-radius:8px;
+}
+.ld-tagline{
+  font-family:var(--font-d);
+  font-size:1.05rem;
+  font-weight:300;
+  color:rgba(255,255,255,0.55);
+  letter-spacing:.14em;
+  font-style:italic;
+}
+.ld-bar{width:220px;height:1.5px;background:rgba(255,255,255,.08);position:relative;overflow:hidden;border-radius:2px}
+.ld-bar::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--red-mid),var(--gold));
+  transform:scaleX(0);transform-origin:left;
+  animation:ldFill 1.6s var(--ease) .3s forwards;
+}
+@keyframes ldFill{to{transform:scaleX(1)}}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);
+  background:rgba(251,248,245,.95);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border-lt);
+  z-index:1000;display:flex;align-items:center;
+  transition:var(--t);
+}
+nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,28,.07);border-color:var(--border)}
+.nav-inner{width:100%;max-width:1360px;margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo img{height:44px;width:auto;display:block}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-links a{
+  font-size:.88rem;font-weight:500;color:var(--mid);
+  padding:9px 18px;border-radius:var(--r);transition:var(--t);position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:5px;left:18px;right:18px;height:1.5px;
+  background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease);
+}
+.nav-links a:hover,.nav-links a.active{color:var(--red-deep)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-cta{
+  background:var(--red)!important;color:#fff!important;
+  padding:10px 26px!important;border-radius:var(--r)!important;
+  font-weight:600!important;letter-spacing:.02em;
+}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--red-mid)!important;transform:translateY(-1px)!important;box-shadow:0 8px 22px rgba(155,28,28,.3)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;border:none;background:none;cursor:pointer;padding:8px}
+.hamburger span{display:block;width:24px;height:1.5px;background:var(--ink);transition:var(--t)}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.nav-mob{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;
+  background:#fff;border-bottom:1px solid var(--border);
+  z-index:999;padding:20px 28px 28px;flex-direction:column;gap:2px;
+  box-shadow:0 20px 60px rgba(0,0,0,.08);
+}
+.nav-mob.open{display:flex}
+.nav-mob a{font-size:1.05rem;font-weight:500;color:var(--ink);padding:12px 16px;border-radius:var(--r)}
+.nav-mob a:hover{background:var(--cream-dk);color:var(--red)}
+.nav-mob a.active{color:var(--red);font-weight:600}
+.nav-mob .mob-cta{margin-top:10px;background:var(--red);color:#fff!important;text-align:center;font-weight:600}
+.page-wrap{padding-top:var(--nav-h)}
+
+/* COMMON */
+.section{padding:96px 48px;max-width:1360px;margin:0 auto}
+.sec-label{
+  font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--red);margin-bottom:14px;display:inline-flex;align-items:center;gap:10px;
+}
+.sec-label::before{content:'';width:28px;height:1px;background:var(--red);display:block}
+.sec-title{
+  font-family:var(--font-d);font-size:clamp(2.2rem,4vw,3.4rem);
+  font-weight:600;line-height:1.1;color:var(--red-deep);margin-bottom:20px;
+}
+.sec-body{font-size:1rem;line-height:1.85;color:var(--mid);max-width:600px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;font-family:var(--font-b);
+  font-size:.88rem;font-weight:600;padding:14px 28px;border-radius:var(--r);
+  border:none;cursor:pointer;transition:var(--t);letter-spacing:.02em;
+}
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:hover{background:var(--red-mid);transform:translateY(-2px);box-shadow:0 10px 28px rgba(155,28,28,.3)}
+.btn-outline{background:transparent;color:var(--red-deep);border:1.5px solid var(--red)}
+.btn-outline:hover{background:var(--red);color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.btn-white{background:#fff;color:var(--red)}
+.btn-white:hover{background:var(--cream);transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.btn-arr::after{content:'→';transition:transform .25s}
+.btn-arr:hover::after{transform:translateX(5px)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-28px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.rv-l.in{opacity:1;transform:none}
+.rv-r{opacity:0;transform:translateX(28px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.rv-r.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+
+
+/* ABOUT HERO */
+.about-hero{
+  min-height:92vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:var(--cream);
+}
+.about-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(150deg,var(--cream) 42%,var(--cream-dk) 100%);
+}
+.about-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(to right,rgba(155,28,28,.04) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(155,28,28,.04) 1px,transparent 1px);
+  background-size:68px 68px;
+  mask-image:radial-gradient(ellipse 75% 75% at 40% 50%,black 20%,transparent 100%);
+}
+.about-red-panel{
+  position:absolute;right:0;top:0;bottom:0;width:50%;
+  background:linear-gradient(145deg,#7F1D1D 0%,#9B1C1C 45%,#5C0A0A 100%);
+  clip-path:polygon(8% 0,100% 0,100% 100%,0 100%);
+}
+.about-red-panel::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 70% 40%,rgba(201,146,42,.14) 0%,transparent 55%);
+}
+.about-red-panel::after{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(to right,rgba(255,255,255,.03) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:52px 52px;
+}
+.about-left{position:relative;z-index:1;padding:120px 56px 80px 80px}
+.breadcrumb{display:inline-flex;align-items:center;gap:9px;font-size:.78rem;color:var(--mid);margin-bottom:28px}
+.breadcrumb a{color:var(--red);font-weight:600}
+.about-pill{
+  display:inline-flex;align-items:center;gap:8px;background:rgba(155,28,28,.08);
+  border:1px solid rgba(155,28,28,.2);border-radius:30px;padding:6px 16px;
+  font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:30px;
+}
+.about-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.6)}}
+.about-left h1{
+  font-family:var(--font-d);
+  font-size:clamp(2.6rem,4.8vw,4.7rem);
+  font-weight:600;line-height:1.06;color:var(--ink);margin-bottom:24px;
+}
+.about-left h1 em{font-style:italic;color:var(--red)}
+.about-left p{font-size:1rem;line-height:1.85;color:var(--mid);max-width:520px;margin-bottom:38px}
+.hero-mini-stats{display:flex;gap:14px;flex-wrap:wrap}
+.hero-mini-card{
+  min-width:138px;background:rgba(255,255,255,.72);
+  border:1px solid var(--border);border-radius:var(--r2);
+  padding:18px 20px;backdrop-filter:blur(14px);
+}
+.hero-mini-num{font-family:var(--font-d);font-size:1.8rem;font-weight:600;color:var(--red-deep);line-height:1}
+.hero-mini-label{font-size:.7rem;color:var(--mid);margin-top:4px;letter-spacing:.05em;text-transform:uppercase}
+
+.about-right{
+  position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:center;
+  padding:120px 72px 80px 48px;
+}
+.about-gif-frame{width:100%;max-width:430px;position:relative}
+.about-gif-wrap{
+  width:100%;aspect-ratio:4/3;border-radius:20px;overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.06);
+}
+.about-gif-wrap img{width:100%;height:100%;object-fit:cover}
+.about-gif-ph{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:12px;color:rgba(255,255,255,.52);padding:28px;text-align:center;
+}
+.about-gif-ph svg{width:50px;height:50px;stroke:rgba(255,255,255,.35);fill:none;stroke-width:1.5}
+.gif-badge{
+  position:absolute;bottom:-18px;left:-20px;background:#fff;border-radius:12px;padding:14px 20px;
+  box-shadow:0 12px 40px rgba(0,0,0,.2);display:flex;align-items:center;gap:12px;
+}
+.gif-badge-ico{width:36px;height:36px;background:var(--red-pale);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.gif-badge-ico svg{width:18px;height:18px;stroke:var(--red);fill:none;stroke-width:2}
+.gif-badge-text .val{font-family:var(--font-d);font-size:1.3rem;font-weight:600;color:var(--red-deep);line-height:1}
+.gif-badge-text .lbl{font-size:.65rem;color:var(--light-mid);margin-top:2px;text-transform:uppercase;letter-spacing:.06em}
+.gif-badge2{
+  position:absolute;top:-16px;right:-16px;background:var(--red);border-radius:10px;padding:10px 16px;
+  box-shadow:0 8px 24px rgba(155,28,28,.4);color:#fff;
+}
+.gif-badge2 .val{font-family:var(--font-d);font-size:1.4rem;font-weight:600;line-height:1}
+.gif-badge2 .lbl{font-size:.6rem;color:rgba(255,255,255,.7);margin-top:2px;letter-spacing:.05em;text-transform:uppercase}
+
+/* INTRO */
+.intro-strip{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.intro-inner{
+  max-width:1360px;margin:0 auto;padding:28px 48px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.intro-item{display:flex;align-items:center;gap:14px;padding:10px 0}
+.intro-ico{
+  width:44px;height:44px;border-radius:10px;background:var(--cream-dk);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.intro-ico svg{width:21px;height:21px;stroke:var(--red);fill:none;stroke-width:2}
+.intro-title{font-weight:600;color:var(--red-deep);font-size:.92rem}
+.intro-text{color:var(--mid);font-size:.76rem;margin-top:1px}
+
+/* STORY */
+.story-section{background:var(--cream)}
+.story-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:80px;align-items:center}
+.story-card{
+  position:relative;background:#fff;border:1px solid var(--border);border-radius:var(--r2);
+  padding:44px;box-shadow:0 22px 70px rgba(155,28,28,.07);overflow:hidden;
+}
+.story-card::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--red),var(--red-light))}
+.story-card p{color:var(--mid);font-size:1rem;line-height:1.85;margin-bottom:18px}
+.quote-box{
+  margin-top:30px;padding:24px;background:var(--cream);
+  border-left:3px solid var(--red);border-radius:0 var(--r2) var(--r2) 0;
+  font-family:var(--font-d);font-size:1.35rem;font-style:italic;line-height:1.45;color:var(--red-deep);
+}
+.timeline{position:relative;padding-left:44px}
+.timeline::before{
+  content:'';position:absolute;left:10px;top:10px;bottom:10px;width:1px;
+  background:linear-gradient(to bottom,var(--red),rgba(155,28,28,.06));
+}
+.tl-item{position:relative;padding:0 0 34px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{
+  position:absolute;left:-42px;top:4px;width:20px;height:20px;border-radius:50%;
+  background:var(--cream);border:5px solid var(--red);box-shadow:0 0 0 8px rgba(155,28,28,.07);transition:var(--t);
+}
+.tl-item:hover .tl-dot{border-color:var(--gold);box-shadow:0 0 0 9px rgba(201,146,42,.13);transform:scale(1.08)}
+.tl-year{
+  display:inline-flex;padding:4px 12px;background:rgba(155,28,28,.08);border-radius:20px;
+  color:var(--red);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;
+}
+.tl-title{font-family:var(--font-d);color:var(--red-deep);font-size:1.35rem;font-weight:600;line-height:1.2;margin-bottom:6px}
+.tl-desc{color:var(--mid);font-size:.9rem;line-height:1.72;max-width:520px}
+
+/* DIFFERENCE */
+.difference-section{background:var(--cream-dk)}
+.center-head{text-align:center;margin-bottom:56px}
+.center-head .sec-label{justify-content:center}
+.center-head .sec-title{margin-left:auto;margin-right:auto}
+.difference-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.diff-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r2);
+  padding:30px 26px;transition:var(--t);position:relative;overflow:hidden;
+}
+.diff-card::after{
+  content:'';position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,var(--red),var(--red-light));
+  transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease);
+}
+.diff-card:hover{transform:translateY(-6px);box-shadow:0 22px 70px rgba(155,28,28,.1);border-color:transparent}
+.diff-card:hover::after{transform:scaleX(1)}
+.diff-icon{
+  width:54px;height:54px;border-radius:12px;background:var(--cream);
+  display:grid;place-items:center;margin-bottom:22px;
+}
+.diff-icon svg{width:25px;height:25px;stroke:var(--red);fill:none;stroke-width:2}
+.diff-title{font-family:var(--font-d);color:var(--red-deep);font-size:1.25rem;font-weight:600;line-height:1.2;margin-bottom:10px}
+.diff-text{color:var(--mid);font-size:.88rem;line-height:1.7}
+
+/* VISION MISSION */
+.vm-section{background:#fff}
+.vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.vm-card{position:relative;overflow:hidden;border-radius:22px;padding:48px;min-height:330px}
+.vm-card::before{content:'';position:absolute;right:-60px;bottom:-60px;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.08)}
+.vm-card::after{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(to right,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:36px 36px;opacity:.8;
+}
+.vm-dark{background:linear-gradient(145deg,#7F1D1D 0%,#3D0000 100%)}
+.vm-light{background:var(--cream);border:1px solid var(--border)}
+.vm-content{position:relative;z-index:1}
+.vm-icon{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;margin-bottom:26px}
+.vm-icon svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2}
+.vm-dark .vm-icon{background:rgba(255,255,255,.1);color:#fff}
+.vm-light .vm-icon{background:#fff;color:var(--red)}
+.vm-title{font-family:var(--font-d);font-size:2.1rem;line-height:1;font-weight:600;margin-bottom:18px}
+.vm-dark .vm-title{color:#fff}
+.vm-light .vm-title{color:var(--red-deep)}
+.vm-body{font-size:.98rem;line-height:1.82}
+.vm-dark .vm-body{color:rgba(255,255,255,.74)}
+.vm-light .vm-body{color:var(--mid)}
+
+/* VALUES */
+.values-band{background:var(--ink);padding:104px 48px;position:relative;overflow:hidden}
+.values-band::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 15% 50%,rgba(155,28,28,.42) 0%,transparent 56%),radial-gradient(ellipse at 85% 50%,rgba(201,146,42,.1) 0%,transparent 50%);
+}
+.values-inner{max-width:1360px;margin:0 auto;position:relative;z-index:1}
+.values-head{text-align:center;margin-bottom:60px}
+.values-head .sec-label{justify-content:center;color:var(--gold)}
+.values-head .sec-label::before{background:var(--gold)}
+.values-head .sec-title{color:#fff;margin-left:auto;margin-right:auto}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.value-card{
+  border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);
+  border-radius:var(--r2);padding:34px;min-height:230px;transition:var(--t);
+}
+.value-card:hover{background:rgba(255,255,255,.05);border-color:rgba(201,146,42,.32);transform:translateY(-5px)}
+.value-num{font-family:var(--font-d);font-size:3rem;color:rgba(255,255,255,.08);line-height:1;margin-bottom:16px}
+.value-title{color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem;margin-bottom:12px}
+.value-text{color:rgba(255,255,255,.54);font-size:.88rem;line-height:1.76}
+
+/* EXPERTISE */
+.expertise-section{background:var(--cream)}
+.expertise-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.expertise-panel{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:40px}
+.expertise-list{display:grid;gap:14px;margin-top:26px}
+.expertise-row{display:flex;align-items:flex-start;gap:14px;padding:16px;background:var(--cream);border-radius:var(--r)}
+.check{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:.8rem;flex-shrink:0;margin-top:1px}
+.expertise-row strong{display:block;color:var(--red-deep);font-size:.92rem;margin-bottom:2px}
+.expertise-row span{display:block;color:var(--mid);font-size:.82rem;line-height:1.58}
+.expertise-metrics{
+  background:linear-gradient(145deg,#7F1D1D,#3D0000);
+  border-radius:var(--r2);padding:40px;position:relative;overflow:hidden;
+}
+.expertise-metrics::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 20% 20%,rgba(201,146,42,.18) 0%,transparent 34%),radial-gradient(circle at 90% 80%,rgba(255,255,255,.08) 0%,transparent 30%);
+}
+.metrics-content{position:relative;z-index:1}
+.metric-big{border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:26px;margin-bottom:26px}
+.metric-big:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.metric-big .num{font-family:var(--font-d);font-size:3.4rem;font-weight:600;color:#fff;line-height:1}
+.metric-big .label{color:rgba(255,255,255,.56);font-size:.9rem;margin-top:8px}
+
+/* CTA */
+.about-final-cta{
+  background:linear-gradient(135deg,#6B0000 0%,var(--red) 55%,#7F1D1D 100%);
+  padding:100px 48px;text-align:center;position:relative;overflow:hidden;
+}
+.about-final-cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.1) 0%,transparent 55%)}
+.about-final-cta-inner{position:relative;z-index:1;max-width:780px;margin:0 auto}
+.about-final-cta h2{font-family:var(--font-d);font-size:clamp(2.2rem,4.5vw,3.7rem);line-height:1.08;font-weight:600;color:#fff;margin-bottom:18px}
+.about-final-cta p{color:rgba(255,255,255,.82);font-size:1.04rem;line-height:1.75;margin:0 auto 40px;max-width:560px}
+.cta-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
+.ft-inner{max-width:1360px;margin:0 auto}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:52px;margin-bottom:52px;align-items:start}
+.ft-logo{height:44px;width:auto;object-fit:contain;margin-bottom:18px;display:block;background:#fff;padding:4px 8px;border-radius:5px}
+.ft-desc{font-size:.87rem;line-height:1.8;color:rgba(255,255,255,.5);max-width:310px}
+.ft-head{font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:20px}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.ft-links a{font-size:.88rem;color:rgba(255,255,255,.6);transition:color .2s}
+.ft-links a:hover{color:var(--red-light)}
+.ft-contact-row{display:flex;align-items:flex-start;gap:12px;font-size:.86rem;color:rgba(255,255,255,.6);margin-bottom:14px}
+.ft-contact-row svg{width:17px;height:17px;stroke:rgba(255,255,255,.4);fill:none;stroke-width:1.8;flex-shrink:0;margin-top:2px}
+.ft-bottom{
+  border-top:1px solid rgba(255,255,255,.08);padding-top:24px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:.76rem;color:rgba(255,255,255,.32);
+}
+.ft-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border:1px solid rgba(255,255,255,.1);border-radius:20px;font-size:.68rem;color:rgba(255,255,255,.4)}
+
+@media(max-width:1100px){
+  .about-hero{grid-template-columns:1fr;min-height:auto}
+  .about-red-panel{display:none}
+  .about-left{padding:84px 32px 40px}
+  .about-right{padding:32px 32px 70px;background:linear-gradient(145deg,#7F1D1D,#5C0A0A)}
+  .story-grid,.expertise-grid{grid-template-columns:1fr;gap:44px}
+  .difference-grid,.intro-inner{grid-template-columns:repeat(2,1fr)}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media(max-width:768px){
+  :root{--nav-h:70px}
+  .section{padding:60px 24px}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .about-left{padding:64px 24px 36px}
+  .about-right{display:none}
+  .hero-mini-stats{display:grid;grid-template-columns:1fr 1fr}
+  .hero-mini-card{min-width:auto}
+  .intro-inner,.difference-grid,.vm-grid,.values-grid{grid-template-columns:1fr}
+  .story-card,.vm-card,.expertise-panel,.expertise-metrics{padding:30px 24px}
+  .values-band,.about-final-cta{padding:72px 24px}
+  .ft-grid{grid-template-columns:1fr;gap:28px}
+  .ft-bottom{flex-direction:column;gap:10px;text-align:center}
+  footer{padding:52px 24px 28px}
+}
+@media(max-width:480px){
+  .hero-mini-stats{grid-template-columns:1fr}
+  .timeline{padding-left:36px}
+  .tl-dot{left:-38px}
+}
+  </style>
+</head>
+
+<body>
+
+<div id="loader">
+  <div class="ld-logo-wrap">
+    <img class="ld-logo-img" src="./logo-v.png" alt="Workmate Consultancy Services"/>
+    <div class="ld-tagline">Proficiency first, innovation follows</div>
+  </div>
+  <div class="ld-bar"></div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="./logo-v.png" alt="Workmate Consultancy Services"/>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<nav class="nav-mob">
+  <a href="index.html">Home</a>
+  <a href="about.html" class="active">About</a>
+  <a href="services.html">Services</a>
+  <a href="contact.html" class="mob-cta">Contact Us</a>
+</nav>
+
+<div class="page-wrap">
+
+<section class="about-hero">
+  <div class="about-bg"></div>
+  <div class="about-grid-bg"></div>
+  <div class="about-red-panel"></div>
+
+  <div class="about-left">
+
+
+    <div class="about-pill rv d1"><span class="dot"></span> Complete IT Solutions Since 2016</div>
+
+    <h1 class="rv d2">
+      Started Small.<br/>
+      Built Into a <em>Complete Tech Company.</em>
+    </h1>
+
+    <p class="rv d3">
+      Workmate Consultancy Services is not only about SQL DBA or Power BI. We are a complete IT solutions partner helping businesses with databases, cloud, cybersecurity, web & app development, managed IT, staff augmentation and training.
+    </p>
+
+    <div class="hero-mini-stats rv d4">
+      <div class="hero-mini-card">
+        <div class="hero-mini-num">20+</div>
+        <div class="hero-mini-label">Years Expertise</div>
+      </div>
+      <div class="hero-mini-card">
+        <div class="hero-mini-num">100+</div>
+        <div class="hero-mini-label">Clients Served</div>
+      </div>
+      <div class="hero-mini-card">
+        <div class="hero-mini-num">24/7</div>
+        <div class="hero-mini-label">IT Support</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-right rv-r">
+    <div class="about-gif-frame">
+      <div class="about-gif-wrap">
+        <img id="aboutHeroGif" src="" alt="Workmate IT Solutions"
+          onerror="this.style.display='none';document.getElementById('aboutGifPlaceholder').style.display='flex'"/>
+        <div class="about-gif-ph" id="aboutGifPlaceholder">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/><path d="M7 8h10M7 12h6"/></svg>
+          <p>Paste your GIF URL at the top of the script below</p>
+        </div>
+      </div>
+
+      <div class="gif-badge">
+        <div class="gif-badge-ico">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="gif-badge-text">
+          <div class="val">99.9%</div>
+          <div class="lbl">Uptime Focus</div>
+        </div>
+      </div>
+
+      <div class="gif-badge2">
+        <div class="val">360°</div>
+        <div class="lbl">IT Support</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="intro-strip">
+  <div class="intro-inner">
+    <div class="intro-item rv">
+      <div class="intro-ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div>
+      <div><div class="intro-title">Web & App Development</div><div class="intro-text">Modern digital products for business</div></div>
+    </div>
+    <div class="intro-item rv d1">
+      <div class="intro-ico"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg></div>
+      <div><div class="intro-title">Cloud & Migration</div><div class="intro-text">Azure, AWS and hybrid environments</div></div>
+    </div>
+    <div class="intro-item rv d2">
+      <div class="intro-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><div class="intro-title">Cybersecurity</div><div class="intro-text">Protection, audits and hardening</div></div>
+    </div>
+    <div class="intro-item rv d3">
+      <div class="intro-ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+      <div><div class="intro-title">SQL DBA & Analytics</div><div class="intro-text">Database and Power BI expertise</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="story-section">
+  <div class="section">
+    <div class="story-grid">
+      <div class="story-card rv-l">
+        <div class="sec-label">Our Story</div>
+        <h2 class="sec-title">Built From a Small Start Into a Wider <em style="font-style:italic;color:var(--red)">Technology Vision</em></h2>
+
+        <p>
+          Workmate Consultancy Services began with a simple belief: growing companies need dependable technology support, but they should not have to manage multiple vendors for every IT requirement.
+        </p>
+
+        <p>
+          Under the vision of Vinit Yaduvanshi, WCS started small with focused technical services and steadily expanded into a complete technology company. Today, our role is not limited to SQL DBA or Power BI — we support businesses across the full IT stack.
+        </p>
+
+        <p>
+          From web and app development to cloud migration, cybersecurity, managed IT, database support, analytics, staff augmentation and IT training, we work as one reliable partner for every technology need.
+        </p>
+
+        <div class="quote-box">
+          Proficiency first, innovation follows.
+        </div>
+      </div>
+
+      <div class="rv-r">
+        <div class="sec-label">Growth Journey</div>
+        <div class="timeline">
+          <div class="tl-item rv d1">
+            <div class="tl-dot"></div>
+            <div class="tl-year">2016</div>
+            <div class="tl-title">The Beginning</div>
+            <div class="tl-desc">WCS started with a focused mission to provide dependable technical support and practical IT consulting.</div>
+          </div>
+
+          <div class="tl-item rv d2">
+            <div class="tl-dot"></div>
+            <div class="tl-year">Expansion</div>
+            <div class="tl-title">Beyond Database Support</div>
+            <div class="tl-desc">The company expanded from SQL DBA services into Power BI, managed IT, training and broader technology delivery.</div>
+          </div>
+
+          <div class="tl-item rv d3">
+            <div class="tl-dot"></div>
+            <div class="tl-year">Today</div>
+            <div class="tl-title">Complete IT Solutions Company</div>
+            <div class="tl-desc">WCS now supports businesses with web apps, cloud, cybersecurity, infrastructure, analytics, staffing and emergency support.</div>
+          </div>
+
+          <div class="tl-item rv d4">
+            <div class="tl-dot"></div>
+            <div class="tl-year">Future</div>
+            <div class="tl-title">Reliable Technology Partner</div>
+            <div class="tl-desc">Our focus is to become a long-term IT growth partner for organisations that need speed, reliability and expert execution.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="difference-section">
+  <div class="section">
+    <div class="center-head">
+      <div class="sec-label rv">Why Choose Us</div>
+      <h2 class="sec-title rv d1">The Workmate Difference</h2>
+      <p class="sec-body rv d2" style="margin:14px auto 0;text-align:center">
+        One partner for development, databases, cloud, cybersecurity, support, analytics and people enablement.
+      </p>
+    </div>
+
+    <div class="difference-grid">
+      <div class="diff-card rv d1">
+        <div class="diff-icon"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-6"/></svg></div>
+        <div class="diff-title">Complete IT Coverage</div>
+        <div class="diff-text">We handle multiple IT needs under one roof, reducing vendor dependency and coordination gaps.</div>
+      </div>
+
+      <div class="diff-card rv d2">
+        <div class="diff-icon"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div class="diff-title">Fast Execution</div>
+        <div class="diff-text">From urgent support to new digital builds, our team focuses on quick, practical and stable delivery.</div>
+      </div>
+
+      <div class="diff-card rv d3">
+        <div class="diff-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="diff-title">Security-First Mindset</div>
+        <div class="diff-text">Every system, cloud setup, application and infrastructure decision is approached with reliability and protection in mind.</div>
+      </div>
+
+      <div class="diff-card rv d4">
+        <div class="diff-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+        <div class="diff-title">Expert-Led Team</div>
+        <div class="diff-text">Our work is guided by experienced professionals who understand real business pressure, not just theory.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vm-section">
+  <div class="section">
+    <div class="center-head">
+      <div class="sec-label rv">Our Direction</div>
+      <h2 class="sec-title rv d1">Vision &amp; Mission</h2>
+    </div>
+
+    <div class="vm-grid">
+      <div class="vm-card vm-dark rv d1">
+        <div class="vm-content">
+          <div class="vm-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div class="vm-title">Vision</div>
+          <div class="vm-body">
+            To become a trusted complete technology partner for businesses by delivering reliable IT support, modern digital solutions and long-term technology confidence.
+          </div>
+        </div>
+      </div>
+
+      <div class="vm-card vm-light rv d2">
+        <div class="vm-content">
+          <div class="vm-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z"/></svg></div>
+          <div class="vm-title">Mission</div>
+          <div class="vm-body">
+            To help organisations grow through dependable IT services, secure infrastructure, custom web and app development, database excellence, analytics and practical skill-building.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values-band">
+  <div class="values-inner">
+    <div class="values-head">
+      <div class="sec-label rv">Our Values</div>
+      <h2 class="sec-title rv d1">What We Stand For</h2>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-card rv d1">
+        <div class="value-num">01</div>
+        <div class="value-title">Proficiency</div>
+        <div class="value-text">We believe strong fundamentals and expert execution come before everything else.</div>
+      </div>
+
+      <div class="value-card rv d2">
+        <div class="value-num">02</div>
+        <div class="value-title">Reliability</div>
+        <div class="value-text">Business systems need dependable partners. We focus on uptime, clarity and consistent support.</div>
+      </div>
+
+      <div class="value-card rv d3">
+        <div class="value-num">03</div>
+        <div class="value-title">Innovation</div>
+        <div class="value-text">We use modern tools, smarter workflows and better technology to solve business problems.</div>
+      </div>
+
+      <div class="value-card rv d1">
+        <div class="value-num">04</div>
+        <div class="value-title">Transparency</div>
+        <div class="value-text">We explain issues, risks and recommendations clearly so clients know exactly what is happening.</div>
+      </div>
+
+      <div class="value-card rv d2">
+        <div class="value-num">05</div>
+        <div class="value-title">Partnership</div>
+        <div class="value-text">We work as a long-term technology partner, not just a one-time service provider.</div>
+      </div>
+
+      <div class="value-card rv d3">
+        <div class="value-num">06</div>
+        <div class="value-title">Learning</div>
+        <div class="value-text">We help people and teams become stronger through practical IT training and knowledge sharing.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="expertise-section">
+  <div class="section">
+    <div class="expertise-grid">
+      <div class="expertise-panel rv-l">
+        <div class="sec-label">Our Expertise</div>
+        <h2 class="sec-title">Complete IT Support for Real Business Needs</h2>
+        <p class="sec-body">
+          We work where performance, uptime, security and digital growth matter most.
+        </p>
+
+        <div class="expertise-list">
+          <div class="expertise-row">
+            <div class="check">✓</div>
+            <div>
+              <strong>Web & App Development</strong>
+              <span>Business websites, portals, dashboards, mobile apps and custom software solutions.</span>
+            </div>
+          </div>
+
+          <div class="expertise-row">
+            <div class="check">✓</div>
+            <div>
+              <strong>Cloud, Cybersecurity & Managed IT</strong>
+              <span>Cloud migration, infrastructure support, security hardening, monitoring and maintenance.</span>
+            </div>
+          </div>
+
+          <div class="expertise-row">
+            <div class="check">✓</div>
+            <div>
+              <strong>SQL DBA & Power BI</strong>
+              <span>Database administration, tuning, reporting, dashboards and data-driven decision systems.</span>
+            </div>
+          </div>
+
+          <div class="expertise-row">
+            <div class="check">✓</div>
+            <div>
+              <strong>Staff Augmentation & IT Training</strong>
+              <span>Skilled IT professionals and expert-led training programs for organisations and learners.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="expertise-metrics rv-r">
+        <div class="metrics-content">
+          <div class="metric-big">
+            <div class="num"><span class="count" data-target="20" data-suffix="+">20+</span></div>
+            <div class="label">Years of combined industry experience</div>
+          </div>
+          <div class="metric-big">
+            <div class="num"><span class="count" data-target="100" data-suffix="+">100+</span></div>
+            <div class="label">Clients served across IT needs</div>
+          </div>
+          <div class="metric-big">
+            <div class="num"><span class="count" data-target="500" data-suffix="+">500+</span></div>
+            <div class="label">Learners trained through expert-led programs</div>
+          </div>
+          <div class="metric-big">
+            <div class="num">24/7</div>
+            <div class="label">Emergency and managed IT support availability</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-final-cta">
+  <div class="about-final-cta-inner">
+    <h2 class="rv">Ready to Work With a Complete Technology Partner?</h2>
+    <p class="rv d1">Let WCS help you build, secure, manage and scale your technology with confidence.</p>
+    <div class="cta-actions rv d2">
+      <a href="contact.html" class="btn btn-white btn-arr">Start a Conversation</a>
+      <a href="services.html" class="btn btn-ghost">Explore Services</a>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="ft-inner">
+    <div class="ft-grid">
+      <div>
+        <img class="ft-logo" src="./logo-v.png" alt="Workmate Consultancy Services"/>
+        <p class="ft-desc">Your complete technology partner — IT infrastructure, cloud, security, Power BI, web development, staff augmentation and workforce training. Proficiency first, innovation follows.</p>
+      </div>
+
+      <div>
+        <div class="ft-head">Navigation</div>
+        <ul class="ft-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="ft-head">Services</div>
+        <ul class="ft-links">
+          <li><a href="services.html#dba">Remote SQL DBA</a></li>
+          <li><a href="services.html#bi">Power BI & Analytics</a></li>
+          <li><a href="services.html#webdev">Web & App Dev</a></li>
+          <li><a href="services.html#cloud">Cloud Migration</a></li>
+          <li><a href="services.html#security">Cybersecurity</a></li>
+          <li><a href="services.html#training">IT Training</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="ft-head">Get in Touch</div>
+        <div class="ft-contact-row">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <div>+91 8527381783</div>
+        </div>
+        <div class="ft-contact-row">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <div>info@wcspl.net</div>
+        </div>
+        <div class="ft-contact-row">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div>24/7 Emergency Support Available</div>
+        </div>
+        <div class="ft-contact-row">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>Gurgaon, Haryana, India</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft-bottom">
+      <span>© 2025 Workmate Consultancy Services Pvt. Ltd. All rights reserved. Est. 2016.</span>
+      <span class="ft-badge">🇮🇳 Made in India</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* PUT YOUR ABOUT HERO GIF URL HERE */
+const ABOUT_HERO_GIF_URL = "https://i.pinimg.com/originals/50/78/a0/5078a05eb1b6847d93383eaa4c0ed500.gif";
+
+/* LOADER */
+window.addEventListener('load', () => {
+  const gif = document.getElementById('aboutHeroGif');
+  const ph = document.getElementById('aboutGifPlaceholder');
+
+  if (ABOUT_HERO_GIF_URL && ABOUT_HERO_GIF_URL !== "PASTE_YOUR_GIF_URL_HERE") {
+    gif.src = ABOUT_HERO_GIF_URL;
+    gif.style.display = 'block';
+    ph.style.display = 'none';
+  } else {
+    gif.style.display = 'none';
+    ph.style.display = 'flex';
+  }
+
+  setTimeout(() => {
+    const ld = document.getElementById('loader');
+    if (ld) ld.classList.add('out');
+  }, 1900);
+});
+
+/* NAV SCROLL */
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav && nav.classList.toggle('scrolled', window.scrollY > 30);
+}, { passive: true });
+
+/* HAMBURGER */
+const hbg = document.querySelector('.hamburger');
+const mob = document.querySelector('.nav-mob');
+hbg?.addEventListener('click', () => {
+  hbg.classList.toggle('open');
+  mob?.classList.toggle('open');
+});
+document.querySelectorAll('.nav-mob a').forEach(a => {
+  a.addEventListener('click', () => {
+    hbg?.classList.remove('open');
+    mob?.classList.remove('open');
+  });
+});
+
+/* REVEAL */
+const rvEls = document.querySelectorAll('.rv, .rv-l, .rv-r');
+const rvObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+rvEls.forEach(el => rvObs.observe(el));
+
+/* COUNTER */
+function animCount(el) {
+  const target = parseFloat(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const dur = 1800;
+  const start = performance.now();
+  const tick = (now) => {
+    const p = Math.min((now - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    const cur = ease * target;
+    el.textContent = (Number.isInteger(target) ? Math.round(cur) : cur.toFixed(1)) + suffix;
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+const cntObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animCount(e.target);
+      cntObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.count').forEach(el => cntObs.observe(el));
+</script>
+
+</body>
+</html>
