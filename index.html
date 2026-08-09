@@ -153,47 +153,23 @@ nav.scrolled{
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
 
 /* ═══════════════════════════
-   HERO
+   HERO — standard two-column layout, no color-block panel
 ═══════════════════════════ */
-.hero{
-  min-height:100vh;display:grid;grid-template-columns:1fr 1fr;
-  align-items:center;position:relative;overflow:hidden;
-  background:var(--cream);
-}
-.hero-bg{
-  position:absolute;inset:0;
-  background:linear-gradient(150deg, var(--cream) 45%, var(--cream-dk) 100%);
-  z-index:0;
-}
+.hero-section{position:relative;background:var(--cream);overflow:hidden}
 .hero-grid{
   position:absolute;inset:0;z-index:0;
   background-image:
     linear-gradient(to right, rgba(155,28,28,.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(155,28,28,.04) 1px, transparent 1px);
   background-size:68px 68px;
-  mask-image:radial-gradient(ellipse 75% 75% at 40% 50%, black 20%, transparent 100%);
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 30%, black 20%, transparent 100%);
 }
-/* Red panel on the right */
-.hero-panel{
-  position:absolute;right:0;top:0;bottom:0;
-  width:50%;
-  background:linear-gradient(145deg, #7F1D1D 0%, #9B1C1C 45%, #5C0A0A 100%);
-  clip-path:polygon(8% 0, 100% 0, 100% 100%, 0 100%);
-  z-index:0;
+.hero{
+  max-width:1360px;margin:0 auto;padding:152px 48px 88px;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:56px;
+  align-items:center;position:relative;z-index:1;
 }
-.hero-panel::before{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse at 70% 40%, rgba(201,146,42,.12) 0%, transparent 55%);
-}
-.hero-panel-grid{
-  position:absolute;inset:0;
-  background-image:
-    linear-gradient(to right, rgba(255,255,255,.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,.03) 1px, transparent 1px);
-  background-size:52px 52px;
-}
-
-.hero-left{position:relative;z-index:1;padding:120px 56px 80px 80px}
+.hero-left{position:relative}
 .hero-pill{
   display:inline-flex;align-items:center;gap:8px;
   background:rgba(155,28,28,.08);border:1px solid rgba(155,28,28,.2);
@@ -235,59 +211,32 @@ nav.scrolled{
 .trust-lbl{font-size:.64rem;color:var(--mid);letter-spacing:.06em;margin-top:3px;text-transform:uppercase}
 .trust-div{width:1px;height:32px;background:var(--border)}
 
-/* RIGHT SIDE — GIF + overlay card */
+/* RIGHT SIDE — contained video card, not a full-bleed panel */
 .hero-right{
   position:relative;z-index:1;
   display:flex;align-items:center;justify-content:center;
-  padding:120px 64px 80px 48px;
 }
 .hero-gif-frame{
-  width:100%;max-width:400px;
+  width:100%;max-width:440px;
   position:relative;
 }
 .hero-gif-wrap{
   width:100%;aspect-ratio:4/3;
   border-radius:20px;overflow:hidden;
-  box-shadow:0 32px 80px rgba(0,0,0,.35);
-  border:1px solid rgba(255,255,255,.12);
-  background:rgba(255,255,255,.06);
+  box-shadow:0 24px 56px rgba(26,5,5,.16);
+  border:1px solid var(--border);
+  background:#0d0d0d;
   display:flex;align-items:center;justify-content:center;
   position:relative;
 }
-.hero-gif-wrap img{
+.hero-gif-wrap video,.hero-gif-wrap img{
   width:100%;height:100%;object-fit:cover;
   border-radius:20px;
 }
-/* Placeholder when no GIF yet */
-.gif-placeholder{
-  width:100%;height:100%;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
-  color:rgba(255,255,255,.5);
-  background:rgba(255,255,255,.04);
-  border-radius:20px;
-  padding:24px;text-align:center;
+.hero-gif-wrap::after{
+  content:'';position:absolute;inset:0;border-radius:20px;
+  background:linear-gradient(to top, rgba(26,5,5,.55) 0%, rgba(26,5,5,0) 45%);
 }
-.gif-placeholder svg{width:48px;height:48px;stroke:rgba(255,255,255,.3);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.gif-placeholder p{font-size:.8rem;line-height:1.6;color:rgba(255,255,255,.35)}
-
-/* Hero custom illustration animation */
-.hero-illus{width:100%;height:100%}
-.hi-ring{animation:hiSpin 8s linear infinite;transform-origin:90px 90px}
-@keyframes hiSpin{to{stroke-dashoffset:-160}}
-.hi-bars rect{transform-box:fill-box;transform-origin:bottom;animation:hiGrow 2.6s var(--ease) infinite alternate}
-.hi-bars rect:nth-child(1){animation-delay:0s}
-.hi-bars rect:nth-child(2){animation-delay:.2s}
-.hi-bars rect:nth-child(3){animation-delay:.4s}
-.hi-bars rect:nth-child(4){animation-delay:.6s}
-@keyframes hiGrow{from{transform:scaleY(.75)}to{transform:scaleY(1)}}
-.hi-line{stroke-dasharray:280;stroke-dashoffset:280;animation:hiDraw 3s var(--ease) infinite}
-@keyframes hiDraw{0%{stroke-dashoffset:280}50%{stroke-dashoffset:0}100%{stroke-dashoffset:-280}}
-.hi-dots circle{animation:hiFloat 3s ease-in-out infinite}
-.hi-dots circle:nth-child(2){animation-delay:.4s}
-.hi-dots circle:nth-child(3){animation-delay:.8s}
-@keyframes hiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.hi-shield{animation:hiPulse 2.4s ease-in-out infinite}
-@keyframes hiPulse{0%,100%{opacity:.85}50%{opacity:1}}
 /* Floating badge on gif */
 .gif-badge{
   position:absolute;bottom:-18px;left:-20px;
@@ -637,13 +586,9 @@ footer{
    RESPONSIVE
 ═══════════════════════════ */
 @media(max-width:1100px){
-  .hero{grid-template-columns:1fr;min-height:auto}
-  .hero-panel{display:none}
-  .hero-left{padding:80px 32px 40px}
-  .hero-right{
-    padding:32px 32px 60px;
-    background:linear-gradient(145deg, #7F1D1D, #5C0A0A);
-  }
+  .hero{grid-template-columns:1fr;padding:130px 32px 50px;gap:48px}
+  .hero-right{order:-1}
+  .hero-gif-frame{max-width:360px;margin:0 auto}
   .about-wrap{grid-template-columns:1fr;gap:44px}
   .about-visual{display:none}
   .why-inner{grid-template-columns:1fr;gap:44px}
@@ -660,6 +605,7 @@ footer{
   .g3{grid-template-columns:1fr}
   .nav-links,.nav-cta{display:none}
   .hamburger{display:flex}
+  .hero{padding:108px 20px 40px}
   .hero-trust{flex-wrap:wrap;gap:14px}
   .stats-inner{grid-template-columns:1fr 1fr}
   .stat-item+.stat-item{border-left:none}
@@ -708,10 +654,9 @@ footer{
 <!-- ════════════════════════════════
      HERO
 ════════════════════════════════ -->
-<section class="hero">
-  <div class="hero-bg"></div>
+<section class="hero-section">
   <div class="hero-grid"></div>
-  <div class="hero-panel"><div class="hero-panel-grid"></div></div>
+  <div class="hero">
 
   <!-- LEFT -->
   <div class="hero-left">
@@ -754,40 +699,11 @@ footer{
     </div>
   </div>
 
-  <!-- RIGHT — Custom animated illustration -->
-  <!-- PEXELS SWAP: to use a real photo instead, search "IT team office India" on pexels.com,
-       replace the <svg class="hero-illus">...</svg> block with <img src="your-photo.jpg" alt="..."/> -->
+  <!-- RIGHT — real footage, contained card -->
   <div class="hero-right rv-r">
     <div class="hero-gif-frame">
       <div class="hero-gif-wrap">
-        <svg class="hero-illus" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated illustration of a technology dashboard">
-          <defs>
-            <linearGradient id="hiGrad1" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#C9922A"/><stop offset="100%" stop-color="#E8B85A"/>
-            </linearGradient>
-          </defs>
-          <rect x="0" y="0" width="400" height="300" fill="rgba(255,255,255,.04)"/>
-          <g stroke="rgba(255,255,255,.08)" stroke-width="1">
-            <line x1="0" y1="60" x2="400" y2="60"/><line x1="0" y1="120" x2="400" y2="120"/>
-            <line x1="0" y1="180" x2="400" y2="180"/><line x1="0" y1="240" x2="400" y2="240"/>
-          </g>
-          <circle cx="90" cy="90" r="46" fill="none" stroke="url(#hiGrad1)" stroke-width="3" stroke-dasharray="220" stroke-dashoffset="60" stroke-linecap="round" class="hi-ring"/>
-          <text x="90" y="97" text-anchor="middle" fill="#fff" font-size="20" font-weight="600" font-family="Outfit,sans-serif">92%</text>
-          <g class="hi-bars">
-            <rect x="180" y="180" width="20" height="60" rx="3" fill="rgba(255,255,255,.28)"/>
-            <rect x="212" y="150" width="20" height="90" rx="3" fill="rgba(255,255,255,.45)"/>
-            <rect x="244" y="120" width="20" height="120" rx="3" fill="url(#hiGrad1)"/>
-            <rect x="276" y="160" width="20" height="80" rx="3" fill="rgba(255,255,255,.45)"/>
-          </g>
-          <polyline points="30,210 70,190 110,225 150,175 190,205" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" class="hi-line"/>
-          <g class="hi-dots" fill="#C9922A">
-            <circle cx="330" cy="70" r="4"/><circle cx="350" cy="95" r="3"/><circle cx="320" cy="110" r="3"/>
-          </g>
-          <g class="hi-shield" transform="translate(300,180)">
-            <path d="M20 0 L38 8 V22 C38 34 30 42 20 46 C10 42 2 34 2 22 V8 Z" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-opacity=".4"/>
-            <path d="M12 22 L18 28 L29 15" fill="none" stroke="#C9922A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-        </svg>
+        <video src="video/data-flow.mp4" poster="images/data-flow-poster.jpg" autoplay muted loop playsinline aria-label="Abstract data visualisation"></video>
       </div>
       <!-- Floating badges -->
       <div class="gif-badge">
@@ -804,6 +720,7 @@ footer{
         <div class="lbl">Clients Served</div>
       </div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -1301,7 +1218,7 @@ footer{
 
     <div class="ft-bottom">
       <span>© 2025 Workmate Consultancy Services Pvt. Ltd. All rights reserved. Est. 2016.</span>
-      <span class="ft-badge">🇮🇳 Made in India</span>
+      <span class="ft-badge">Made in India</span>
     </div>
   </div>
 </footer>

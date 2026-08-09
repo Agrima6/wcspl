@@ -110,37 +110,22 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
 
 /* ══════════════════════════════════
-   CONTACT HERO — split like services
+   CONTACT HERO — standard centered layout, no color-block panel
 ══════════════════════════════════ */
 .contact-hero{
-  min-height:72vh;display:grid;grid-template-columns:1fr 1fr;
-  align-items:stretch;position:relative;overflow:hidden;
+  position:relative;background:var(--cream);overflow:hidden;
+  padding:150px 48px 60px;text-align:center;
 }
-
-/* Left cream side */
-.ch-left{
-  position:relative;z-index:1;
-  padding:120px 56px 80px 80px;
-  display:flex;flex-direction:column;justify-content:center;
-  background:var(--cream);
-}
-.ch-left::before{
+.contact-hero::before{
   content:'';position:absolute;inset:0;
   background-image:linear-gradient(to right,rgba(155,28,28,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(155,28,28,.04) 1px,transparent 1px);
   background-size:68px 68px;
-  mask-image:radial-gradient(ellipse 80% 80% at 30% 50%,black 20%,transparent 100%);
+  mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,black 20%,transparent 100%);
   pointer-events:none;
 }
-
-/* Right dark red panel */
-.ch-right{
-  background:linear-gradient(145deg,#7F1D1D 0%,#9B1C1C 45%,#5C0A0A 100%);
-  position:relative;display:flex;align-items:center;justify-content:center;
-  padding:80px 56px;
-  clip-path:polygon(6% 0,100% 0,100% 100%,0 100%);
-}
-.ch-right::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(201,146,42,.1) 0%,transparent 55%);pointer-events:none}
-.ch-right::after{content:'';position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.03) 1px,transparent 1px);background-size:52px 52px;pointer-events:none}
+.ch-left{position:relative;z-index:1;max-width:720px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.ch-sub{margin-left:auto;margin-right:auto}
+.ch-actions{justify-content:center}
 
 .breadcrumb{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;color:var(--light-mid);margin-bottom:24px}
 .breadcrumb a{color:var(--mid);transition:color .2s}
@@ -152,49 +137,51 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 
 .ch-h1{font-family:var(--font-d);font-size:clamp(2.8rem,4.8vw,4.4rem);font-weight:600;line-height:1.05;color:var(--ink);margin-bottom:22px}
 .ch-h1 em{font-style:italic;color:var(--red-deep)}
-.ch-sub{font-size:1rem;line-height:1.85;color:var(--mid);max-width:460px;margin-bottom:36px}
+.ch-sub{font-size:1rem;line-height:1.85;color:var(--mid);max-width:520px;margin-bottom:36px}
 .ch-actions{display:flex;gap:14px;flex-wrap:wrap}
 
-/* Contact info cards on dark side */
-.ch-info-stack{
-  display:flex;flex-direction:column;gap:14px;
-  width:100%;max-width:420px;position:relative;z-index:1;
+/* Contact info row — plain cards below the hero */
+.ch-info-row{
+  max-width:920px;margin:8px auto 0;position:relative;z-index:1;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;
 }
-
 .ch-info-card{
-  display:flex;align-items:flex-start;gap:16px;
-  padding:22px;
+  display:flex;align-items:flex-start;gap:14px;
+  padding:20px;
   border-radius:16px;
-  background:rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.1);
-  color:#fff;
+  background:#fff;
+  border:1px solid var(--border);
+  color:inherit;
   transition:var(--t);
   text-decoration:none;
+  text-align:left;
 }
-.ch-info-card:hover{background:rgba(255,255,255,.13);border-color:rgba(201,146,42,.3);transform:translateX(4px)}
+.ch-info-card:hover{border-color:transparent;box-shadow:0 16px 40px rgba(155,28,28,.08);transform:translateY(-3px)}
 
 .ch-info-icon{
-  width:48px;height:48px;border-radius:12px;
-  background:rgba(255,255,255,.1);
+  width:44px;height:44px;border-radius:11px;
+  background:var(--red-pale);
   display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;font-size:1.3rem;
+  flex-shrink:0;
 }
-.ch-info-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.45);margin-bottom:3px}
-.ch-info-value{font-weight:700;color:#fff;font-size:.98rem}
-.ch-info-sub{color:rgba(255,255,255,.5);font-size:.76rem;margin-top:2px}
+.ch-info-icon svg{width:20px;height:20px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ch-info-label{font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;color:var(--light-mid);margin-bottom:3px}
+.ch-info-value{font-weight:700;color:var(--red-deep);font-size:.9rem}
+.ch-info-sub{color:var(--mid);font-size:.75rem;margin-top:2px}
 
 /* Emergency badge */
 .ch-emergency{
-  margin-top:4px;
-  background:rgba(201,146,42,.12);
-  border:1px solid rgba(201,146,42,.25);
+  margin:20px auto 0;max-width:920px;
+  background:linear-gradient(135deg,rgba(201,146,42,.1),rgba(155,28,28,.05));
+  border:1px solid rgba(201,146,42,.3);
   border-radius:12px;
-  padding:16px 20px;
+  padding:16px 22px;
   display:flex;align-items:center;gap:12px;
+  position:relative;z-index:1;
 }
 .ch-emg-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;animation:blink 1.4s infinite}
-.ch-emg-text{font-size:.8rem;color:rgba(255,255,255,.7);line-height:1.55}
-.ch-emg-text strong{color:rgba(255,255,255,.9)}
+.ch-emg-text{font-size:.82rem;color:var(--mid);line-height:1.55;text-align:left}
+.ch-emg-text strong{color:var(--red-deep)}
 
 /* ══════════════════════════════════
    CONTACT LAYOUT — info + form
@@ -213,8 +200,10 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
   transition:var(--t);color:inherit;text-decoration:none;
 }
 .info-card:hover{transform:translateX(4px);border-color:transparent;box-shadow:0 16px 48px rgba(155,28,28,.08)}
-.info-card-icon{width:48px;height:48px;border-radius:12px;background:var(--red-pale);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0;transition:background .3s}
+.info-card-icon{width:48px;height:48px;border-radius:12px;background:var(--red-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .3s}
+.info-card-icon svg{width:21px;height:21px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
 .info-card:hover .info-card-icon{background:var(--red)}
+.info-card:hover .info-card-icon svg{stroke:#fff}
 .info-card-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--light-mid);margin-bottom:3px}
 .info-card-value{font-size:.98rem;font-weight:700;color:var(--red-deep);margin-bottom:2px}
 .info-card-sub{font-size:.78rem;color:var(--mid);line-height:1.5}
@@ -238,7 +227,8 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 /* Quick facts */
 .quick-facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
 .quick-fact{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:20px}
-.quick-fact-icon{font-size:1.6rem;margin-bottom:8px}
+.quick-fact-icon{width:34px;height:34px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;background:var(--cream-dk);border-radius:8px}
+.quick-fact-icon svg{width:17px;height:17px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .quick-fact-title{font-size:.84rem;font-weight:700;color:var(--red-deep);margin-bottom:4px}
 .quick-fact-text{color:var(--mid);font-size:.76rem;line-height:1.55}
 
@@ -337,7 +327,7 @@ select.form-control{
 }
 .map-placeholder::before{content:'';position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.04) 1px,transparent 1px);background-size:42px 42px}
 .map-placeholder>*{position:relative;z-index:1}
-.map-pin{font-size:3rem}
+.map-pin{display:flex;justify-content:center}
 .map-text{font-family:var(--font-d);font-size:1.5rem;font-weight:600}
 .map-sub{color:rgba(255,255,255,.6);font-size:.84rem}
 .map-btn{margin-top:8px;background:var(--gold);color:#fff;padding:10px 20px;border-radius:var(--r);font-size:.82rem;font-weight:700;transition:var(--t);display:inline-block}
@@ -362,18 +352,15 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
 
 /* ——— RESPONSIVE ——— */
 @media(max-width:1100px){
-  .contact-hero{grid-template-columns:1fr;min-height:auto}
-  .ch-right{clip-path:none;padding:60px 40px}
-  .ch-left{padding:80px 40px 50px}
   .contact-layout{grid-template-columns:1fr}
   .form-panel{position:static}
+  .ch-info-row{grid-template-columns:1fr}
   .ft-grid{grid-template-columns:1fr 1fr;gap:32px}
 }
 @media(max-width:768px){
   :root{--nav-h:70px}
   .section{padding:60px 24px}
-  .ch-left{padding:64px 24px 40px}
-  .ch-right{padding:40px 24px 60px}
+  .contact-hero{padding:110px 20px 40px}
   .form-panel{padding:32px 20px;border-radius:16px}
   .form-row,.faq-grid,.quick-facts{grid-template-columns:1fr}
   .map-section,.faq-section{padding:0}
@@ -417,8 +404,6 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
      HERO
 ════════════════════════════ -->
 <section class="contact-hero">
-
-  <!-- Left: text -->
   <div class="ch-left">
     <div class="breadcrumb rv">
       <a href="index.html">Home</a>
@@ -437,63 +422,48 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
     </h1>
 
     <p class="ch-sub rv d3">
-      Tell us what you need. Our team will get back to you within one business day. For urgent database issues, reach out via WhatsApp or email directly.
+      Tell us what you need. Our team will get back to you within one business day. For urgent issues, reach out via WhatsApp or email directly.
     </p>
 
     <div class="ch-actions rv d4">
       <a href="#contact-form" class="btn btn-primary btn-arr">Send a Message</a>
-      <a href="mailto:info@wcspl.net" class="btn btn-outline">✉️ Email Us</a>
+      <a href="mailto:info@wcspl.net" class="btn btn-outline">Email Us</a>
     </div>
   </div>
 
-  <!-- Right: contact cards -->
-  <div class="ch-right">
-    <div class="ch-info-stack rv-r">
-
-      <a href="mailto:info@wcspl.net" class="ch-info-card">
-        <div class="ch-info-icon">✉️</div>
-        <div>
-          <div class="ch-info-label">Email</div>
-          <div class="ch-info-value">info@wcspl.net</div>
-          <div class="ch-info-sub">Response within one business day</div>
-        </div>
-      </a>
-
-      <a href="https://wa.me/918527381783" target="_blank" class="ch-info-card">
-        <div class="ch-info-icon">💬</div>
-        <div>
-          <div class="ch-info-label">WhatsApp</div>
-          <div class="ch-info-value">+91 85273 81783</div>
-          <div class="ch-info-sub">Mon–Sat, 9am–6pm IST</div>
-        </div>
-      </a>
-
-      <a href="mailto:support@wcspl.net" class="ch-info-card">
-        <div class="ch-info-icon">🛠️</div>
-        <div>
-          <div class="ch-info-label">Support</div>
-          <div class="ch-info-value">support@wcspl.net</div>
-          <div class="ch-info-sub">For existing clients &amp; managed accounts</div>
-        </div>
-      </a>
-
-      <div class="ch-info-card" style="cursor:default;">
-        <div class="ch-info-icon">📍</div>
-        <div>
-          <div class="ch-info-label">Location</div>
-          <div class="ch-info-value">Gurgaon, Haryana, India</div>
-          <div class="ch-info-sub">Remote services delivered globally</div>
-        </div>
+  <div class="ch-info-row rv d5">
+    <a href="mailto:info@wcspl.net" class="ch-info-card">
+      <div class="ch-info-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></div>
+      <div>
+        <div class="ch-info-label">Email</div>
+        <div class="ch-info-value">info@wcspl.net</div>
+        <div class="ch-info-sub">Response within one business day</div>
       </div>
+    </a>
 
-      <div class="ch-emergency">
-        <div class="ch-emg-dot"></div>
-        <div class="ch-emg-text"><strong>24/7 Emergency IT Support</strong><br/>Systems down? We respond fast — WhatsApp us or email with URGENT in the subject.</div>
+    <a href="https://wa.me/918527381783" target="_blank" rel="noopener" class="ch-info-card">
+      <div class="ch-info-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-11.8 7.8L3 21l1.7-6.2A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+      <div>
+        <div class="ch-info-label">WhatsApp</div>
+        <div class="ch-info-value">+91 85273 81783</div>
+        <div class="ch-info-sub">Mon–Sat, 9am–6pm IST</div>
       </div>
+    </a>
 
-    </div>
+    <a href="mailto:support@wcspl.net" class="ch-info-card">
+      <div class="ch-info-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div>
+        <div class="ch-info-label">Support</div>
+        <div class="ch-info-value">support@wcspl.net</div>
+        <div class="ch-info-sub">Existing clients &amp; managed accounts</div>
+      </div>
+    </a>
   </div>
 
+  <div class="ch-emergency rv d5">
+    <div class="ch-emg-dot"></div>
+    <div class="ch-emg-text"><strong>24/7 Emergency IT Support</strong> — Systems down? We respond fast. WhatsApp us or email with URGENT in the subject.</div>
+  </div>
 </section>
 
 <!-- ════════════════════════════
@@ -511,7 +481,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
 
         <div class="info-cards">
           <a href="mailto:info@wcspl.net" class="info-card rv d1">
-            <div class="info-card-icon">✉️</div>
+            <div class="info-card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></div>
             <div>
               <div class="info-card-label">Email Us</div>
               <div class="info-card-value">info@wcspl.net</div>
@@ -520,7 +490,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
           </a>
 
           <a href="https://wa.me/918527381783" target="_blank" class="info-card rv d2">
-            <div class="info-card-icon">💬</div>
+            <div class="info-card-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-11.8 7.8L3 21l1.7-6.2A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
             <div>
               <div class="info-card-label">WhatsApp</div>
               <div class="info-card-value">+91 85273 81783</div>
@@ -529,7 +499,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
           </a>
 
           <a href="mailto:support@wcspl.net" class="info-card rv d3">
-            <div class="info-card-icon">🛠️</div>
+            <div class="info-card-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
             <div>
               <div class="info-card-label">Support</div>
               <div class="info-card-value">support@wcspl.net</div>
@@ -539,19 +509,19 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
         </div>
 
         <div class="emergency-box rv d3">
-          <h4>🚨 Need Emergency IT Support?</h4>
+          <h4>Need Emergency IT Support?</h4>
           <p>System down? Database unresponsive? WhatsApp or email us with URGENT in the subject and our team will prioritise your case immediately.</p>
           <span class="emg-badge">24/7 Emergency Coverage</span>
         </div>
 
         <div class="quick-facts rv d4">
           <div class="quick-fact">
-            <div class="quick-fact-icon">🎓</div>
+            <div class="quick-fact-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
             <div class="quick-fact-title">IT Training Enquiries</div>
             <div class="quick-fact-text">Select "IT Training" in the form and we'll share batch details and schedules.</div>
           </div>
           <div class="quick-fact">
-            <div class="quick-fact-icon">🤝</div>
+            <div class="quick-fact-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
             <div class="quick-fact-title">Partnership Enquiries</div>
             <div class="quick-fact-text">Looking to partner with WCSPL? Mention your requirement in the message.</div>
           </div>
@@ -653,7 +623,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
         </div>
 
         <div class="form-success" id="form-success">
-          <div class="success-icon">✅</div>
+          <div class="success-icon"><svg viewBox="0 0 24 24" width="32" height="32" stroke="var(--red)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
           <div class="success-title">Message Sent!</div>
           <div class="success-sub">
             Thank you for reaching out. Our team will be in touch within one business day.<br/><br/>
@@ -711,7 +681,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
 <section class="map-section">
   <div class="section">
     <div class="map-placeholder rv">
-      <div class="map-pin">📍</div>
+      <div class="map-pin"><svg viewBox="0 0 24 24" width="40" height="40" stroke="#fff" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
       <div class="map-text">Workmate Consultancy Services</div>
       <div class="map-sub">Gurgaon, Haryana, India · Remote Services Delivered Globally</div>
       <a href="https://maps.google.com/?q=Manesar+Haryana+India" target="_blank" class="map-btn">Open in Google Maps</a>
@@ -774,7 +744,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
     </div>
     <div class="ft-bottom">
       <span>© 2025 Workmate Consultancy Services Pvt. Ltd. All rights reserved.</span>
-      <span class="ft-badge">🇮🇳 Made in India</span>
+      <span class="ft-badge">Made in India</span>
     </div>
   </div>
 </footer>

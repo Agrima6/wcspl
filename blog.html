@@ -70,8 +70,14 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
 
 /* HERO */
-.blog-hero{background:linear-gradient(150deg,var(--cream) 45%,var(--cream-dk) 100%);position:relative;overflow:hidden;padding:150px 48px 70px;text-align:center}
-.blog-hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(to right,rgba(155,28,28,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(155,28,28,.04) 1px,transparent 1px);background-size:68px 68px;mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,black 20%,transparent 100%)}
+.blog-hero{position:relative;overflow:hidden;padding:150px 48px 70px;text-align:center;background:#2A0808}
+.blog-hero::before{content:'';position:absolute;inset:0;background:url('images/blog-banner.jpg') center 30%/cover}
+.blog-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,5,5,.72) 0%,rgba(26,5,5,.55) 55%,var(--cream) 96%)}
+.blog-hero-inner{position:relative;z-index:2}
+.blog-hero .sec-label{color:var(--gold)}
+.blog-hero .sec-label::before{background:var(--gold)}
+.blog-hero h1{color:#fff}
+.blog-hero p{color:rgba(255,255,255,.75)}
 .blog-hero-inner{position:relative;z-index:1;max-width:720px;margin:0 auto}
 .blog-hero .sec-label{justify-content:center}
 .blog-hero h1{font-family:var(--font-d);font-size:clamp(2.6rem,5vw,4.2rem);font-weight:600;color:var(--ink);line-height:1.08;margin-bottom:18px}
@@ -278,7 +284,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
     </div>
     <div class="ft-bottom">
       <span>© 2026 Workmate Consultancy Services Pvt. Ltd. All rights reserved. Est. 2016.</span>
-      <span class="ft-badge">🇮🇳 Made in India</span>
+      <span class="ft-badge">Made in India</span>
     </div>
   </div>
 </footer>
