@@ -49,7 +49,7 @@ window.WCSPL_BLOG = [
   },
   {
     slug: 'soc2-compliance-saas-guide',
-    image: 'images/server-room.jpg',
+    image: 'images/blog-server-secure.jpg',
     title: 'A Practical Guide to SOC 2 Compliance for Growing SaaS Companies',
     category: 'Cybersecurity & Compliance',
     date: '2026-05-30',
