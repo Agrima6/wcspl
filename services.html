@@ -508,6 +508,13 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 }
 
 .pillar-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+/* ONE CONNECTED ECOSYSTEM — content left, diagram right */
+.svc-eco{background:var(--cream-dk)}
+.svc-eco-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.svc-eco-visual{border-radius:var(--r2);overflow:hidden;box-shadow:0 24px 64px rgba(26,5,5,.2)}
+.svc-eco-visual img{width:100%;display:block}
+@media(max-width:1100px){.svc-eco-grid{grid-template-columns:1fr;gap:36px}}
 .pillar-card{
   background:#fff;border:1px solid var(--border);border-radius:var(--r2);
   overflow:hidden;transition:var(--t);
@@ -609,8 +616,6 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 ════════════════════════════ -->
 <section class="services-hero">
   <div class="sh-left">
-    <div class="sh-kicker rv d1"><span class="dot"></span> AI-Powered by Default</div>
-
     <h1 class="sh-h1 rv d2">
       13 Specialisms.<br/>
       <em>One Accountable</em><br/>
@@ -687,6 +692,26 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
     <button class="fqn-btn" data-target="enable">Enable <span class="fqn-count">3</span></button>
   </div>
 </div>
+
+<!-- ════════════════════════════
+     ONE CONNECTED ECOSYSTEM
+════════════════════════════ -->
+<section class="svc-eco">
+  <div class="section">
+    <div class="svc-eco-grid">
+      <div class="svc-eco-text">
+        <div class="sec-label rv">How It Connects</div>
+        <h2 class="sec-title rv d1">One Ecosystem,<br/><em style="font-style:italic;color:var(--red)">Not Six Vendors</em></h2>
+        <p class="sec-body rv d2">
+          Cloud, data, software, cybersecurity and staffing aren't separate contracts here — they're one team working off the same context. A migration informs the security review. The security review informs what the training covers. Nothing falls through the cracks between vendors who've never spoken to each other.
+        </p>
+      </div>
+      <div class="svc-eco-visual rv-r">
+        <img src="images/services-diagram.jpg" alt="Diagram showing WCSPL's connected services: cloud, AI & data, cybersecurity, staffing & training, software development and data solutions, all linked to one core services hub" loading="lazy"/>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ════════════════════════════
      FAMILY: ADVISE

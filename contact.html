@@ -114,7 +114,7 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 ══════════════════════════════════ */
 .contact-hero{
   position:relative;background:var(--cream);overflow:hidden;
-  padding:118px 48px 44px;text-align:center;
+  padding:118px 48px 44px;
 }
 .contact-hero::before{
   content:'';position:absolute;inset:0;
@@ -123,16 +123,18 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
   mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,black 20%,transparent 100%);
   pointer-events:none;
 }
-.ch-left{position:relative;z-index:1;max-width:720px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
-.ch-sub{margin-left:auto;margin-right:auto}
-.ch-actions{justify-content:center}
+.ch-hero-grid{
+  max-width:1240px;margin:0 auto;position:relative;z-index:1;
+  display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;
+}
+.ch-left{position:relative}
+.ch-visual{position:relative}
+.ch-visual img{width:100%;border-radius:20px;display:block;box-shadow:0 24px 60px rgba(26,5,5,.16)}
 
 .breadcrumb{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;color:var(--light-mid);margin-bottom:24px}
 .breadcrumb a{color:var(--mid);transition:color .2s}
 .breadcrumb a:hover{color:var(--red)}
 
-.ch-kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(155,28,28,.08);border:1px solid rgba(155,28,28,.2);border-radius:30px;padding:6px 16px;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:28px}
-.ch-kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:blink 2s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.6)}}
 
 .ch-h1{font-family:var(--font-d);font-size:clamp(2.8rem,4.8vw,4.4rem);font-weight:600;line-height:1.05;color:var(--ink);margin-bottom:22px}
@@ -140,12 +142,9 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .ch-sub{font-size:1rem;line-height:1.85;color:var(--mid);max-width:520px;margin-bottom:36px}
 .ch-actions{display:flex;gap:14px;flex-wrap:wrap}
 
-.ch-banner{width:100%;max-width:760px;margin:44px auto 8px;position:relative;z-index:1}
-.ch-banner img{width:100%;border-radius:20px;display:block;box-shadow:0 24px 60px rgba(26,5,5,.16)}
-
 /* Contact info row — plain cards below the hero */
 .ch-info-row{
-  max-width:920px;margin:8px auto 0;position:relative;z-index:1;
+  max-width:920px;margin:48px auto 0;position:relative;z-index:1;
   display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;
 }
 .ch-info-card{
@@ -358,6 +357,8 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 @media(max-width:1100px){
   .contact-layout{grid-template-columns:1fr}
   .form-panel{position:static}
+  .ch-hero-grid{grid-template-columns:1fr;gap:36px}
+  .ch-visual{order:-1;max-width:480px;margin:0 auto}
   .ch-info-row{grid-template-columns:1fr}
   .ft-grid{grid-template-columns:1fr 1fr;gap:32px}
 }
@@ -408,33 +409,30 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      HERO
 ════════════════════════════ -->
 <section class="contact-hero">
-  <div class="ch-left">
-    <div class="breadcrumb rv">
-      <a href="index.html">Home</a>
-      <span>/</span>
-      <span style="color:var(--red)">Contact</span>
+  <div class="ch-hero-grid">
+    <div class="ch-left">
+      <div class="breadcrumb rv">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span style="color:var(--red)">Contact</span>
+      </div>
+
+      <h1 class="ch-h1 rv d2">
+        Let's Start a<br/>
+        <em>Conversation.</em>
+      </h1>
+
+      <p class="ch-sub rv d3">
+        Tell us what you need. Our team will get back to you within one business day. For urgent issues, reach out via WhatsApp or email directly.
+      </p>
+
+      <div class="ch-actions rv d4">
+        <a href="#contact-form" class="btn btn-primary btn-arr">Send a Message</a>
+        <a href="mailto:info@wcspl.net" class="btn btn-outline">Email Us</a>
+      </div>
     </div>
 
-    <div class="ch-kicker rv d1">
-      <span class="dot"></span>
-      Talk to Our Experts
-    </div>
-
-    <h1 class="ch-h1 rv d2">
-      Let's Start a<br/>
-      <em>Conversation.</em>
-    </h1>
-
-    <p class="ch-sub rv d3">
-      Tell us what you need. Our team will get back to you within one business day. For urgent issues, reach out via WhatsApp or email directly.
-    </p>
-
-    <div class="ch-actions rv d4">
-      <a href="#contact-form" class="btn btn-primary btn-arr">Send a Message</a>
-      <a href="mailto:info@wcspl.net" class="btn btn-outline">Email Us</a>
-    </div>
-
-    <div class="ch-banner rv d4">
+    <div class="ch-visual rv-r">
       <img src="images/contact-help-desk.jpg" alt="We're here to help — let's connect" loading="eager"/>
     </div>
   </div>
