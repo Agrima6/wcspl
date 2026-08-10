@@ -90,13 +90,31 @@
     wrap.innerHTML =
       '<div id="wc-bot-tip">Need help? Ask Workie</div>' +
       '<button id="wc-bot-toggle" aria-label="Open chat assistant">' +
-        '<svg class="wc-chat-ico" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>' +
+        '<svg class="wc-chat-ico" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M12 5V2.5" stroke="#fff" stroke-width="1.6"/>' +
+          '<circle cx="12" cy="2" r="1.2" fill="#fff"/>' +
+          '<rect x="3.5" y="5" width="17" height="15" rx="6" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="1.6"/>' +
+          '<rect x="1.5" y="10.5" width="2" height="4.5" rx="1" fill="#fff"/>' +
+          '<rect x="20.5" y="10.5" width="2" height="4.5" rx="1" fill="#fff"/>' +
+          '<circle cx="9" cy="12.5" r="1.6" fill="#fff"/>' +
+          '<circle cx="15" cy="12.5" r="1.6" fill="#fff"/>' +
+          '<path d="M9 17c1 .8 5 .8 6 0" stroke="#fff" stroke-width="1.6"/>' +
+        '</svg>' +
         '<svg class="wc-close-ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
         '<span id="wc-bot-dot"></span>' +
       '</button>' +
       '<div id="wc-panel" role="dialog" aria-label="WCSPL chat assistant">' +
         '<div id="wc-panel-head">' +
-          '<div id="wc-avatar"><svg viewBox="0 0 24 24" width="20" height="20" stroke="#fff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1.5"/><circle cx="15" cy="14" r="1.5"/></svg></div>' +
+          '<div id="wc-avatar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M12 5V2.5" stroke="#fff" stroke-width="1.6"/>' +
+            '<circle cx="12" cy="2" r="1.2" fill="#fff"/>' +
+            '<rect x="3.5" y="5" width="17" height="15" rx="6" fill="rgba(255,255,255,.16)" stroke="#fff" stroke-width="1.6"/>' +
+            '<rect x="1.5" y="10.5" width="2" height="4.5" rx="1" fill="#fff"/>' +
+            '<rect x="20.5" y="10.5" width="2" height="4.5" rx="1" fill="#fff"/>' +
+            '<circle cx="9" cy="12.5" r="1.6" fill="#fff"/>' +
+            '<circle cx="15" cy="12.5" r="1.6" fill="#fff"/>' +
+            '<path d="M9 17c1 .8 5 .8 6 0" stroke="#fff" stroke-width="1.6"/>' +
+          '</svg></div>' +
           '<div id="wc-panel-head-text"><div class="name">Workie — WCSPL Assistant</div><div class="status">Online now</div></div>' +
         '</div>' +
         '<div id="wc-body"></div>' +
