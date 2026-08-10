@@ -151,7 +151,6 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
   position:relative;overflow:hidden;
   background:var(--cream);
   padding:118px 48px 48px;
-  text-align:center;
 }
 .services-hero::before{
   content:'';position:absolute;inset:0;
@@ -162,14 +161,14 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
   mask-image:radial-gradient(ellipse 70% 70% at 50% 30%, black 20%, transparent 100%);
   pointer-events:none;
 }
-.sh-left{
-  position:relative;z-index:1;
-  max-width:740px;margin:0 auto;
-  display:flex;flex-direction:column;align-items:center;
+.sh-hero-grid{
+  max-width:1240px;margin:0 auto;position:relative;z-index:1;
+  display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;
 }
-.sh-left .sh-sub{margin-left:auto;margin-right:auto}
-.sh-left .sh-actions{justify-content:center}
-.sh-left .sh-stats{justify-content:center}
+.sh-left{position:relative}
+.sh-visual{position:relative}
+.sh-visual img{width:100%;display:block;border-radius:var(--r2);box-shadow:0 24px 64px rgba(26,5,5,.2)}
+@media(max-width:1100px){.sh-hero-grid{grid-template-columns:1fr;gap:36px}.sh-visual{order:-1;max-width:480px;margin:0 auto}}
 
 /* Family strip — plain cards below the hero, no color-block panel */
 .family-strip{background:var(--cream);padding:0 48px 68px}
@@ -509,12 +508,6 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 
 .pillar-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 
-/* ONE CONNECTED ECOSYSTEM — content left, diagram right */
-.svc-eco{background:var(--cream-dk)}
-.svc-eco-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
-.svc-eco-visual{border-radius:var(--r2);overflow:hidden;box-shadow:0 24px 64px rgba(26,5,5,.2)}
-.svc-eco-visual img{width:100%;display:block}
-@media(max-width:1100px){.svc-eco-grid{grid-template-columns:1fr;gap:36px}}
 .pillar-card{
   background:#fff;border:1px solid var(--border);border-radius:var(--r2);
   overflow:hidden;transition:var(--t);
@@ -615,62 +608,48 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      HERO — split layout, distinct from home
 ════════════════════════════ -->
 <section class="services-hero">
-  <div class="sh-left">
-    <h1 class="sh-h1 rv d2">
-      13 Specialisms.<br/>
-      <em>One Accountable</em><br/>
-      Partner.
-    </h1>
+  <div class="sh-hero-grid">
+    <div class="sh-left">
+      <h1 class="sh-h1 rv d2">
+        13 Specialisms.<br/>
+        <em>One Accountable</em><br/>
+        Partner.
+      </h1>
 
-    <p class="sh-sub rv d3">
-      From strategy and custom software to cloud, data &amp; AI, cybersecurity, staffing and training — organised into four families so you can find what you need in seconds, not scroll through nine generic cards.
-    </p>
+      <p class="sh-sub rv d3">
+        From strategy and custom software to cloud, data &amp; AI, cybersecurity, staffing and training — organised into four families so you can find what you need in seconds, not scroll through nine generic cards.
+      </p>
 
-    <div class="sh-actions rv d4">
-      <a href="contact.html" class="btn btn-primary btn-arr">Get Free Consultation</a>
-      <a href="#advise" class="btn btn-outline">Explore Services</a>
+      <div class="sh-actions rv d4">
+        <a href="contact.html" class="btn btn-primary btn-arr">Get Free Consultation</a>
+        <a href="#advise" class="btn btn-outline">Explore Services</a>
+      </div>
+
+      <div class="sh-stats rv d5">
+        <div class="sh-stat">
+          <div class="num">13</div>
+          <div class="lbl">Specialisms</div>
+        </div>
+        <div class="sh-div"></div>
+        <div class="sh-stat">
+          <div class="num">4</div>
+          <div class="lbl">Engagement Families</div>
+        </div>
+        <div class="sh-div"></div>
+        <div class="sh-stat">
+          <div class="num">100+</div>
+          <div class="lbl">Clients Served</div>
+        </div>
+        <div class="sh-div"></div>
+        <div class="sh-stat">
+          <div class="num">24/7</div>
+          <div class="lbl">Managed Support</div>
+        </div>
+      </div>
     </div>
 
-    <div class="sh-stats rv d5">
-      <div class="sh-stat">
-        <div class="num">13</div>
-        <div class="lbl">Specialisms</div>
-      </div>
-      <div class="sh-div"></div>
-      <div class="sh-stat">
-        <div class="num">4</div>
-        <div class="lbl">Engagement Families</div>
-      </div>
-      <div class="sh-div"></div>
-      <div class="sh-stat">
-        <div class="num">100+</div>
-        <div class="lbl">Clients Served</div>
-      </div>
-      <div class="sh-div"></div>
-      <div class="sh-stat">
-        <div class="num">24/7</div>
-        <div class="lbl">Managed Support</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════
-     ONE CONNECTED ECOSYSTEM
-════════════════════════════ -->
-<section class="svc-eco">
-  <div class="section">
-    <div class="svc-eco-grid">
-      <div class="svc-eco-text">
-        <div class="sec-label rv">How It Connects</div>
-        <h2 class="sec-title rv d1">One Ecosystem,<br/><em style="font-style:italic;color:var(--red)">Not Six Vendors</em></h2>
-        <p class="sec-body rv d2">
-          Cloud, data, software, cybersecurity and staffing aren't separate contracts here — they're one team working off the same context. A migration informs the security review. The security review informs what the training covers. Nothing falls through the cracks between vendors who've never spoken to each other.
-        </p>
-      </div>
-      <div class="svc-eco-visual rv-r">
-        <img src="images/services-diagram.jpg" alt="Diagram showing WCSPL's connected services: cloud, AI & data, cybersecurity, staffing & training, software development and data solutions, all linked to one core services hub" loading="lazy"/>
-      </div>
+    <div class="sh-visual rv-r">
+      <img src="images/services-diagram.jpg" alt="Diagram showing WCSPL's connected services: cloud, AI & data, cybersecurity, staffing & training, software development and data solutions, all linked to one core services hub" loading="eager"/>
     </div>
   </div>
 </section>
