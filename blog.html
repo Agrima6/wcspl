@@ -73,6 +73,10 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .blog-hero{position:relative;overflow:hidden;padding:130px 48px 60px;text-align:center;background:#2A0808}
 .blog-hero::before{content:'';position:absolute;inset:0;background:url('images/blog-banner.jpg') center 30%/cover}
 .blog-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,5,5,.8) 0%,rgba(26,5,5,.72) 100%)}
+.blog-hero-dots{position:absolute;inset:0;z-index:1}
+.dot-field-canvas{position:absolute;inset:0;display:block;pointer-events:none}
+.wcs-fx{position:absolute;inset:0;z-index:0}
+.blog-grid-section{position:relative}
 .blog-hero-inner{position:relative;z-index:1;max-width:720px;margin:0 auto}
 .blog-hero .sec-label{color:var(--gold);justify-content:center}
 .blog-hero .sec-label::before{background:var(--gold)}
@@ -81,7 +85,7 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .blog-hero p{color:rgba(255,255,255,.75);font-size:1.02rem;line-height:1.8;max-width:560px;margin:0 auto}
 
 /* GRID */
-.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:relative;z-index:1}
 .blog-card{display:block;border-radius:var(--r2);overflow:hidden;background:#fff;border:1px solid var(--border);transition:var(--t)}
 .blog-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(155,28,28,.12);border-color:transparent}
 .blog-card-img{aspect-ratio:16/10;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
@@ -152,6 +156,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 <div class="page-wrap">
 
 <section class="blog-hero">
+  <div class="blog-hero-dots" id="heroDots"></div>
   <div class="blog-hero-inner">
     <div class="sec-label rv">The Blog</div>
     <h1 class="rv d1">Notes From <em>the Field</em></h1>
@@ -159,7 +164,8 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
+<section class="section blog-grid-section" style="padding-top:0">
+  <div class="wcs-fx" id="blogGridDots"></div>
   <div class="blog-grid">
 
     <!-- PEXELS: "business team office server room india" -->
@@ -238,7 +244,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
     <div class="ft-grid">
       <div>
         <img class="ft-logo" src="logo-v.png" alt="Workmate Consultancy Services"/>
-        <p class="ft-desc">Thirteen specialisms, four families, one accountable partner — strategy, software, cloud, data &amp; AI, cybersecurity, staffing and training. Proficiency first, AI-powered by default.</p>
+        <p class="ft-desc">Fifteen specialisms, four families, one accountable partner — strategy, software, cloud, data &amp; AI, cybersecurity, staffing and training. Proficiency first, AI-powered by default.</p>
       </div>
       <div>
         <div class="ft-head">Navigation</div>
@@ -286,7 +292,19 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
   </div>
 </footer>
 
+<script src="js/dot-field.js"></script>
 <script>
+if (window.WCSDotField) {
+  const heroDots = document.getElementById('heroDots');
+  const heroSection = document.querySelector('.blog-hero');
+  if (heroDots && heroSection) {
+    WCSDotField.init(heroDots, { listenTarget: heroSection, color: '201,146,42', glowColor: '255,255,255', maxOpacity: 1 });
+  }
+
+  const gridDots = document.getElementById('blogGridDots');
+  if (gridDots) WCSDotField.init(gridDots, { listenTarget: gridDots.parentElement, color: '155,28,28', glowColor: '201,146,42' });
+}
+
 const nav = document.querySelector('nav');
 window.addEventListener('scroll', () => { nav && nav.classList.toggle('scrolled', window.scrollY > 30); }, { passive: true });
 

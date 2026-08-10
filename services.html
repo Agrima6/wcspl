@@ -124,7 +124,7 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .btn-arr:hover::after{transform:translateX(5px)}
 
 /* ——— SECTION ——— */
-.section{padding:72px 48px;max-width:1360px;margin:0 auto}
+.section{padding:72px 48px;max-width:1360px;margin:0 auto;position:relative;z-index:1}
 .sec-label{
   font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
   color:var(--red);margin-bottom:14px;display:inline-flex;align-items:center;gap:10px;
@@ -152,15 +152,15 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
   background:var(--cream);
   padding:118px 48px 48px;
 }
-.services-hero::before{
-  content:'';position:absolute;inset:0;
-  background-image:
-    linear-gradient(to right, rgba(155,28,28,.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(155,28,28,.04) 1px, transparent 1px);
-  background-size:68px 68px;
+.services-hero-grid{
+  position:absolute;inset:0;
   mask-image:radial-gradient(ellipse 70% 70% at 50% 30%, black 20%, transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 30%, black 20%, transparent 100%);
   pointer-events:none;
 }
+.dot-field-canvas{position:absolute;inset:0;display:block;pointer-events:none}
+.beam-field-canvas{position:absolute;inset:0;display:block;pointer-events:none}
+.wcs-fx{position:absolute;inset:0;z-index:0}
 .sh-hero-grid{
   max-width:1240px;margin:0 auto;position:relative;z-index:1;
   display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;
@@ -265,6 +265,7 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .service-section{
   scroll-margin-top:calc(var(--nav-h) + 56px);
   background:var(--cream);
+  position:relative;overflow:hidden;
 }
 .service-section.alt-bg{background:var(--cream-dk)}
 
@@ -454,7 +455,9 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .services-cta{
   background:var(--cream-dk);border-top:1px solid var(--border);
   text-align:center;padding:76px 48px;
+  position:relative;overflow:hidden;
 }
+.services-cta > *{position:relative;z-index:1}
 .services-cta .sec-label{justify-content:center}
 .services-cta .sec-title{margin-left:auto;margin-right:auto}
 .services-cta .sec-body{margin:0 auto 36px;text-align:center}
@@ -611,6 +614,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      HERO — split layout, distinct from home
 ════════════════════════════ -->
 <section class="services-hero">
+  <div class="services-hero-grid" id="heroDots"></div>
   <div class="sh-hero-grid">
     <div class="sh-left">
       <h1 class="sh-h1 rv d2">
@@ -699,6 +703,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      FAMILY: ADVISE
 ════════════════════════════ -->
 <section id="advise" class="service-section family-section">
+  <div class="wcs-fx" id="advDots"></div>
   <div class="section">
     <div class="family-head">
       <div>
@@ -761,6 +766,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      FAMILY: BUILD
 ════════════════════════════ -->
 <section id="build" class="service-section family-section alt-bg">
+  <div class="wcs-fx" id="buildDots"></div>
   <div class="section">
     <div class="family-head">
       <div>
@@ -772,7 +778,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
     </div>
     <div class="pillar-grid">
       <div class="pillar-card pillar-spotlight rv d1">
-        <div class="pillar-summary"><span class="spotlight-pill">Differentiator</span><span class="pillar-name">AI-First Solutions</span></div>
+        <div class="pillar-summary"><span class="pillar-num">04</span><span class="pillar-name">AI-First Solutions</span><span class="spotlight-pill">Differentiator</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">Not a bullet under Data — its own pillar, and the lens every other family gets viewed through. Strategy, engineering, agents and applied ML in one practice.</p>
           <div class="pillar-tags">
@@ -789,7 +795,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
         </div>
       </div>
       <div class="pillar-card rv d2">
-        <div class="pillar-summary"><span class="pillar-num">04</span><span class="pillar-name">Custom Software Development</span></div>
+        <div class="pillar-summary"><span class="pillar-num">05</span><span class="pillar-name">Custom Software Development</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">Web, mobile and enterprise products built for speed and scale — from first sketch to post-launch support.</p>
           <div class="pillar-tags">
@@ -803,7 +809,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
         </div>
       </div>
       <div class="pillar-card rv d3">
-        <div class="pillar-summary"><span class="pillar-num">05</span><span class="pillar-name">Cloud Services</span></div>
+        <div class="pillar-summary"><span class="pillar-num">06</span><span class="pillar-name">Cloud Services</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">Migration and modernization across AWS, Azure and GCP, planned meticulously for zero data loss.</p>
           <div class="pillar-tags">
@@ -817,7 +823,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
         </div>
       </div>
       <div class="pillar-card rv d1">
-        <div class="pillar-summary"><span class="pillar-num">06</span><span class="pillar-name">Data, Analytics &amp; Data Platform</span></div>
+        <div class="pillar-summary"><span class="pillar-num">07</span><span class="pillar-name">Data, Analytics &amp; Data Platform</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">Our legacy strength, still explicit: SQL Server and the full data pipeline from warehouse to boardroom dashboard.</p>
           <div class="pillar-tags">
@@ -830,7 +836,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
         </div>
       </div>
       <div class="pillar-card rv d2">
-        <div class="pillar-summary"><span class="pillar-num">07</span><span class="pillar-name">ERP, CRM &amp; Enterprise Solutions</span></div>
+        <div class="pillar-summary"><span class="pillar-num">08</span><span class="pillar-name">ERP, CRM &amp; Enterprise Solutions</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">Implementation and support for the systems that run the back office.</p>
           <div class="pillar-tags">
@@ -844,7 +850,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
         </div>
       </div>
       <div class="pillar-card rv d3">
-        <div class="pillar-summary"><span class="pillar-num">08</span><span class="pillar-name">DevOps &amp; Quality Engineering</span></div>
+        <div class="pillar-summary"><span class="pillar-num">09</span><span class="pillar-name">DevOps &amp; Quality Engineering</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">The discipline that turns "it works on my machine" into a reliable release process.</p>
           <div class="pillar-tags">
@@ -864,6 +870,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      FAMILY: SECURE & RUN
 ════════════════════════════ -->
 <section id="secure-run" class="service-section family-section">
+  <div class="wcs-fx" id="secDots"></div>
   <div class="section">
     <div class="family-head">
       <div>
@@ -875,7 +882,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
     </div>
     <div class="pillar-grid">
       <div class="pillar-card rv d1">
-        <div class="pillar-summary"><span class="pillar-num">09</span><span class="pillar-name">Cybersecurity &amp; Compliance</span></div>
+        <div class="pillar-summary"><span class="pillar-num">10</span><span class="pillar-name">Cybersecurity &amp; Compliance</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">From risk assessment to incident response, plus the compliance frameworks enterprise customers ask for by name.</p>
           <div class="pillar-tags">
@@ -889,7 +896,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
         </div>
       </div>
       <div class="pillar-card rv d2">
-        <div class="pillar-summary"><span class="pillar-num">10</span><span class="pillar-name">Managed IT Services</span></div>
+        <div class="pillar-summary"><span class="pillar-num">11</span><span class="pillar-name">Managed IT Services</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">24×7 monitoring, helpdesk and infrastructure management under SLA-backed contracts.</p>
           <div class="pillar-tags">
@@ -903,7 +910,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
         </div>
       </div>
       <div class="pillar-card rv d3">
-        <div class="pillar-summary"><span class="pillar-num">11</span><span class="pillar-name">IT Infrastructure &amp; Network Services</span></div>
+        <div class="pillar-summary"><span class="pillar-num">12</span><span class="pillar-name">IT Infrastructure &amp; Network Services</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">The physical and virtual backbone underneath everything else — networks, servers and connectivity that stay up without anyone noticing them.</p>
           <div class="pillar-tags">
@@ -924,6 +931,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      FAMILY: ENABLE
 ════════════════════════════ -->
 <section id="enable" class="service-section family-section alt-bg">
+  <div class="wcs-fx" id="enableDots"></div>
   <div class="section">
     <div class="family-head">
       <div>
@@ -935,7 +943,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
     </div>
     <div class="pillar-grid">
       <div class="pillar-card rv d1">
-        <div class="pillar-summary"><span class="pillar-num">12</span><span class="pillar-name">IT Staffing &amp; Dedicated Teams</span></div>
+        <div class="pillar-summary"><span class="pillar-num">13</span><span class="pillar-name">IT Staffing &amp; Dedicated Teams</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">Skilled talent, on your terms — contract, dedicated offshore, or permanent placement.</p>
           <div class="pillar-tags">
@@ -948,7 +956,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
         </div>
       </div>
       <div class="pillar-card rv d2">
-        <div class="pillar-summary"><span class="pillar-num">13</span><span class="pillar-name">IT Training &amp; Enablement</span></div>
+        <div class="pillar-summary"><span class="pillar-num">14</span><span class="pillar-name">IT Training &amp; Enablement</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">Live, on-site, blended or self-paced — built around your actual tech stack, not a generic syllabus.</p>
           <div class="pillar-tags">
@@ -961,7 +969,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
         </div>
       </div>
       <div class="pillar-card rv d3">
-        <div class="pillar-summary"><span class="pillar-num">14</span><span class="pillar-name">Emerging Technology &amp; Automation</span></div>
+        <div class="pillar-summary"><span class="pillar-num">15</span><span class="pillar-name">Emerging Technology &amp; Automation</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">Where new tech gets pressure-tested before it's trusted with production workloads.</p>
           <div class="pillar-tags">
@@ -981,6 +989,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      COMPLETE PORTFOLIO BAND
 ════════════════════════════ -->
 <section class="portfolio-band">
+  <div class="wcs-fx" id="portfolioBeams"></div>
   <div class="portfolio-inner">
     <div class="portfolio-head">
       <div class="sec-label rv">How You Can Engage</div>
@@ -999,6 +1008,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      FINAL CTA
 ════════════════════════════ -->
 <section class="services-cta">
+  <div class="wcs-fx" id="svcCtaDots"></div>
   <div class="sec-label rv">Ready to Start?</div>
   <h2 class="sec-title rv d1">Which Service Does Your Business Need?</h2>
   <p class="sec-body rv d2">Talk to our experts — free consultation, no commitment, no strings attached.</p>
@@ -1018,7 +1028,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
     <div class="ft-grid">
       <div>
         <img class="ft-logo" src="logo-v.png" alt="Workmate Consultancy Services"/>
-        <p class="ft-desc">Thirteen specialisms, four families, one accountable partner — strategy, software, cloud, data &amp; AI, cybersecurity, staffing and training. Proficiency first, AI-powered by default.</p>
+        <p class="ft-desc">Fifteen specialisms, four families, one accountable partner — strategy, software, cloud, data &amp; AI, cybersecurity, staffing and training. Proficiency first, AI-powered by default.</p>
       </div>
       <div>
         <div class="ft-head">Navigation</div>
@@ -1070,7 +1080,33 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
   </div>
 </footer>
 
+<script src="js/dot-field.js"></script>
+<script src="js/beam-field.js"></script>
 <script>
+/* ——— HERO DOT FIELD ——— */
+if (window.WCSDotField) {
+  const heroDots = document.getElementById('heroDots');
+  const heroSection = document.querySelector('.services-hero');
+  if (heroDots && heroSection) {
+    WCSDotField.init(heroDots, { listenTarget: heroSection, color: '155,28,28', glowColor: '201,146,42' });
+  }
+}
+
+/* ——— SECTION FX: dot fields ——— */
+if (window.WCSDotField) {
+  ['advDots','buildDots','secDots','enableDots','svcCtaDots'].forEach(id => {
+    const el = document.getElementById(id);
+    const parent = el && el.parentElement;
+    if (el && parent) WCSDotField.init(el, { listenTarget: parent, color: '155,28,28', glowColor: '201,146,42' });
+  });
+}
+
+/* ——— SECTION FX: beam fields ——— */
+if (window.WCSBeamField) {
+  const portfolioBeams = document.getElementById('portfolioBeams');
+  if (portfolioBeams) WCSBeamField.init(portfolioBeams, { beamColor: '201,146,42', sparkColor: '255,255,255', beamCount: 2 });
+}
+
 /* ——— NAV SCROLL ——— */
 const nav = document.querySelector('nav');
 window.addEventListener('scroll', () => {

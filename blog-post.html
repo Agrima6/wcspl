@@ -86,7 +86,10 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .rel-cat{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:8px}
 .rel-title{font-family:var(--font-d);font-size:1.02rem;font-weight:600;color:var(--red-deep);line-height:1.35}
 
-.article-cta{background:linear-gradient(135deg,#6B0000 0%,var(--red) 55%,#7F1D1D 100%);padding:72px 24px;text-align:center}
+.article-cta{background:linear-gradient(135deg,#6B0000 0%,var(--red) 55%,#7F1D1D 100%);padding:72px 24px;text-align:center;position:relative;overflow:hidden}
+.article-cta > *:not(.wcs-fx){position:relative;z-index:1}
+.wcs-fx{position:absolute;inset:0;z-index:0}
+.beam-field-canvas{position:absolute;inset:0;display:block;pointer-events:none}
 .article-cta h3{font-family:var(--font-d);font-size:clamp(1.8rem,3.6vw,2.6rem);color:#fff;margin-bottom:14px}
 .article-cta p{color:rgba(255,255,255,.78);margin-bottom:28px}
 
@@ -174,6 +177,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 </section>
 
 <section class="article-cta">
+  <div class="wcs-fx" id="articleCtaBeams"></div>
   <h3>Have a Similar Challenge?</h3>
   <p>Talk to our team — free consultation, no commitment.</p>
   <a href="contact.html" class="btn" style="background:#fff;color:var(--red)">Get in Touch</a>
@@ -186,7 +190,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
     <div class="ft-grid">
       <div>
         <img class="ft-logo" src="logo-v.png" alt="Workmate Consultancy Services"/>
-        <p class="ft-desc">Thirteen specialisms, four families, one accountable partner. Proficiency first, AI-powered by default.</p>
+        <p class="ft-desc">Fifteen specialisms, four families, one accountable partner. Proficiency first, AI-powered by default.</p>
       </div>
       <div>
         <div class="ft-head">Navigation</div>
@@ -231,7 +235,13 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 </footer>
 
 <script src="js/blog-data.js"></script>
+<script src="js/beam-field.js"></script>
 <script>
+if (window.WCSBeamField) {
+  const articleCtaBeams = document.getElementById('articleCtaBeams');
+  if (articleCtaBeams) WCSBeamField.init(articleCtaBeams, { beamColor: '201,146,42', sparkColor: '255,255,255' });
+}
+
 const nav = document.querySelector('nav');
 window.addEventListener('scroll', () => { nav && nav.classList.toggle('scrolled', window.scrollY > 30); }, { passive: true });
 const hbg = document.querySelector('.hamburger');

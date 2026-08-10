@@ -98,7 +98,7 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .page-wrap{padding-top:var(--nav-h)}
 
 /* COMMON */
-.section{padding:72px 48px;max-width:1360px;margin:0 auto}
+.section{padding:72px 48px;max-width:1360px;margin:0 auto;position:relative;z-index:1}
 .sec-label{
   font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
   color:var(--red);margin-bottom:14px;display:inline-flex;align-items:center;gap:10px;
@@ -138,12 +138,12 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .about-hero-section{position:relative;background:var(--cream);overflow:hidden}
 .about-grid-bg{
   position:absolute;inset:0;
-  background-image:
-    linear-gradient(to right,rgba(155,28,28,.04) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(155,28,28,.04) 1px,transparent 1px);
-  background-size:68px 68px;
   mask-image:radial-gradient(ellipse 80% 80% at 50% 30%,black 20%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 30%,black 20%,transparent 100%);
 }
+.dot-field-canvas{position:absolute;inset:0;display:block;pointer-events:none}
+.beam-field-canvas{position:absolute;inset:0;display:block;pointer-events:none}
+.wcs-fx{position:absolute;inset:0;z-index:0}
 .about-hero{
   max-width:1240px;margin:0 auto;padding:118px 48px 60px;
   display:grid;grid-template-columns:1fr 1.1fr;gap:56px;
@@ -227,7 +227,7 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .intro-text{color:var(--mid);font-size:.76rem;margin-top:1px}
 
 /* STORY */
-.story-section{background:var(--cream)}
+.story-section{background:var(--cream);position:relative;overflow:hidden}
 .story-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:80px;align-items:center}
 .story-card{
   position:relative;background:#fff;border:1px solid var(--border);border-radius:var(--r2);
@@ -260,7 +260,7 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .tl-desc{color:var(--mid);font-size:.9rem;line-height:1.72;max-width:520px}
 
 /* DIFFERENCE */
-.difference-section{background:var(--cream-dk)}
+.difference-section{background:var(--cream-dk);position:relative;overflow:hidden}
 .center-head{text-align:center;margin-bottom:56px}
 .center-head .sec-label{justify-content:center}
 .center-head .sec-title{margin-left:auto;margin-right:auto}
@@ -284,7 +284,7 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .diff-text{color:var(--mid);font-size:.88rem;line-height:1.7}
 
 /* VISION MISSION */
-.vm-section{background:#fff}
+.vm-section{background:#fff;position:relative;overflow:hidden}
 .vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .vm-card{position:relative;overflow:hidden;border-radius:22px;padding:48px;min-height:330px}
 .vm-card::before{content:'';position:absolute;right:-60px;bottom:-60px;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.08)}
@@ -329,7 +329,7 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .value-text{color:rgba(255,255,255,.54);font-size:.88rem;line-height:1.76}
 
 /* EXPERTISE */
-.expertise-section{background:var(--cream)}
+.expertise-section{background:var(--cream);position:relative;overflow:hidden}
 .expertise-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
 .expertise-panel{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:40px}
 .expertise-list{display:grid;gap:14px;margin-top:26px}
@@ -447,7 +447,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 <div class="page-wrap">
 
 <section class="about-hero-section">
-  <div class="about-grid-bg"></div>
+  <div class="about-grid-bg" id="heroDots"></div>
   <div class="about-hero">
 
   <div class="about-left">
@@ -510,6 +510,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 </div>
 
 <section class="story-section">
+  <div class="wcs-fx" id="storyDots"></div>
   <div class="section">
     <div class="story-grid">
       <div class="story-card rv-l">
@@ -570,6 +571,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 </section>
 
 <section class="difference-section">
+  <div class="wcs-fx" id="diffDots"></div>
   <div class="section">
     <div class="center-head">
       <div class="sec-label rv">Why Choose Us</div>
@@ -608,6 +610,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 </section>
 
 <section class="vm-section">
+  <div class="wcs-fx" id="vmDots"></div>
   <div class="section">
     <div class="center-head">
       <div class="sec-label rv">Our Direction</div>
@@ -639,6 +642,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 </section>
 
 <section class="values-band">
+  <div class="wcs-fx" id="valuesBeams"></div>
   <div class="values-inner">
     <div class="values-head">
       <div class="sec-label rv">Our Values</div>
@@ -686,6 +690,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 </section>
 
 <section class="expertise-section">
+  <div class="wcs-fx" id="expertiseDots"></div>
   <div class="section">
     <div class="expertise-grid">
       <div class="expertise-panel rv-l">
@@ -755,6 +760,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 </section>
 
 <section class="about-final-cta">
+  <div class="wcs-fx" id="finalCtaBeams"></div>
   <div class="about-final-cta-inner">
     <h2 class="rv">Ready to Work With a Complete Technology Partner?</h2>
     <p class="rv d1">Let WCS help you build, secure, manage and scale your technology with confidence.</p>
@@ -828,7 +834,41 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
   </div>
 </footer>
 
+<script src="js/dot-field.js"></script>
+<script src="js/beam-field.js"></script>
 <script>
+/* HERO DOT FIELD */
+if (window.WCSDotField) {
+  const heroDots = document.getElementById('heroDots');
+  const heroSection = document.querySelector('.about-hero-section');
+  if (heroDots && heroSection) {
+    WCSDotField.init(heroDots, { listenTarget: heroSection, color: '155,28,28', glowColor: '201,146,42' });
+  }
+}
+
+/* SECTION FX: dot fields */
+if (window.WCSDotField) {
+  [
+    { id: 'storyDots', parent: '.story-section' },
+    { id: 'diffDots', parent: '.difference-section' },
+    { id: 'vmDots', parent: '.vm-section' },
+    { id: 'expertiseDots', parent: '.expertise-section' }
+  ].forEach(cfg => {
+    const el = document.getElementById(cfg.id);
+    const parent = el && el.closest(cfg.parent);
+    if (el && parent) WCSDotField.init(el, { listenTarget: parent, color: '155,28,28', glowColor: '201,146,42' });
+  });
+}
+
+/* SECTION FX: beam fields */
+if (window.WCSBeamField) {
+  const valuesBeams = document.getElementById('valuesBeams');
+  if (valuesBeams) WCSBeamField.init(valuesBeams, { beamColor: '201,146,42', sparkColor: '255,255,255', beamCount: 2 });
+
+  const finalCtaBeams = document.getElementById('finalCtaBeams');
+  if (finalCtaBeams) WCSBeamField.init(finalCtaBeams, { beamColor: '201,146,42', sparkColor: '255,255,255' });
+}
+
 /* NAV SCROLL */
 const nav = document.querySelector('nav');
 window.addEventListener('scroll', () => {

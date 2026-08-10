@@ -83,7 +83,7 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .page-wrap{padding-top:var(--nav-h)}
 
 /* ——— SECTION ——— */
-.section{padding:72px 48px;max-width:1360px;margin:0 auto}
+.section{padding:72px 48px;max-width:1360px;margin:0 auto;position:relative;z-index:1}
 .sec-label{font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:14px;display:inline-flex;align-items:center;gap:10px}
 .sec-label::before{content:'';width:28px;height:1px;background:var(--red);display:block}
 .sec-title{font-family:var(--font-d);font-size:clamp(2.2rem,4vw,3.4rem);font-weight:600;line-height:1.1;color:var(--red-deep);margin-bottom:20px}
@@ -116,13 +116,15 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
   position:relative;background:var(--cream);overflow:hidden;
   padding:118px 48px 44px;
 }
-.contact-hero::before{
-  content:'';position:absolute;inset:0;
-  background-image:linear-gradient(to right,rgba(155,28,28,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(155,28,28,.04) 1px,transparent 1px);
-  background-size:68px 68px;
+.contact-hero-grid{
+  position:absolute;inset:0;
   mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,black 20%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 30%,black 20%,transparent 100%);
   pointer-events:none;
 }
+.dot-field-canvas{position:absolute;inset:0;display:block;pointer-events:none}
+.beam-field-canvas{position:absolute;inset:0;display:block;pointer-events:none}
+.wcs-fx{position:absolute;inset:0;z-index:0}
 .ch-hero-grid{
   max-width:1240px;margin:0 auto;position:relative;z-index:1;
   display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;
@@ -303,7 +305,7 @@ select.form-control{
 /* ══════════════════════════════════
    FAQ
 ══════════════════════════════════ */
-.faq-section{background:var(--cream)}
+.faq-section{background:var(--cream);position:relative;overflow:hidden}
 .faq-head{text-align:center;margin-bottom:48px}
 .faq-head .sec-label{justify-content:center}
 .faq-head .sec-title{margin:0 auto}
@@ -328,6 +330,7 @@ select.form-control{
   gap:12px;color:#fff;position:relative;text-align:center;padding:40px 24px;
 }
 .map-placeholder::before{content:'';position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.04) 1px,transparent 1px);background-size:42px 42px}
+.map-placeholder > *:not(.wcs-fx){position:relative;z-index:1}
 .map-placeholder>*{position:relative;z-index:1}
 .map-pin{display:flex;justify-content:center}
 .map-text{font-family:var(--font-d);font-size:1.5rem;font-weight:600}
@@ -409,6 +412,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      HERO
 ════════════════════════════ -->
 <section class="contact-hero">
+  <div class="contact-hero-grid" id="heroDots"></div>
   <div class="ch-hero-grid">
     <div class="ch-left">
       <div class="breadcrumb rv">
@@ -647,6 +651,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      FAQ
 ════════════════════════════ -->
 <section class="faq-section">
+  <div class="wcs-fx" id="faqDots"></div>
   <div class="section">
     <div class="faq-head">
       <div class="sec-label rv">Common Questions</div>
@@ -687,6 +692,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 <section class="map-section">
   <div class="section">
     <div class="map-placeholder rv">
+      <div class="wcs-fx" id="mapBeams"></div>
       <div class="map-pin"><svg viewBox="0 0 24 24" width="40" height="40" stroke="#fff" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
       <div class="map-text">Workmate Consultancy Services</div>
       <div class="map-sub">Gurgaon, Haryana, India · Remote Services Delivered Globally</div>
@@ -703,7 +709,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
     <div class="ft-grid">
       <div>
         <img class="ft-logo" src="logo-v.png" alt="Workmate Consultancy Services"/>
-        <p class="ft-desc">Thirteen specialisms, four families, one accountable partner — strategy, software, cloud, data &amp; AI, cybersecurity, staffing and training. Proficiency first, AI-powered by default.</p>
+        <p class="ft-desc">Fifteen specialisms, four families, one accountable partner — strategy, software, cloud, data &amp; AI, cybersecurity, staffing and training. Proficiency first, AI-powered by default.</p>
       </div>
       <div>
         <div class="ft-head">Navigation</div>
@@ -755,7 +761,28 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
   </div>
 </footer>
 
+<script src="js/dot-field.js"></script>
+<script src="js/beam-field.js"></script>
 <script>
+/* ——— HERO DOT FIELD ——— */
+if (window.WCSDotField) {
+  const heroDots = document.getElementById('heroDots');
+  const heroSection = document.querySelector('.contact-hero');
+  if (heroDots && heroSection) {
+    WCSDotField.init(heroDots, { listenTarget: heroSection, color: '155,28,28', glowColor: '201,146,42' });
+  }
+}
+
+/* ——— SECTION FX ——— */
+if (window.WCSDotField) {
+  const faqDots = document.getElementById('faqDots');
+  if (faqDots) WCSDotField.init(faqDots, { listenTarget: faqDots.parentElement, color: '155,28,28', glowColor: '201,146,42' });
+}
+if (window.WCSBeamField) {
+  const mapBeams = document.getElementById('mapBeams');
+  if (mapBeams) WCSBeamField.init(mapBeams, { beamColor: '201,146,42', sparkColor: '255,255,255', beamCount: 2, sparkCount: 24 });
+}
+
 /* ——— NAV SCROLL ——— */
 const nav = document.querySelector('nav');
 window.addEventListener('scroll', () => {

@@ -113,7 +113,7 @@ nav.scrolled{
 .page-wrap{padding-top:var(--nav-h)}
 
 /* ——— SECTION ——— */
-.section{padding:72px 48px;max-width:1360px;margin:0 auto}
+.section{padding:72px 48px;max-width:1360px;margin:0 auto;position:relative;z-index:1}
 .sec-label{
   font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
   color:var(--red);margin-bottom:14px;display:inline-flex;align-items:center;gap:10px;
@@ -158,12 +158,11 @@ nav.scrolled{
 .hero-section{position:relative;background:var(--cream);overflow:hidden}
 .hero-grid{
   position:absolute;inset:0;z-index:0;
-  background-image:
-    linear-gradient(to right, rgba(155,28,28,.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(155,28,28,.04) 1px, transparent 1px);
-  background-size:68px 68px;
   mask-image:radial-gradient(ellipse 80% 80% at 50% 30%, black 20%, transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 30%, black 20%, transparent 100%);
 }
+.dot-field-canvas{position:absolute;inset:0;display:block;pointer-events:none}
+.wcs-fx{position:absolute;inset:0;z-index:0}
 .hero{
   max-width:1240px;margin:0 auto;padding:140px 48px 80px;
   display:flex;align-items:center;justify-content:space-between;gap:48px;
@@ -273,7 +272,7 @@ nav.scrolled{
 /* ═══════════════════════════
    ABOUT SPLIT
 ═══════════════════════════ */
-.about-bg{background:var(--cream-dk)}
+.about-bg{background:var(--cream-dk);position:relative;overflow:hidden}
 .about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 
 /* About GIF panel */
@@ -338,7 +337,7 @@ nav.scrolled{
 /* ═══════════════════════════
    SERVICES GRID
 ═══════════════════════════ */
-.srv-bg{background:#fff}
+.srv-bg{background:#fff;position:relative;overflow:hidden}
 .srv-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;gap:24px}
 .srv-card{
   background:var(--cream);border:1px solid var(--border);
@@ -458,7 +457,7 @@ nav.scrolled{
 /* ═══════════════════════════
    WHY WCS
 ═══════════════════════════ */
-.why-bg{background:var(--cream-dk)}
+.why-bg{background:var(--cream-dk);position:relative;overflow:hidden}
 .why-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .why-boxes{display:block}
 .why-boxes img{width:100%;display:block}
@@ -474,7 +473,7 @@ nav.scrolled{
 /* ═══════════════════════════
    PROCESS
 ═══════════════════════════ */
-.process-bg{background:#fff}
+.process-bg{background:#fff;position:relative;overflow:hidden}
 .process-header{text-align:center;margin-bottom:64px}
 .process-wrap{position:relative}
 .process-line{position:absolute;top:36px;left:14%;right:14%;height:1px;background:var(--border);z-index:0}
@@ -494,8 +493,8 @@ nav.scrolled{
 /* ═══════════════════════════
    TESTIMONIALS
 ═══════════════════════════ */
-.testi-bg{background:var(--ink)}
-.testi-inner{max-width:1360px;margin:0 auto;padding:68px 48px}
+.testi-bg{background:var(--ink);position:relative;overflow:hidden}
+.testi-inner{max-width:1360px;margin:0 auto;padding:68px 48px;position:relative;z-index:1}
 .testi-header{text-align:center;margin-bottom:56px}
 .testi-header .sec-label{justify-content:center;color:var(--gold)}
 .testi-header .sec-label::before{background:var(--gold)}
@@ -533,6 +532,8 @@ nav.scrolled{
   content:'';position:absolute;inset:0;
   background:radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.1) 0%, transparent 55%);
 }
+.cta-beams{position:absolute;inset:0;z-index:1}
+.beam-field-canvas{position:absolute;inset:0;display:block;pointer-events:none}
 .cta-inner{position:relative;z-index:1}
 .cta-band h2{font-family:var(--font-d);font-size:clamp(2rem,4vw,3.2rem);font-weight:600;color:#fff;margin-bottom:14px;line-height:1.1}
 .cta-band p{font-size:1rem;color:rgba(255,255,255,.78);margin-bottom:40px}
@@ -653,7 +654,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      HERO
 ════════════════════════════════ -->
 <section class="hero-section">
-  <div class="hero-grid"></div>
+  <div class="hero-grid" id="heroDots"></div>
   <div class="hero">
 
   <!-- LEFT -->
@@ -737,6 +738,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      ABOUT SPLIT
 ════════════════════════════════ -->
 <section class="about-bg">
+  <div class="wcs-fx" id="aboutDots"></div>
   <div class="section">
     <div class="about-wrap">
 
@@ -794,6 +796,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      SERVICES GRID
 ════════════════════════════════ -->
 <section class="srv-bg">
+  <div class="wcs-fx" id="srvDots1"></div>
   <div class="section">
     <div class="srv-header">
       <div>
@@ -851,6 +854,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      AI IN EVERY ENGAGEMENT
 ════════════════════════════════ -->
 <section class="ai-band">
+  <div class="wcs-fx" id="aiBeams"></div>
   <div class="section" style="padding-top:0;padding-bottom:0">
     <div class="ai-band-inner">
       <div class="ai-band-head rv">
@@ -886,6 +890,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      STATS BAND
 ════════════════════════════════ -->
 <div class="stats-band">
+  <div class="wcs-fx" id="statsBeams"></div>
   <div class="stats-inner">
     <div class="stat-item rv">
       <div class="stat-num"><span class="count" data-target="20" data-suffix="+">20+</span></div>
@@ -910,6 +915,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      WHY WCS
 ════════════════════════════════ -->
 <section class="why-bg">
+  <div class="wcs-fx" id="whyDots"></div>
   <div class="section">
     <div class="why-inner">
       <!-- Visual -->
@@ -956,6 +962,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      PROCESS
 ════════════════════════════════ -->
 <section class="process-bg">
+  <div class="wcs-fx" id="processDots"></div>
   <div class="section">
     <div class="process-header">
       <div class="sec-label rv" style="justify-content:center">How It Works</div>
@@ -993,6 +1000,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      TESTIMONIALS
 ════════════════════════════════ -->
 <section class="testi-bg">
+  <div class="wcs-fx" id="testiBeams"></div>
   <div class="testi-inner">
     <div class="testi-header">
       <div class="sec-label rv" style="justify-content:center">Client Stories</div>
@@ -1051,6 +1059,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      BLOG PREVIEW
 ════════════════════════════════ -->
 <section class="srv-bg">
+  <div class="wcs-fx" id="srvDots2"></div>
   <div class="section">
     <div class="srv-header">
       <div>
@@ -1092,6 +1101,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
      CTA BAND
 ════════════════════════════════ -->
 <div class="cta-band">
+  <div class="cta-beams" id="ctaBeams"></div>
   <div class="cta-inner">
     <h2 class="rv">Ready to Transform<br/>Your IT Infrastructure?</h2>
     <p class="rv d1">Get a free IT Health Check from our experts — no commitment, no strings attached.</p>
@@ -1176,7 +1186,54 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
   </div>
 </footer>
 
+<script src="js/dot-field.js"></script>
+<script src="js/beam-field.js"></script>
 <script>
+/* ——— HERO DOT FIELD ——— */
+if (window.WCSDotField) {
+  const heroDots = document.getElementById('heroDots');
+  const heroSection = document.querySelector('.hero-section');
+  if (heroDots && heroSection) {
+    WCSDotField.init(heroDots, { listenTarget: heroSection, color: '155,28,28', glowColor: '201,146,42' });
+  }
+}
+
+/* ——— CTA BEAM FIELD ——— */
+if (window.WCSBeamField) {
+  const ctaBeams = document.getElementById('ctaBeams');
+  if (ctaBeams) {
+    WCSBeamField.init(ctaBeams, { beamColor: '201,146,42', sparkColor: '255,255,255' });
+  }
+}
+
+/* ——— SECTION FX: dot fields (light sections) ——— */
+if (window.WCSDotField) {
+  const dotSections = [
+    { id: 'aboutDots', parent: '.about-bg', color: '155,28,28', glow: '201,146,42' },
+    { id: 'srvDots1', parent: '.srv-bg', color: '155,28,28', glow: '201,146,42' },
+    { id: 'srvDots2', parent: '.srv-bg', color: '155,28,28', glow: '201,146,42' },
+    { id: 'whyDots', parent: '.why-bg', color: '155,28,28', glow: '201,146,42' },
+    { id: 'processDots', parent: '.process-bg', color: '155,28,28', glow: '201,146,42' }
+  ];
+  dotSections.forEach(cfg => {
+    const el = document.getElementById(cfg.id);
+    const parent = el && el.closest(cfg.parent);
+    if (el && parent) WCSDotField.init(el, { listenTarget: parent, color: cfg.color, glowColor: cfg.glow });
+  });
+}
+
+/* ——— SECTION FX: beam fields (dark sections) ——— */
+if (window.WCSBeamField) {
+  const aiBeams = document.getElementById('aiBeams');
+  if (aiBeams) WCSBeamField.init(aiBeams, { beamColor: '201,146,42', sparkColor: '255,255,255', beamCount: 2 });
+
+  const statsBeams = document.getElementById('statsBeams');
+  if (statsBeams) WCSBeamField.init(statsBeams, { beamColor: '255,255,255', sparkColor: '255,255,255', beamCount: 1, sparkCount: 30 });
+
+  const testiBeams = document.getElementById('testiBeams');
+  if (testiBeams) WCSBeamField.init(testiBeams, { beamColor: '201,146,42', sparkColor: '255,255,255', beamCount: 2 });
+}
+
 /* ——— NAV SCROLL ——— */
 const nav = document.querySelector('nav');
 window.addEventListener('scroll', () => {
