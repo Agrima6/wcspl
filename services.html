@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Services | Workmate Consultancy Services</title>
-  <meta name="description" content="13 specialisms across four families — Advise, Build, Secure & Run, Enable. IT strategy, custom software, cloud, data & AI, cybersecurity, managed IT, staffing and training."/>
+  <meta name="description" content="15 specialisms across four families — Advise, Build, Secure & Run, Enable. IT strategy, custom software, cloud, data & AI, cybersecurity, managed IT, staffing and training."/>
   <link rel="icon" href="logo-v.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -490,13 +490,15 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 .family-quicknav::-webkit-scrollbar{display:none}
 .fqn-inner{max-width:1360px;margin:0 auto;display:flex;padding:0 48px}
 .fqn-btn{
-  flex-shrink:0;display:flex;align-items:center;gap:7px;padding:16px 20px;
+  flex-shrink:0;display:flex;align-items:center;gap:8px;padding:17px 20px;
   font-family:var(--font-b);font-size:.84rem;font-weight:600;
-  color:var(--mid);background:none;border:none;border-bottom:2px solid transparent;
+  color:var(--mid);background:none;border:none;border-bottom:2.5px solid transparent;
   cursor:pointer;transition:var(--t);white-space:nowrap;
 }
 .fqn-btn:hover{color:var(--red-deep)}
-.fqn-count{background:var(--cream-dk);color:var(--red-deep);font-size:.68rem;font-weight:700;border-radius:20px;padding:2px 8px}
+.fqn-count{background:var(--cream-dk);color:var(--red-deep);font-size:.68rem;font-weight:700;border-radius:20px;padding:2px 8px;transition:var(--t)}
+.fqn-btn.active{color:var(--red-deep);border-bottom-color:var(--red)}
+.fqn-btn.active .fqn-count{background:var(--red);color:#fff}
 
 .family-section{scroll-margin-top:calc(var(--nav-h) + 56px)}
 .family-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px;flex-wrap:wrap}
@@ -512,27 +514,34 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
   background:#fff;border:1px solid var(--border);border-radius:var(--r2);
   overflow:hidden;transition:var(--t);
 }
-.pillar-card:hover{border-color:var(--red);box-shadow:0 20px 50px rgba(155,28,28,.1)}
+.pillar-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(26,5,5,.1);border-color:transparent}
 .pillar-summary{
-  padding:22px 24px 16px;
-  display:flex;align-items:center;gap:16px;
+  padding:20px 24px 16px;
+  display:flex;align-items:center;gap:14px;
   border-bottom:1px solid var(--border-lt);
 }
-.pillar-num{font-family:var(--font-d);font-size:1.1rem;color:var(--light-mid);margin-right:12px}
+.pillar-num{
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  width:32px;height:32px;border-radius:9px;background:var(--cream-dk);
+  font-family:var(--font-d);font-size:.95rem;font-weight:600;color:var(--red-deep);
+  transition:var(--t);
+}
+.pillar-card:hover .pillar-num{background:var(--red);color:#fff}
 .pillar-name{font-family:var(--font-d);font-size:1.15rem;font-weight:600;color:var(--red-deep);flex:1}
 .pillar-body{padding:18px 24px 24px}
 .pillar-blurb{color:var(--mid);font-size:.88rem;line-height:1.7;margin-bottom:16px}
 .pillar-tags{display:flex;flex-wrap:wrap;gap:8px}
 .pillar-tag{
   font-size:.76rem;color:var(--red-deep);background:var(--cream);
-  border:1px solid var(--border);padding:6px 12px;border-radius:20px;
+  border:1px solid var(--border);padding:6px 12px;border-radius:20px;transition:var(--t);
 }
+.pillar-card:hover .pillar-tag{border-color:rgba(155,28,28,.22)}
 .pillar-spotlight{grid-column:1 / -1}
 .pillar-spotlight .pillar-summary{background:linear-gradient(135deg,rgba(201,146,42,.08),rgba(155,28,28,.04))}
 .pillar-spotlight .pillar-name{color:var(--red-deep)}
 .spotlight-pill{
   font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--gold);border:1px solid rgba(201,146,42,.4);padding:3px 10px;border-radius:20px;margin-right:10px;
+  color:var(--gold);border:1px solid rgba(201,146,42,.4);padding:3px 10px;border-radius:20px;flex-shrink:0;
 }
 
 @media(max-width:1100px){.pillar-grid{grid-template-columns:1fr}}
@@ -605,7 +614,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
   <div class="sh-hero-grid">
     <div class="sh-left">
       <h1 class="sh-h1 rv d2">
-        13 Specialisms.<br/>
+        15 Specialisms.<br/>
         <em>One Accountable</em><br/>
         Partner.
       </h1>
@@ -621,7 +630,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 
       <div class="sh-stats rv d5">
         <div class="sh-stat">
-          <div class="num">13</div>
+          <div class="num">15</div>
           <div class="lbl">Specialisms</div>
         </div>
         <div class="sh-div"></div>
@@ -679,9 +688,9 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 ════════════════════════════ -->
 <div class="family-quicknav">
   <div class="fqn-inner">
-    <button class="fqn-btn" data-target="advise">Advise <span class="fqn-count">2</span></button>
+    <button class="fqn-btn" data-target="advise">Advise <span class="fqn-count">3</span></button>
     <button class="fqn-btn" data-target="build">Build <span class="fqn-count">6</span></button>
-    <button class="fqn-btn" data-target="secure-run">Secure &amp; Run <span class="fqn-count">2</span></button>
+    <button class="fqn-btn" data-target="secure-run">Secure &amp; Run <span class="fqn-count">3</span></button>
     <button class="fqn-btn" data-target="enable">Enable <span class="fqn-count">3</span></button>
   </div>
 </div>
@@ -730,6 +739,20 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
           </div>
         </div>
       </div>
+      <div class="pillar-card rv d3">
+        <div class="pillar-summary"><span class="pillar-num">03</span><span class="pillar-name">Program &amp; Project Management</span></div>
+        <div class="pillar-body">
+          <p class="pillar-blurb">Delivery discipline that keeps ambitious roadmaps honest — timelines, budgets and risk tracked the same way whether it's a six-week fix or a two-year transformation.</p>
+          <div class="pillar-tags">
+            <span class="pillar-tag">PMO setup &amp; governance</span>
+            <span class="pillar-tag">Agile &amp; Scrum delivery management</span>
+            <span class="pillar-tag">Risk &amp; budget tracking</span>
+            <span class="pillar-tag">Vendor &amp; contract coordination</span>
+            <span class="pillar-tag">Stakeholder reporting &amp; steering committees</span>
+            <span class="pillar-tag">Program rescue for stalled initiatives</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -766,7 +789,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
         </div>
       </div>
       <div class="pillar-card rv d2">
-        <div class="pillar-summary"><span class="pillar-num">03</span><span class="pillar-name">Custom Software Development</span></div>
+        <div class="pillar-summary"><span class="pillar-num">04</span><span class="pillar-name">Custom Software Development</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">Web, mobile and enterprise products built for speed and scale — from first sketch to post-launch support.</p>
           <div class="pillar-tags">
@@ -780,7 +803,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
         </div>
       </div>
       <div class="pillar-card rv d3">
-        <div class="pillar-summary"><span class="pillar-num">04</span><span class="pillar-name">Cloud Services</span></div>
+        <div class="pillar-summary"><span class="pillar-num">05</span><span class="pillar-name">Cloud Services</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">Migration and modernization across AWS, Azure and GCP, planned meticulously for zero data loss.</p>
           <div class="pillar-tags">
@@ -794,7 +817,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
         </div>
       </div>
       <div class="pillar-card rv d1">
-        <div class="pillar-summary"><span class="pillar-num">05</span><span class="pillar-name">Data, Analytics &amp; Data Platform</span></div>
+        <div class="pillar-summary"><span class="pillar-num">06</span><span class="pillar-name">Data, Analytics &amp; Data Platform</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">Our legacy strength, still explicit: SQL Server and the full data pipeline from warehouse to boardroom dashboard.</p>
           <div class="pillar-tags">
@@ -807,7 +830,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
         </div>
       </div>
       <div class="pillar-card rv d2">
-        <div class="pillar-summary"><span class="pillar-num">06</span><span class="pillar-name">ERP, CRM &amp; Enterprise Solutions</span></div>
+        <div class="pillar-summary"><span class="pillar-num">07</span><span class="pillar-name">ERP, CRM &amp; Enterprise Solutions</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">Implementation and support for the systems that run the back office.</p>
           <div class="pillar-tags">
@@ -821,7 +844,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
         </div>
       </div>
       <div class="pillar-card rv d3">
-        <div class="pillar-summary"><span class="pillar-num">07</span><span class="pillar-name">DevOps &amp; Quality Engineering</span></div>
+        <div class="pillar-summary"><span class="pillar-num">08</span><span class="pillar-name">DevOps &amp; Quality Engineering</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">The discipline that turns "it works on my machine" into a reliable release process.</p>
           <div class="pillar-tags">
@@ -852,7 +875,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
     </div>
     <div class="pillar-grid">
       <div class="pillar-card rv d1">
-        <div class="pillar-summary"><span class="pillar-num">08</span><span class="pillar-name">Cybersecurity &amp; Compliance</span></div>
+        <div class="pillar-summary"><span class="pillar-num">09</span><span class="pillar-name">Cybersecurity &amp; Compliance</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">From risk assessment to incident response, plus the compliance frameworks enterprise customers ask for by name.</p>
           <div class="pillar-tags">
@@ -866,7 +889,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
         </div>
       </div>
       <div class="pillar-card rv d2">
-        <div class="pillar-summary"><span class="pillar-num">09</span><span class="pillar-name">Managed IT Services</span></div>
+        <div class="pillar-summary"><span class="pillar-num">10</span><span class="pillar-name">Managed IT Services</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">24×7 monitoring, helpdesk and infrastructure management under SLA-backed contracts.</p>
           <div class="pillar-tags">
@@ -876,6 +899,20 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
             <span class="pillar-tag">Patch management</span>
             <span class="pillar-tag">Database managed services</span>
             <span class="pillar-tag">SLA-backed support contracts</span>
+          </div>
+        </div>
+      </div>
+      <div class="pillar-card rv d3">
+        <div class="pillar-summary"><span class="pillar-num">11</span><span class="pillar-name">IT Infrastructure &amp; Network Services</span></div>
+        <div class="pillar-body">
+          <p class="pillar-blurb">The physical and virtual backbone underneath everything else — networks, servers and connectivity that stay up without anyone noticing them.</p>
+          <div class="pillar-tags">
+            <span class="pillar-tag">Network design &amp; implementation</span>
+            <span class="pillar-tag">Server &amp; hardware lifecycle management</span>
+            <span class="pillar-tag">Firewall, VPN &amp; secure connectivity</span>
+            <span class="pillar-tag">Wi-Fi &amp; LAN/WAN optimization</span>
+            <span class="pillar-tag">Infrastructure monitoring &amp; capacity planning</span>
+            <span class="pillar-tag">On-prem to hybrid cloud setups</span>
           </div>
         </div>
       </div>
@@ -898,7 +935,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
     </div>
     <div class="pillar-grid">
       <div class="pillar-card rv d1">
-        <div class="pillar-summary"><span class="pillar-num">10</span><span class="pillar-name">IT Staffing &amp; Dedicated Teams</span></div>
+        <div class="pillar-summary"><span class="pillar-num">12</span><span class="pillar-name">IT Staffing &amp; Dedicated Teams</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">Skilled talent, on your terms — contract, dedicated offshore, or permanent placement.</p>
           <div class="pillar-tags">
@@ -911,7 +948,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
         </div>
       </div>
       <div class="pillar-card rv d2">
-        <div class="pillar-summary"><span class="pillar-num">11</span><span class="pillar-name">IT Training &amp; Enablement</span></div>
+        <div class="pillar-summary"><span class="pillar-num">13</span><span class="pillar-name">IT Training &amp; Enablement</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">Live, on-site, blended or self-paced — built around your actual tech stack, not a generic syllabus.</p>
           <div class="pillar-tags">
@@ -924,7 +961,7 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
         </div>
       </div>
       <div class="pillar-card rv d3">
-        <div class="pillar-summary"><span class="pillar-num">12</span><span class="pillar-name">Emerging Technology &amp; Automation</span></div>
+        <div class="pillar-summary"><span class="pillar-num">14</span><span class="pillar-name">Emerging Technology &amp; Automation</span></div>
         <div class="pillar-body">
           <p class="pillar-blurb">Where new tech gets pressure-tested before it's trusted with production workloads.</p>
           <div class="pillar-tags">
