@@ -60,7 +60,7 @@ nav{
 }
 nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,28,.07);border-color:var(--border)}
 .nav-inner{width:100%;max-width:1360px;margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between}
-.nav-logo img{height:44px;width:auto;display:block}
+.nav-logo img{height:58px;width:auto;display:block}
 .nav-links{display:flex;align-items:center;gap:2px;list-style:none}
 .nav-links a{
   font-size:.88rem;font-weight:500;color:var(--mid);
@@ -98,7 +98,7 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 .page-wrap{padding-top:var(--nav-h)}
 
 /* COMMON */
-.section{padding:96px 48px;max-width:1360px;margin:0 auto}
+.section{padding:72px 48px;max-width:1360px;margin:0 auto}
 .sec-label{
   font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
   color:var(--red);margin-bottom:14px;display:inline-flex;align-items:center;gap:10px;
@@ -308,7 +308,7 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 .vm-light .vm-body{color:var(--mid)}
 
 /* VALUES */
-.values-band{background:var(--ink);padding:104px 48px;position:relative;overflow:hidden}
+.values-band{background:var(--ink);padding:76px 48px;position:relative;overflow:hidden}
 .values-band::before{
   content:'';position:absolute;inset:0;
   background:radial-gradient(ellipse at 15% 50%,rgba(155,28,28,.42) 0%,transparent 56%),radial-gradient(ellipse at 85% 50%,rgba(201,146,42,.1) 0%,transparent 50%);
@@ -354,7 +354,7 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 /* CTA */
 .about-final-cta{
   background:linear-gradient(135deg,#6B0000 0%,var(--red) 55%,#7F1D1D 100%);
-  padding:100px 48px;text-align:center;position:relative;overflow:hidden;
+  padding:76px 48px;text-align:center;position:relative;overflow:hidden;
 }
 .about-final-cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.1) 0%,transparent 55%)}
 .about-final-cta-inner{position:relative;z-index:1;max-width:780px;margin:0 auto}
@@ -363,10 +363,11 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 .cta-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
 
 /* FOOTER */
-footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
+footer{background:#2A0808;color:#fff;padding:64px 48px 32px;position:relative}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red))}
 .ft-inner{max-width:1360px;margin:0 auto}
-.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:52px;margin-bottom:52px;align-items:start}
-.ft-logo{height:44px;width:auto;object-fit:contain;margin-bottom:18px;display:block;background:#fff;padding:4px 8px;border-radius:5px}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:44px;margin-bottom:40px;align-items:start}
+.ft-logo{height:52px;width:auto;object-fit:contain;margin-bottom:18px;display:block;background:#fff;padding:5px 10px;border-radius:6px}
 .ft-desc{font-size:.87rem;line-height:1.8;color:rgba(255,255,255,.5);max-width:310px}
 .ft-head{font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:20px}
 .ft-links{list-style:none;display:flex;flex-direction:column;gap:10px}
@@ -395,6 +396,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
   .nav-links,.nav-cta{display:none}
   .hamburger{display:flex}
   .about-hero{padding:108px 20px 40px}
+  .about-gif-frame{max-width:100%}
   .hero-mini-stats{display:grid;grid-template-columns:1fr 1fr}
   .hero-mini-card{min-width:auto}
   .intro-inner,.difference-grid,.vm-grid,.values-grid{grid-template-columns:1fr}
@@ -408,6 +410,8 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
   .hero-mini-stats{grid-template-columns:1fr}
   .timeline{padding-left:36px}
   .tl-dot{left:-38px}
+  .gif-badge{left:8px;bottom:8px;padding:10px 14px;gap:8px}
+  .gif-badge2{right:8px;top:8px;padding:8px 12px}
 }
   </style>
 </head>

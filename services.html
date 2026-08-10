@@ -65,7 +65,7 @@ nav{
 }
 nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,28,.07);border-color:var(--border)}
 .nav-inner{width:100%;max-width:1360px;margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between}
-.nav-logo img{height:44px;width:auto;display:block}
+.nav-logo img{height:58px;width:auto;display:block}
 .nav-links{display:flex;align-items:center;gap:2px;list-style:none}
 .nav-links a{
   font-size:.88rem;font-weight:500;color:var(--mid);
@@ -124,7 +124,7 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 .btn-arr:hover::after{transform:translateX(5px)}
 
 /* ——— SECTION ——— */
-.section{padding:96px 48px;max-width:1360px;margin:0 auto}
+.section{padding:72px 48px;max-width:1360px;margin:0 auto}
 .sec-label{
   font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
   color:var(--red);margin-bottom:14px;display:inline-flex;align-items:center;gap:10px;
@@ -172,7 +172,7 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 .sh-left .sh-stats{justify-content:center}
 
 /* Family strip — plain cards below the hero, no color-block panel */
-.family-strip{background:var(--cream);padding:0 48px 96px}
+.family-strip{background:var(--cream);padding:0 48px 68px}
 .family-strip-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .fs-card{
   position:relative;overflow:hidden;border-radius:var(--r2);
@@ -410,7 +410,7 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 ══════════════════════════════════════ */
 .portfolio-band{
   background:linear-gradient(135deg, #6B0000 0%, var(--red-deep) 40%, #7F1D1D 100%);
-  padding:100px 48px;position:relative;overflow:hidden;
+  padding:76px 48px;position:relative;overflow:hidden;
 }
 .portfolio-band::before{
   content:'';position:absolute;inset:0;
@@ -454,7 +454,7 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 ══════════════════════════════════════ */
 .services-cta{
   background:var(--cream-dk);border-top:1px solid var(--border);
-  text-align:center;padding:100px 48px;
+  text-align:center;padding:76px 48px;
 }
 .services-cta .sec-label{justify-content:center}
 .services-cta .sec-title{margin-left:auto;margin-right:auto}
@@ -464,10 +464,11 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 /* ══════════════════════════════════════
    FOOTER (matches home)
 ══════════════════════════════════════ */
-footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
+footer{background:#2A0808;color:#fff;padding:64px 48px 32px;position:relative}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red))}
 .ft-inner{max-width:1360px;margin:0 auto}
-.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:52px;margin-bottom:52px;align-items:start}
-.ft-logo{height:44px;width:auto;margin-bottom:18px;display:block}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:44px;margin-bottom:40px;align-items:start}
+.ft-logo{height:52px;width:auto;object-fit:contain;margin-bottom:18px;display:block;background:#fff;padding:5px 10px;border-radius:6px}
 .ft-desc{font-size:.87rem;line-height:1.8;color:rgba(255,255,255,.5);max-width:290px}
 .ft-head{font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:20px}
 .ft-links{list-style:none;display:flex;flex-direction:column;gap:10px}

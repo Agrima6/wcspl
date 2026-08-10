@@ -69,7 +69,7 @@ nav.scrolled{
   width:100%;max-width:1360px;margin:0 auto;padding:0 48px;
   display:flex;align-items:center;justify-content:space-between;
 }
-.nav-logo img{height:44px;width:auto;display:block}
+.nav-logo img{height:58px;width:auto;display:block}
 .nav-links{display:flex;align-items:center;gap:2px;list-style:none}
 .nav-links a{
   font-size:.88rem;font-weight:500;color:var(--mid);
@@ -113,7 +113,7 @@ nav.scrolled{
 .page-wrap{padding-top:var(--nav-h)}
 
 /* ——— SECTION ——— */
-.section{padding:96px 48px;max-width:1360px;margin:0 auto}
+.section{padding:72px 48px;max-width:1360px;margin:0 auto}
 .sec-label{
   font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
   color:var(--red);margin-bottom:14px;display:inline-flex;align-items:center;gap:10px;
@@ -375,6 +375,7 @@ nav.scrolled{
 
 /* Services grid 3-col */
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.family-grid{grid-template-columns:repeat(2,1fr)}
 .family-card{
   min-height:290px;display:block;position:relative;overflow:hidden;
   border-radius:var(--r2);text-decoration:none;
@@ -415,7 +416,7 @@ nav.scrolled{
 ═══════════════════════════ */
 .ai-band{
   background:linear-gradient(155deg,#1A0505 0%,#3D0000 55%,#1A0505 100%);
-  padding:88px 48px;position:relative;overflow:hidden;
+  padding:68px 48px;position:relative;overflow:hidden;
 }
 .ai-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 20%,rgba(201,146,42,.14),transparent 55%),radial-gradient(ellipse at 85% 80%,rgba(155,28,28,.25),transparent 55%)}
 .ai-band-inner{max-width:1360px;margin:0 auto;position:relative;z-index:1}
@@ -512,7 +513,7 @@ nav.scrolled{
    TESTIMONIALS
 ═══════════════════════════ */
 .testi-bg{background:var(--ink)}
-.testi-inner{max-width:1360px;margin:0 auto;padding:88px 48px}
+.testi-inner{max-width:1360px;margin:0 auto;padding:68px 48px}
 .testi-header{text-align:center;margin-bottom:56px}
 .testi-header .sec-label{justify-content:center;color:var(--gold)}
 .testi-header .sec-label::before{background:var(--gold)}
@@ -544,7 +545,7 @@ nav.scrolled{
 ═══════════════════════════ */
 .cta-band{
   background:linear-gradient(135deg, #6B0000 0%, var(--red) 55%, #7F1D1D 100%);
-  padding:88px 48px;text-align:center;position:relative;overflow:hidden;
+  padding:68px 48px;text-align:center;position:relative;overflow:hidden;
 }
 .cta-band::before{
   content:'';position:absolute;inset:0;
@@ -560,16 +561,18 @@ nav.scrolled{
 ═══════════════════════════ */
 footer{
   background:#2A0808; /* warm dark red-black, not pure black */
-  color:#fff;padding:72px 48px 36px;
+  color:#fff;padding:64px 48px 32px;position:relative;
 }
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red))}
 .ft-inner{max-width:1360px;margin:0 auto}
-.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:52px;margin-bottom:52px;align-items:start}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:44px;margin-bottom:40px;align-items:start}
 
-/* FOOTER LOGO — white inverted so it shows */
+/* FOOTER LOGO — white patch so the dark subtitle text stays legible */
 .ft-logo{
-  height:44px;width:auto;
+  height:52px;width:auto;object-fit:contain;
   margin-bottom:18px;
   display:block;
+  background:#fff;padding:5px 10px;border-radius:6px;
 }
 .ft-desc{font-size:.87rem;line-height:1.8;color:rgba(255,255,255,.5);max-width:290px}
 
@@ -599,7 +602,8 @@ footer{
    RESPONSIVE
 ═══════════════════════════ */
 @media(max-width:1100px){
-  .hero{grid-template-columns:1fr;padding:130px 32px 50px;gap:48px}
+  .hero{flex-direction:column;align-items:stretch;padding:130px 32px 50px;gap:40px}
+  .hero-left{max-width:none}
   .hero-right{order:-1}
   .hero-gif-frame{max-width:360px;margin:0 auto}
   .about-wrap{grid-template-columns:1fr;gap:44px}
@@ -1051,7 +1055,7 @@ footer{
             <div class="t-avatar">RK</div>
             <div>
               <div class="t-name">Rajesh Kumar</div>
-              <div class="t-role">CTO, TechNova India</div>
+              <div class="t-role">CTO</div>
             </div>
           </div>
         </div>
@@ -1064,7 +1068,7 @@ footer{
             <div class="t-avatar">PS</div>
             <div>
               <div class="t-name">Priya Sharma</div>
-              <div class="t-role">Head of Analytics, FinServ Co.</div>
+              <div class="t-role">Head of Analytics</div>
             </div>
           </div>
         </div>
@@ -1077,7 +1081,7 @@ footer{
             <div class="t-avatar">AM</div>
             <div>
               <div class="t-name">Amit Mishra</div>
-              <div class="t-role">IT Director, RetailMax</div>
+              <div class="t-role">IT Director</div>
             </div>
           </div>
         </div>
@@ -1109,7 +1113,7 @@ footer{
         <div class="blog-card-body">
           <div class="blog-card-cat">AI-First Solutions</div>
           <div class="blog-card-title">Generative AI in the Enterprise: Where the ROI Actually Shows Up</div>
-          <div class="blog-card-meta">Priya Nair · Northwind Retail Group</div>
+          <div class="blog-card-meta">Priya Nair · AI Solutions Architect, WCSPL</div>
         </div>
       </a>
       <a href="blog-post.html?slug=cloud-migration-without-chaos" class="blog-card rv d2">
@@ -1117,7 +1121,7 @@ footer{
         <div class="blog-card-body">
           <div class="blog-card-cat">Cloud Services</div>
           <div class="blog-card-title">Cloud Migration Without the Chaos: A 6-Step Framework</div>
-          <div class="blog-card-meta">Neha Kapoor · Kapoor Textiles Ltd.</div>
+          <div class="blog-card-meta">Neha Kapoor · Cloud Practice Lead, WCSPL</div>
         </div>
       </a>
       <a href="blog-post.html?slug=soc2-compliance-saas-guide" class="blog-card rv d3">
@@ -1125,7 +1129,7 @@ footer{
         <div class="blog-card-body">
           <div class="blog-card-cat">Cybersecurity &amp; Compliance</div>
           <div class="blog-card-title">A Practical Guide to SOC 2 Compliance for Growing SaaS Companies</div>
-          <div class="blog-card-meta">Karan Mehta · Nimbus Cloud Works</div>
+          <div class="blog-card-meta">Karan Mehta · Cybersecurity &amp; Compliance Lead, WCSPL</div>
         </div>
       </a>
     </div>

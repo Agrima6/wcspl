@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Blog | Workmate Consultancy Services</title>
-  <meta name="description" content="Notes from the field — practical writing on IT strategy, cloud, data, AI, cybersecurity and managed IT from the WCSPL team and clients."/>
+  <meta name="description" content="Notes from the field — practical writing on IT strategy, cloud, data, AI, cybersecurity and managed IT from the WCSPL team."/>
   <link rel="icon" href="logo-v.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -31,7 +31,7 @@ a{text-decoration:none;color:inherit}
 nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:rgba(251,248,245,.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border-lt);z-index:1000;display:flex;align-items:center;transition:var(--t)}
 nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,28,.07);border-color:var(--border)}
 .nav-inner{width:100%;max-width:1360px;margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between}
-.nav-logo img{height:44px;width:auto;display:block}
+.nav-logo img{height:58px;width:auto;display:block}
 .nav-links{display:flex;align-items:center;gap:2px;list-style:none}
 .nav-links a{font-size:.88rem;font-weight:500;color:var(--mid);padding:9px 18px;border-radius:var(--r);transition:var(--t);position:relative}
 .nav-links a::after{content:'';position:absolute;bottom:5px;left:18px;right:18px;height:1.5px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
@@ -53,7 +53,7 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 .nav-mob .mob-cta{margin-top:10px;background:var(--red);color:#fff!important;text-align:center;font-weight:600}
 .page-wrap{padding-top:var(--nav-h)}
 
-.section{padding:96px 48px;max-width:1360px;margin:0 auto}
+.section{padding:72px 48px;max-width:1360px;margin:0 auto}
 .sec-label{font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:14px;display:inline-flex;align-items:center;gap:10px}
 .sec-label::before{content:'';width:28px;height:1px;background:var(--red);display:block}
 .sec-title{font-family:var(--font-d);font-size:clamp(2.2rem,4vw,3.4rem);font-weight:600;line-height:1.1;color:var(--red-deep);margin-bottom:20px}
@@ -70,19 +70,15 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
 
 /* HERO */
-.blog-hero{position:relative;overflow:hidden;padding:150px 48px 70px;text-align:center;background:#2A0808}
+.blog-hero{position:relative;overflow:hidden;padding:130px 48px 60px;text-align:center;background:#2A0808}
 .blog-hero::before{content:'';position:absolute;inset:0;background:url('images/blog-banner.jpg') center 30%/cover}
-.blog-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,5,5,.72) 0%,rgba(26,5,5,.55) 55%,var(--cream) 96%)}
-.blog-hero-inner{position:relative;z-index:2}
-.blog-hero .sec-label{color:var(--gold)}
-.blog-hero .sec-label::before{background:var(--gold)}
-.blog-hero h1{color:#fff}
-.blog-hero p{color:rgba(255,255,255,.75)}
+.blog-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,5,5,.8) 0%,rgba(26,5,5,.72) 100%)}
 .blog-hero-inner{position:relative;z-index:1;max-width:720px;margin:0 auto}
-.blog-hero .sec-label{justify-content:center}
-.blog-hero h1{font-family:var(--font-d);font-size:clamp(2.6rem,5vw,4.2rem);font-weight:600;color:var(--ink);line-height:1.08;margin-bottom:18px}
-.blog-hero h1 em{font-style:italic;color:var(--red-deep)}
-.blog-hero p{color:var(--mid);font-size:1.02rem;line-height:1.8;max-width:560px;margin:0 auto}
+.blog-hero .sec-label{color:var(--gold);justify-content:center}
+.blog-hero .sec-label::before{background:var(--gold)}
+.blog-hero h1{font-family:var(--font-d);font-size:clamp(2.6rem,5vw,4.2rem);font-weight:600;color:#fff;line-height:1.08;margin-bottom:18px}
+.blog-hero h1 em{font-style:italic;color:var(--gold)}
+.blog-hero p{color:rgba(255,255,255,.75);font-size:1.02rem;line-height:1.8;max-width:560px;margin:0 auto}
 
 /* GRID */
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
@@ -112,10 +108,11 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 }
 
 /* FOOTER */
-footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
+footer{background:#2A0808;color:#fff;padding:64px 48px 32px;position:relative}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red))}
 .ft-inner{max-width:1360px;margin:0 auto}
-.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:52px;margin-bottom:52px;align-items:start}
-.ft-logo{height:44px;width:auto;margin-bottom:18px;display:block}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:44px;margin-bottom:40px;align-items:start}
+.ft-logo{height:52px;width:auto;object-fit:contain;margin-bottom:18px;display:block;background:#fff;padding:5px 10px;border-radius:6px}
 .ft-desc{font-size:.87rem;line-height:1.8;color:rgba(255,255,255,.5);max-width:290px}
 .ft-head{font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:20px}
 .ft-links{list-style:none;display:flex;flex-direction:column;gap:10px}
@@ -158,7 +155,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
   <div class="blog-hero-inner">
     <div class="sec-label rv">The Blog</div>
     <h1 class="rv d1">Notes From <em>the Field</em></h1>
-    <p class="rv d2">Practical writing on IT strategy, cloud, data, AI and security — from the WCSPL team and the clients who work alongside us.</p>
+    <p class="rv d2">Practical writing on IT strategy, cloud, data, AI and security — straight from the WCSPL team.</p>
   </div>
 </section>
 
@@ -172,7 +169,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
         <div class="blog-card-cat">Managed IT</div>
         <div class="blog-card-title">5 Signs Your Business Has Outgrown Its Current IT Support</div>
         <div class="blog-card-excerpt">From ticket backlogs to midnight outages nobody owns — the warning signs are usually visible for months before anyone acts.</div>
-        <div class="blog-card-meta"><div class="bcm-avatar">RM</div><div class="bcm-text"><div class="bcm-name">Rohan Malhotra</div><div class="bcm-sub">Delta Fintech Pvt. Ltd. · Jul 14, 2026</div></div></div>
+        <div class="blog-card-meta"><div class="bcm-avatar">RM</div><div class="bcm-text"><div class="bcm-name">Rohan Malhotra</div><div class="bcm-sub">Managed IT Lead, WCSPL · Jul 14, 2026</div></div></div>
       </div>
     </a>
 
@@ -183,7 +180,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
         <div class="blog-card-cat">Data &amp; Analytics</div>
         <div class="blog-card-title">Power BI vs Tableau: What Indian SMEs Should Actually Choose in 2026</div>
         <div class="blog-card-excerpt">Both tools can build a beautiful dashboard. The decision that matters happens underneath it — licensing, volume and who maintains it.</div>
-        <div class="blog-card-meta"><div class="bcm-avatar">AI</div><div class="bcm-text"><div class="bcm-name">Ananya Iyer</div><div class="bcm-sub">Iyer &amp; Associates · Jun 22, 2026</div></div></div>
+        <div class="blog-card-meta"><div class="bcm-avatar">AI</div><div class="bcm-text"><div class="bcm-name">Ananya Iyer</div><div class="bcm-sub">Data &amp; Analytics Consultant, WCSPL · Jun 22, 2026</div></div></div>
       </div>
     </a>
 
@@ -194,7 +191,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
         <div class="blog-card-cat">Cybersecurity &amp; Compliance</div>
         <div class="blog-card-title">A Practical Guide to SOC 2 Compliance for Growing SaaS Companies</div>
         <div class="blog-card-excerpt">SOC 2 isn't a certificate you buy, it's an operating discipline you build. Here's the realistic timeline.</div>
-        <div class="blog-card-meta"><div class="bcm-avatar">KM</div><div class="bcm-text"><div class="bcm-name">Karan Mehta</div><div class="bcm-sub">Nimbus Cloud Works · May 30, 2026</div></div></div>
+        <div class="blog-card-meta"><div class="bcm-avatar">KM</div><div class="bcm-text"><div class="bcm-name">Karan Mehta</div><div class="bcm-sub">Cybersecurity &amp; Compliance Lead, WCSPL · May 30, 2026</div></div></div>
       </div>
     </a>
 
@@ -205,7 +202,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
         <div class="blog-card-cat">AI-First Solutions</div>
         <div class="blog-card-title">Generative AI in the Enterprise: Where the ROI Actually Shows Up</div>
         <div class="blog-card-excerpt">Not in the chatbot everyone demos first. The real return tends to show up in the unglamorous middle of workflows.</div>
-        <div class="blog-card-meta"><div class="bcm-avatar">PN</div><div class="bcm-text"><div class="bcm-name">Priya Nair</div><div class="bcm-sub">Northwind Retail Group · Apr 18, 2026</div></div></div>
+        <div class="blog-card-meta"><div class="bcm-avatar">PN</div><div class="bcm-text"><div class="bcm-name">Priya Nair</div><div class="bcm-sub">AI Solutions Architect, WCSPL · Apr 18, 2026</div></div></div>
       </div>
     </a>
 
@@ -216,7 +213,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
         <div class="blog-card-cat">Data Platform</div>
         <div class="blog-card-title">SQL Server Health Checks: The 10-Minute Audit That Saves You Downtime</div>
         <div class="blog-card-excerpt">Most SQL Server outages are preceded by weeks of ignorable warning signs. Here's the shortlist our DBAs check first.</div>
-        <div class="blog-card-meta"><div class="bcm-avatar">VD</div><div class="bcm-text"><div class="bcm-name">Vikram Deshpande</div><div class="bcm-sub">Deshpande Logistics · Mar 25, 2026</div></div></div>
+        <div class="blog-card-meta"><div class="bcm-avatar">VD</div><div class="bcm-text"><div class="bcm-name">Vikram Deshpande</div><div class="bcm-sub">Principal DBA, WCSPL · Mar 25, 2026</div></div></div>
       </div>
     </a>
 
@@ -227,7 +224,7 @@ footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
         <div class="blog-card-cat">Cloud Services</div>
         <div class="blog-card-title">Cloud Migration Without the Chaos: A 6-Step Framework</div>
         <div class="blog-card-excerpt">Most failed migrations don't fail on the technology. They fail on sequencing — moving the wrong thing first.</div>
-        <div class="blog-card-meta"><div class="bcm-avatar">NK</div><div class="bcm-text"><div class="bcm-name">Neha Kapoor</div><div class="bcm-sub">Kapoor Textiles Ltd. · Feb 11, 2026</div></div></div>
+        <div class="blog-card-meta"><div class="bcm-avatar">NK</div><div class="bcm-text"><div class="bcm-name">Neha Kapoor</div><div class="bcm-sub">Cloud Practice Lead, WCSPL · Feb 11, 2026</div></div></div>
       </div>
     </a>
 

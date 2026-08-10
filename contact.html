@@ -59,7 +59,7 @@ nav{
 }
 nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,28,.07);border-color:var(--border)}
 .nav-inner{width:100%;max-width:1360px;margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between}
-.nav-logo img{height:44px;width:auto;display:block}
+.nav-logo img{height:58px;width:auto;display:block}
 .nav-links{display:flex;align-items:center;gap:2px;list-style:none}
 .nav-links a{font-size:.88rem;font-weight:500;color:var(--mid);padding:9px 18px;border-radius:var(--r);transition:var(--t);position:relative}
 .nav-links a::after{content:'';position:absolute;bottom:5px;left:18px;right:18px;height:1.5px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
@@ -83,7 +83,7 @@ nav.scrolled{background:rgba(251,248,245,.99);box-shadow:0 2px 32px rgba(155,28,
 .page-wrap{padding-top:var(--nav-h)}
 
 /* ——— SECTION ——— */
-.section{padding:96px 48px;max-width:1360px;margin:0 auto}
+.section{padding:72px 48px;max-width:1360px;margin:0 auto}
 .sec-label{font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:14px;display:inline-flex;align-items:center;gap:10px}
 .sec-label::before{content:'';width:28px;height:1px;background:var(--red);display:block}
 .sec-title{font-family:var(--font-d);font-size:clamp(2.2rem,4vw,3.4rem);font-weight:600;line-height:1.1;color:var(--red-deep);margin-bottom:20px}
@@ -336,10 +336,11 @@ select.form-control{
 /* ══════════════════════════════════
    FOOTER
 ══════════════════════════════════ */
-footer{background:#2A0808;color:#fff;padding:72px 48px 36px}
+footer{background:#2A0808;color:#fff;padding:64px 48px 32px;position:relative}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red))}
 .ft-inner{max-width:1360px;margin:0 auto}
-.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:52px;margin-bottom:52px;align-items:start}
-.ft-logo{height:44px;width:auto;margin-bottom:18px;display:block}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:44px;margin-bottom:40px;align-items:start}
+.ft-logo{height:52px;width:auto;object-fit:contain;margin-bottom:18px;display:block;background:#fff;padding:5px 10px;border-radius:6px}
 .ft-desc{font-size:.87rem;line-height:1.8;color:rgba(255,255,255,.5);max-width:290px}
 .ft-head{font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:20px}
 .ft-links{list-style:none;display:flex;flex-direction:column;gap:10px}
