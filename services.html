@@ -161,6 +161,10 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .dot-field-canvas{position:absolute;inset:0;display:block;pointer-events:none}
 .beam-field-canvas{position:absolute;inset:0;display:block;pointer-events:none}
 .wcs-fx{position:absolute;inset:0;z-index:0}
+.wcs-spotlight{position:relative;overflow:hidden}
+.wcs-spot-glow{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .3s ease}
+.wcs-spotlight:hover .wcs-spot-glow{opacity:1}
+.wcs-spotlight > *:not(.wcs-spot-glow){position:relative;z-index:1}
 .sh-hero-grid{
   max-width:1240px;margin:0 auto;position:relative;z-index:1;
   display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;
@@ -175,11 +179,12 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .family-strip-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .fs-card{
   position:relative;overflow:hidden;border-radius:var(--r2);
-  padding:28px 20px;text-align:center;transition:var(--t);text-decoration:none;
+  padding:28px 20px;text-align:center;transition:transform .4s var(--ease),box-shadow .4s var(--ease),background-size .5s var(--ease);text-decoration:none;
   min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;
   background-size:cover;background-position:center;
   box-shadow:0 4px 20px rgba(26,5,5,.08);
 }
+.fs-card:hover{background-size:112%}
 .fs-card::before{
   content:'';position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(26,5,5,.5) 0%,rgba(26,5,5,.8) 100%);
@@ -1082,6 +1087,8 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 
 <script src="js/dot-field.js"></script>
 <script src="js/beam-field.js"></script>
+<script src="js/cursor-glow.js"></script>
+<script src="js/card-fx.js"></script>
 <script>
 /* ——— HERO DOT FIELD ——— */
 if (window.WCSDotField) {
@@ -1156,6 +1163,12 @@ const fqnObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.3, rootMargin: '-120px 0px -55% 0px' });
 
 familySections.forEach(section => fqnObserver.observe(section));
+
+/* CARD SPOTLIGHT + MAGNETIC BUTTONS */
+if (window.WCSCardFX) {
+  WCSCardFX.spotlight('.pillar-card', '155,28,28');
+  WCSCardFX.magnetic('.btn-primary, .btn-white, .btn-outline');
+}
 </script>
 <script src="js/chatbot.js"></script>
 

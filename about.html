@@ -144,6 +144,10 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .dot-field-canvas{position:absolute;inset:0;display:block;pointer-events:none}
 .beam-field-canvas{position:absolute;inset:0;display:block;pointer-events:none}
 .wcs-fx{position:absolute;inset:0;z-index:0}
+.wcs-spotlight{position:relative;overflow:hidden}
+.wcs-spot-glow{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .3s ease}
+.wcs-spotlight:hover .wcs-spot-glow{opacity:1}
+.wcs-spotlight > *:not(.wcs-spot-glow){position:relative;z-index:1}
 .about-hero{
   max-width:1240px;margin:0 auto;padding:118px 48px 60px;
   display:grid;grid-template-columns:1fr 1.1fr;gap:56px;
@@ -836,6 +840,8 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 
 <script src="js/dot-field.js"></script>
 <script src="js/beam-field.js"></script>
+<script src="js/cursor-glow.js"></script>
+<script src="js/card-fx.js"></script>
 <script>
 /* HERO DOT FIELD */
 if (window.WCSDotField) {
@@ -920,6 +926,13 @@ const cntObs = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.5 });
 document.querySelectorAll('.count').forEach(el => cntObs.observe(el));
+
+/* CARD SPOTLIGHT + MAGNETIC BUTTONS */
+if (window.WCSCardFX) {
+  WCSCardFX.spotlight('.diff-card', '155,28,28');
+  WCSCardFX.spotlight('.expertise-panel', '155,28,28');
+  WCSCardFX.magnetic('.btn-primary, .btn-white, .btn-outline');
+}
 </script>
 <script src="js/chatbot.js"></script>
 

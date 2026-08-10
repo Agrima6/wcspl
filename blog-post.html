@@ -90,6 +90,10 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .article-cta > *:not(.wcs-fx){position:relative;z-index:1}
 .wcs-fx{position:absolute;inset:0;z-index:0}
 .beam-field-canvas{position:absolute;inset:0;display:block;pointer-events:none}
+.wcs-spotlight{position:relative;overflow:hidden}
+.wcs-spot-glow{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .3s ease}
+.wcs-spotlight:hover .wcs-spot-glow{opacity:1}
+.wcs-spotlight > *:not(.wcs-spot-glow){position:relative;z-index:1}
 .article-cta h3{font-family:var(--font-d);font-size:clamp(1.8rem,3.6vw,2.6rem);color:#fff;margin-bottom:14px}
 .article-cta p{color:rgba(255,255,255,.78);margin-bottom:28px}
 
@@ -236,6 +240,8 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 
 <script src="js/blog-data.js"></script>
 <script src="js/beam-field.js"></script>
+<script src="js/cursor-glow.js"></script>
+<script src="js/card-fx.js"></script>
 <script>
 if (window.WCSBeamField) {
   const articleCtaBeams = document.getElementById('articleCtaBeams');
@@ -299,6 +305,11 @@ if (!post) {
 }
 
 document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+
+if (window.WCSCardFX) {
+  WCSCardFX.spotlight('.rel-card', '155,28,28');
+  WCSCardFX.magnetic('.btn-primary, .btn-outline');
+}
 </script>
 <script src="js/chatbot.js"></script>
 </body>

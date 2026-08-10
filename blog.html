@@ -76,6 +76,10 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .blog-hero-dots{position:absolute;inset:0;z-index:1}
 .dot-field-canvas{position:absolute;inset:0;display:block;pointer-events:none}
 .wcs-fx{position:absolute;inset:0;z-index:0}
+.wcs-spotlight{position:relative;overflow:hidden}
+.wcs-spot-glow{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .3s ease}
+.wcs-spotlight:hover .wcs-spot-glow{opacity:1}
+.wcs-spotlight > *:not(.wcs-spot-glow){position:relative;z-index:1}
 .blog-grid-section{position:relative}
 .blog-hero-inner{position:relative;z-index:1;max-width:720px;margin:0 auto}
 .blog-hero .sec-label{color:var(--gold);justify-content:center}
@@ -88,7 +92,8 @@ nav.scrolled{background:#fff;box-shadow:0 2px 32px rgba(155,28,28,.07);border-co
 .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:relative;z-index:1}
 .blog-card{display:block;border-radius:var(--r2);overflow:hidden;background:#fff;border:1px solid var(--border);transition:var(--t)}
 .blog-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(155,28,28,.12);border-color:transparent}
-.blog-card-img{aspect-ratio:16/10;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.blog-card-img{aspect-ratio:16/10;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:background-size .5s var(--ease)}
+.blog-card:hover .blog-card-img{background-size:112%}
 .blog-card-img::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,5,5,.35) 0%,rgba(26,5,5,.65) 100%)}
 .blog-card-img span{position:relative;z-index:1;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.4);background:rgba(26,5,5,.3);padding:6px 14px;border-radius:20px}
 .blog-card-body{padding:24px}
@@ -293,6 +298,8 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 </footer>
 
 <script src="js/dot-field.js"></script>
+<script src="js/cursor-glow.js"></script>
+<script src="js/card-fx.js"></script>
 <script>
 if (window.WCSDotField) {
   const heroDots = document.getElementById('heroDots');
@@ -320,6 +327,10 @@ const rvObs = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 rvEls.forEach(el => rvObs.observe(el));
+
+if (window.WCSCardFX) {
+  WCSCardFX.spotlight('.blog-card-body', '155,28,28');
+}
 </script>
 <script src="js/chatbot.js"></script>
 </body>

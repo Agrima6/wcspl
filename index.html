@@ -163,6 +163,10 @@ nav.scrolled{
 }
 .dot-field-canvas{position:absolute;inset:0;display:block;pointer-events:none}
 .wcs-fx{position:absolute;inset:0;z-index:0}
+.wcs-spotlight{position:relative;overflow:hidden}
+.wcs-spot-glow{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .3s ease}
+.wcs-spotlight:hover .wcs-spot-glow{opacity:1}
+.wcs-spotlight > *:not(.wcs-spot-glow){position:relative;z-index:1}
 .hero{
   max-width:1240px;margin:0 auto;padding:140px 48px 80px;
   display:flex;align-items:center;justify-content:space-between;gap:48px;
@@ -374,9 +378,9 @@ nav.scrolled{
   min-height:290px;display:block;position:relative;overflow:hidden;
   border-radius:var(--r2);text-decoration:none;
   background-size:cover;background-position:center;
-  box-shadow:0 4px 20px rgba(26,5,5,.08);transition:var(--t);
+  box-shadow:0 4px 20px rgba(26,5,5,.08);transition:transform .4s var(--ease),box-shadow .4s var(--ease),background-size .5s var(--ease);
 }
-.family-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(26,5,5,.28)}
+.family-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(26,5,5,.28);background-size:112%}
 .fam-card-overlay{
   position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(26,5,5,.25) 0%,rgba(26,5,5,.55) 60%,rgba(26,5,5,.78) 100%);
@@ -397,7 +401,9 @@ nav.scrolled{
 .blog-card-img{
   aspect-ratio:16/10;background-size:cover;background-position:center;
   display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  transition:background-size .5s var(--ease);
 }
+.blog-card:hover .blog-card-img{background-size:112%}
 .blog-card-img::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,5,5,.35) 0%,rgba(26,5,5,.65) 100%)}
 .blog-card-img span{position:relative;z-index:1;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.4);background:rgba(26,5,5,.3);padding:6px 14px;border-radius:20px}
 .blog-card-body{padding:22px}
@@ -1188,6 +1194,8 @@ footer::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;back
 
 <script src="js/dot-field.js"></script>
 <script src="js/beam-field.js"></script>
+<script src="js/cursor-glow.js"></script>
+<script src="js/card-fx.js"></script>
 <script>
 /* ——— HERO DOT FIELD ——— */
 if (window.WCSDotField) {
@@ -1323,6 +1331,13 @@ function goTo(n) {
 if (slides.length) {
   goTo(0);
   dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+}
+
+/* ——— CARD SPOTLIGHT + MAGNETIC BUTTONS ——— */
+if (window.WCSCardFX) {
+  WCSCardFX.spotlight('.ai-item', '201,146,42');
+  WCSCardFX.spotlight('.t-card', '201,146,42');
+  WCSCardFX.magnetic('.btn-primary, .btn-white, .btn-outline');
 }
 </script>
 <script src="js/chatbot.js"></script>
